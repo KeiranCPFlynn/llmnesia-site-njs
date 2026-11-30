@@ -4,9 +4,9 @@ import { getAllContent } from '../../lib/content';
 import { buildPageMetadata } from '../../lib/metadata';
 
 export const metadata = buildPageMetadata({
-  title: 'LLMnesia vs Alternatives — AI Chat History Extension Comparisons',
+  title: 'LLMnesia Alternatives and Competitors, Compared',
   description:
-    'Side-by-side comparisons of LLMnesia against ChatGPT history, Claude Projects, Mem AI, Promptly, ChatHub, and other AI chat tools. Find the right setup for your workflow.',
+    'Looking at LLMnesia alternatives? Source-cited comparisons against Echoes, Chat Memo, MemoryPlugin, Sider, ChatHub and other AI chat history tools: free limits, capture and privacy.',
   canonicalPath: '/compare'
 });
 
@@ -23,7 +23,7 @@ export default function CompareIndexPage() {
           </h1>
           <p>
             Source-cited comparisons between LLMnesia and popular AI chat extensions, note tools,
-            and history workflows — so you can pick the right retrieval setup for your stack.
+            and history workflows, so you can pick the right retrieval setup for your stack.
           </p>
           <div className="content-index-actions">
             <InstallLink className="button" />
