@@ -38,13 +38,14 @@ sources:
 canonicalPath: "/blog/where-does-claude-code-store-history"
 category: "how-to"
 relatedSlugs:
+  - "where-does-codex-store-session-history"
   - "search-claude-code-conversation-history"
   - "how-to-find-an-old-claude-code-conversation"
   - "how-to-resume-an-old-claude-code-session"
   - "where-is-chatgpt-history-stored"
 ---
 
-**Claude Code stores local session history under `~/.claude/projects/` by default.** Look inside the folder for the project you worked in. Its `.jsonl` files contain saved session transcripts. If you use `CLAUDE_CONFIG_DIR`, look in the `projects` folder under that directory instead.
+**Claude Code stores local session history under `~/.claude/projects/` by default.** Look inside the folder for the project you worked in. Its `.jsonl` files contain saved session transcripts. If you use `CLAUDE_CONFIG_DIR`, look in the `projects` folder under that directory instead. For the equivalent paths in OpenAI's Codex, see [where Codex stores session history](/blog/where-does-codex-store-session-history).
 
 ## Find the session folder on your computer
 

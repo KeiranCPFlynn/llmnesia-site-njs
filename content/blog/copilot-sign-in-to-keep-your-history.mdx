@@ -1,0 +1,74 @@
+---
+title: "Why Copilot Says 'Sign In to Keep Your History'"
+slug: "copilot-sign-in-to-keep-your-history"
+description: "The message means your chats are not being saved to an account. Sign in to keep recent history, but understand why it can still disappear."
+publishDate: "2026-11-30"
+updatedDate: "2026-11-30"
+author: "Keiran Flynn"
+primaryKeyword: "sign in to copilot to keep your history"
+secondaryKeywords:
+  - "keep your copilot history"
+  - "why does copilot ask me to sign in"
+  - "does copilot save history without an account"
+  - "copilot history disappeared"
+  - "copilot chat history not showing"
+intent: "informational"
+ctaHeadline: "Keep a searchable local copy of your Copilot conversations before they vanish. LLMnesia indexes copilot.microsoft.com chats on your computer as you browse."
+ctaButtonLabel: "Save my Copilot chats, free"
+faq:
+  - question: "What does the sign-in message in Copilot mean?"
+    answer: "It means the conversation you are having is not being saved to a Microsoft account. Signed-out Copilot sessions have no persistence: conversations are not retained between sessions, and closing the tab or clearing cookies ends them."
+  - question: "Does signing in save my Copilot history?"
+    answer: "Signing in gives your history its best chance: conversations tie to your Microsoft account and appear in the sidebar on later visits. But Microsoft does not publish a retention period for consumer Copilot history, and its persistence is less robust than ChatGPT's or Claude's."
+  - question: "Why did my Copilot history disappear even though I was signed in?"
+    answer: "Consumer Copilot history is tightly coupled to local browser state. Clearing cookies for microsoft.com or copilot.microsoft.com typically removes it, changing devices can fail to show it, and Microsoft publishes no inactivity threshold after which history is cleared."
+  - question: "Where do I manage the history Copilot keeps about me?"
+    answer: "Microsoft's privacy dashboard lists your Copilot activity history for your Microsoft account, where you can review and delete it. The conversation history in the Copilot interface itself is separate."
+  - question: "How do I keep a permanent copy of Copilot chats?"
+    answer: "Consumer Copilot has no native conversation export, unlike ChatGPT and Claude. Copy important outputs into a document as you go, or index conversations locally as you browse so the copy on your computer does not depend on Microsoft keeping them."
+sources:
+  - label: "Microsoft Support: conversation history in Microsoft Copilot"
+    url: "https://support.microsoft.com/en-us/microsoft-copilot/conversation-history-in-microsoft-copilot"
+  - label: "Microsoft Support: manage your Copilot activity history in the privacy dashboard"
+    url: "https://support.microsoft.com/en-us/privacy/manage-your-copilot-activity-history-in-the-privacy-dashboard"
+canonicalPath: "/blog/copilot-sign-in-to-keep-your-history"
+category: "problem-solving"
+relatedSlugs:
+  - "microsoft-copilot-conversation-history-limits"
+  - "how-to-export-microsoft-copilot-conversation-history"
+  - "recover-deleted-microsoft-copilot-conversation"
+  - "how-to-find-old-microsoft-copilot-conversations"
+---
+
+**When Copilot says "sign in to keep your history", it means your current conversation is not being saved to an account.** Without a Microsoft account, Copilot conversations are not retained between sessions: close the tab, and the chat is gone. Signing in is the only way to give the conversation a chance of still being there tomorrow.
+
+## What the message is really telling you
+
+Copilot works signed out, and for quick one-off questions that is fine. But a signed-out session has no account to attach the conversation to, so nothing persists. The sign-in prompt is Copilot warning you that if you care about this chat, it needs somewhere to save it.
+
+Signing in changes the picture, but only partway:
+
+- Conversations tie to your Microsoft account and appear in the Copilot sidebar on later visits.
+- The same account-level history serves the Copilot interface across your signed-in browsers.
+- Your Copilot activity history is also listed in Microsoft's privacy dashboard, where you can review or delete it.
+
+## Why signing in is not a guarantee
+
+Unlike ChatGPT and Claude, which keep account history indefinitely on active accounts and publish clear retention rules, consumer Copilot's history persistence is limited and poorly documented:
+
+- **Cookie clears remove it.** Clearing cookies for microsoft.com or copilot.microsoft.com typically removes your conversation history, because consumer Copilot history is more tightly coupled to local browser state than server-side account history elsewhere.
+- **Devices do not always agree.** Conversations accessed on one device may not appear on another, so history is not reliably account-synced.
+- **No published retention window.** Microsoft has not published how long consumer Copilot keeps conversations, or any inactivity threshold after which history is cleared.
+- **No native export.** Consumer Copilot has no one-click download of your conversation history, so you cannot pull a full archive the way you can from ChatGPT or Claude.
+
+The full picture, including how Microsoft 365 Copilot in organisations differs, is in the [Copilot conversation history limits guide](/blog/microsoft-copilot-conversation-history-limits).
+
+## Keep a copy that does not depend on Microsoft
+
+If a Copilot conversation matters, save it somewhere you control:
+
+1. **Copy critical outputs as you go.** Paste them into a document or note. It is manual, but it works for a few conversations.
+2. **Index chats locally as you browse.** LLMnesia captures conversations from copilot.microsoft.com on your computer and makes them searchable alongside ChatGPT, Claude, Gemini, and other supported platforms, so the copy survives even if Microsoft's does not.
+3. **Check the privacy dashboard.** Review what Microsoft still holds, and delete history you no longer want kept.
+
+If your history has already vanished, the [recover deleted Copilot conversations guide](/blog/recover-deleted-microsoft-copilot-conversation) covers what can still be checked, and the [export guide](/blog/how-to-export-microsoft-copilot-conversation-history) covers every way to get chats out of Copilot today.
