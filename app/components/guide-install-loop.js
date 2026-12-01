@@ -8,7 +8,6 @@ const FLAG = 'guide-install-loop';
 const MEDIA_ROOT = '/guide-install-loops/v1';
 const DESCRIPTIONS = {
   search: 'Search across your AI chats and jump to a matching message.',
-  'keep-copy': 'Open a chat you already saved in the LLMnesia viewer.',
   coding: 'Search saved Claude Code and Codex sessions together.',
   'google-ai-mode': 'Find saved Google AI Mode chats by searching their text.',
 };
@@ -121,26 +120,27 @@ export default function GuideInstallLoop({ children, family, loop, placement, sl
     <div ref={actionRef} className={`inline-install-cta__action${showLoop ? ' inline-install-cta__action--loop' : ''}`}>
       {children}
       {showLoop && (
-        <div ref={mediaRef} className="inline-install-cta__loop">
-          {loadMedia && (reducedMotion ? (
-            // The poster is generated from the same video frames as the loop.
-            <img src={asset + '.jpg'} alt={DESCRIPTIONS[loop]} width="640" height="360"
-              onLoad={() => setMediaReady(true)} />
-          ) : (
-            <>
+        <div className="inline-install-cta__loop">
+          <div ref={mediaRef} className="inline-install-cta__loop-frame">
+            {loadMedia && (reducedMotion ? (
+              // The poster is generated from the same video frames as the loop.
+              <img src={asset + '.jpg'} alt={DESCRIPTIONS[loop]} width="640" height="360"
+                onLoad={() => setMediaReady(true)} />
+            ) : (
               <video ref={videoRef} aria-label={DESCRIPTIONS[loop]} width="640" height="360"
                 poster={asset + '.jpg'} muted autoPlay={inView && !paused} loop playsInline
                 preload="none" onPlaying={() => setMediaReady(true)}>
                 <source src={asset + '.webm'} type="video/webm" />
                 <source src={asset + '.mp4'} type="video/mp4" />
               </video>
-              <button type="button" className="inline-install-cta__loop-toggle"
-                aria-label={paused ? 'Play product preview' : 'Pause product preview'}
-                onClick={() => setPaused(current => !current)}>
-                {paused ? 'Play' : 'Pause'}
-              </button>
-            </>
-          ))}
+            ))}
+          </div>
+          {loadMedia && !reducedMotion && (
+            <button type="button" className="inline-install-cta__loop-toggle"
+              data-paused={paused}
+              aria-label={paused ? 'Play product preview' : 'Pause product preview'}
+              onClick={() => setPaused(current => !current)} />
+          )}
         </div>
       )}
     </div>

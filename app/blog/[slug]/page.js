@@ -45,11 +45,12 @@ export async function generateMetadata({ params }) {
 }
 
 function getGuideLoop({ platform, family, slug }) {
+  if (family === 'loss' || family === 'export') return 'search';
   if (platform === 'google-ai-mode') return 'google-ai-mode';
   if (platform === 'claude-code' || platform === 'zcode' || /(?:^|-)codex(?:-|$)/.test(slug)) {
     return 'coding';
   }
-  return family === 'loss' || family === 'export' ? 'keep-copy' : 'search';
+  return 'search';
 }
 
 export default async function BlogArticlePage({ params }) {

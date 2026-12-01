@@ -8,19 +8,21 @@ preview inside the existing guide install box.
 
 ## What changed
 
-The primary CTA on each blog guide is eligible. The preview sits beside the
-install button on desktop and above the existing computer-link form on mobile.
-Guides that lack an intro CTA use their end-of-article box. The search clip is
-the default. Loss and export guides use the saved-copy clip, and coding and
-Google AI Mode guides use their specific clips. The original landing
-experience renders until PostHog returns an explicit arm.
+The primary CTA on each blog guide is eligible. On desktop, the preview
+sits beside the install button. On mobile, it follows the computer-link form
+and its note. A small pause button sits below the picture. Guides that lack
+an intro CTA use their end-of-article box. Loss and export guides use the
+existing search clip because the saved-copy clip's text was hard to read at
+the displayed size. The saved-copy render is retained in the assets. Other
+coding and Google AI Mode guides use their specific clips, and search is the
+default elsewhere. The original landing experience renders until PostHog
+returns an explicit arm.
 
-The loop loads near the viewport, plays silently at least half in view, and
-pauses when scrolled away or when the tab is hidden. Readers can pause it.
-Reduced-motion readers see a static poster and download no video. The search
-clip opens the exact matching message in the extension viewer. The saved-copy
-clip shows a transcript the extension had saved before the source went away.
-Both use fictional chats.
+The loop loads near the viewport, plays silently when at least half in view,
+and pauses when scrolled away or when the tab is hidden. Readers can pause
+it. Reduced-motion readers see a static poster and download no video. The
+search clip uses fictional chats and opens the exact matching message in the
+extension viewer.
 
 ## File sizes and transfer
 
@@ -30,7 +32,7 @@ The WebM and MP4 files have the same burnt-in captions.
 | Clip | WebM bytes | MP4 bytes | Poster bytes |
 | --- | ---: | ---: | ---: |
 | Search | 72,785 | 70,811 | 20,991 |
-| Keep a copy | 34,484 | 38,980 | 18,213 |
+| Keep a copy (unused) | 34,484 | 38,980 | 18,213 |
 | Coding sessions | 34,199 | 36,268 | 17,062 |
 | Google AI Mode | 37,947 | 42,194 | 17,404 |
 
@@ -40,7 +42,7 @@ when replacing a clip. The heaviest visitor download is about 94 KB for one
 video format plus its poster. At roughly 10,000 monthly guide landings and
 50% treatment, a cold-cache estimate is about 0.47 GB per month if each
 treatment landing sees one preview and downloads the largest clip. More guide
-visits in the same session can increase requests. Reuse of the four URLs and
+visits in the same session can increase requests. Reuse of the three active clips and
 lazy loading reduce transfer. Production CDN headers remain to be verified
 after deployment.
 
@@ -86,13 +88,18 @@ extension 0.4.29 UI and synthetic fixtures. The renderer checked the expected
 search results and both viewer transitions. Desktop and mobile screenshots
 use the same recovery guide and a local flag stub.
 
-The production build and its static export and localization checks passed.
-Offline Chromium checks verified the flag loading state, the selected clip
-and both event counts, pause and resume, off-screen pausing, and poster-only
-requests with reduced motion. The install box began at the same page
-position in both arms at both widths. The desktop button also kept the same
-vertical position. At 390 px, placing the clip above the form moved the
-email-link button down by about 185 px within the box.
+The revised build passed on 1 December 2026, including the static export
+and localization checks. Offline Chromium checked flag loading, search
+selection for loss and export guides, both event counts, playback controls,
+off-screen pausing, and poster-only requests with reduced motion.
+
+On the recovery guide, the CTA box began at the same page position in both
+arms at both widths. At 390 px, the email button's top-left was identical
+in both arms (x 45, y 1103.72 in page coordinates), with the 300 px preview
+below the form note. At 1440 px, the install button's top-left also matched
+(x 413, y 824.53). The 384 px preview fit beside it, and the longer install
+label wrapped to two lines in treatment. The 26 × 26 px pause control sat
+below the picture at both widths.
 
 | Viewport | Control | Loop |
 | --- | --- | --- |

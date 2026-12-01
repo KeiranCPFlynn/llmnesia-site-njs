@@ -4581,14 +4581,17 @@ main>section:nth-of-type(even) .how-num {
 
 .inline-install-cta__action--loop {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(11rem, 16rem);
+  grid-template-columns: minmax(0, 1fr) min(24rem, 64%);
   align-items: start;
   flex: 1 1 100%;
   gap: 1rem;
 }
 
-.inline-install-cta__loop {
-  position: relative;
+.inline-install-cta__action--loop .inline-install-cta__desktop .button {
+  padding-inline: 1rem;
+}
+
+.inline-install-cta__loop-frame {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius);
@@ -4604,17 +4607,31 @@ main>section:nth-of-type(even) .how-num {
 }
 
 .inline-install-cta__loop-toggle {
-  position: absolute;
-  right: 0.4rem;
-  bottom: 0.4rem;
-  padding: 0.3rem 0.55rem;
-  border: 1px solid currentColor;
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  margin: 0.25rem 0 0 auto;
+  padding: 0;
+  border: 1px solid var(--t-teal-edge);
   border-radius: var(--radius);
   background: var(--t-paper);
   color: var(--text);
-  font: inherit;
-  font-size: 0.75rem;
   cursor: pointer;
+}
+
+.inline-install-cta__loop-toggle::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  box-sizing: border-box;
+  border-inline: 0.1875rem solid currentColor;
+}
+
+.inline-install-cta__loop-toggle[data-paused="true"]::before {
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
 }
 
 .inline-install-cta__desktop {
@@ -4668,10 +4685,6 @@ main>section:nth-of-type(even) .how-num {
 
   .inline-install-cta__action--loop {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .inline-install-cta__loop {
-    grid-row: 1;
   }
 
   .inline-install-cta__desktop {
