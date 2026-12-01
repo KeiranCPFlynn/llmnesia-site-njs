@@ -127,7 +127,7 @@ export function build() {
   };
   const open = {
     t: 4,
-    run: async ({ win }) => {
+    run: async ({ win, page }) => {
       const name = 'Open saved copy of ' + corpus[0].title;
       await win.getByRole('button', { name, exact: true }).dispatchEvent('click', {}, { timeout: 3500 });
       if (!(await win.evaluate(() => window.__calls.includes('OPEN_RESULT')))) {
@@ -137,6 +137,31 @@ export function build() {
       await win.goto(viewerUrl + '?' + params);
       await win.locator('#viewer-transcript .bubble').last().waitFor({ timeout: 5000 });
       await win.addStyleTag({ content: 'html{scrollbar-width:none} #viewer-transcript .bubble{font-size:17px}' });
+      // Keep the chat's header and both messages in view. The viewer smooth-
+      // scrolls the matching message to the top, which leaves the frame mostly
+      // empty, so let that scroll finish, then return to the top. The match
+      // keeps its highlight.
+      await win.evaluate(async () => {
+        const scrollers = () => [document.scrollingElement, ...document.querySelectorAll('*')]
+          .filter(el => el && el.scrollHeight > el.clientHeight + 1);
+        const pos = () => scrollers().map(el => el.scrollTop).join(',');
+        let last = pos(), stable = 0;
+        for (let i = 0; i < 60 && stable < 5; i++) {
+          await new Promise(r => setTimeout(r, 50));
+          const now = pos();
+          stable = now === last ? stable + 1 : 0;
+          last = now;
+        }
+        document.documentElement.style.scrollBehavior = 'auto';
+        for (const el of scrollers()) { el.style.scrollBehavior = 'auto'; el.scrollTop = 0; }
+      });
+      // scrollIntoView also scrolls the render stage around the embedded
+      // window, so put the stage back too.
+      await page.evaluate(() => {
+        for (const el of [document.scrollingElement, ...document.querySelectorAll('*')]) {
+          if (el && (el.scrollTop || el.scrollLeft)) { el.scrollTop = 0; el.scrollLeft = 0; }
+        }
+      });
       console.log('Checked saved transcript for ' + variant);
     },
   };
@@ -144,8 +169,8 @@ export function build() {
     id: variant, dur: 7,
     keys: {
       'cam.x': [[0, 960]],
-      'cam.y': [[0, 308], ...(film.openMessage ? [[3.99, 308], [4, 340]] : [])],
-      'cam.s': [[0, 3.04], ...(film.openMessage ? [[3.99, 3.04], [4, 2.05]] : [])],
+      'cam.y': [[0, 308], ...(film.openMessage ? [[3.99, 308], [4, 437]] : [])],
+      'cam.s': [[0, 3.04], ...(film.openMessage ? [[3.99, 3.04], [4, 2.02]] : [])],
       'phone.o': [[0, 0]],
       'laptop.x': [[0, 360]], 'laptop.y': [[0, 92]], 'laptop.s': [[0, 1]], 'laptop.o': [[0, 1]],
       url: [[0, 'LLMnesia Search'], ...(film.openMessage ? [[4, 'LLMnesia Viewer']] : [])],

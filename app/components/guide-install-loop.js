@@ -5,7 +5,7 @@ import { trackEvent } from '../../lib/analytics';
 import { isProductionAnalyticsHost } from '../../lib/analytics-host';
 
 const FLAG = 'guide-install-loop';
-const MEDIA_ROOT = '/guide-install-loops/v2';
+const MEDIA_ROOT = '/guide-install-loops/v3';
 const DESCRIPTIONS = {
   search: 'Search across your AI chats and jump to a matching message.',
   coding: 'Search saved Claude Code and Codex sessions together.',
