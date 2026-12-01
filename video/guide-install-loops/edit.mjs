@@ -11,15 +11,7 @@ const films = {
       ['claude', 'Trail map for Willow Creek', 'The creek trail map shows two crossings.'],
       ['gemini', 'Trail map for Pine Lake', 'Bring the printed trail map for the lakeside detour.'],
     ],
-    open: 'message',
-  },
-  'keep-copy': {
-    query: 'garden plan',
-    captions: ['Find the chat you saved', 'Open your saved copy'],
-    chats: [
-      ['chatgpt', 'Garden plan for spring', 'Plant the snap peas along the east fence.'],
-    ],
-    open: 'deleted',
+    openMessage: true,
   },
   coding: {
     query: 'lazy load',
@@ -60,10 +52,13 @@ export const meta = {
 export async function setup({ page, win }) {
   // The render stage and extension assets share a task-owned loopback server.
   // Block all off-machine requests before opening a transcript.
-  await page.addStyleTag({ content: '#label{font-size:68px;bottom:35px;padding:15px 30px}' });
+  await page.addStyleTag({ content: `
+    #label { position: fixed; bottom: 24px; padding: 15px 30px; font-size: 68px;
+      background: #13252e; backdrop-filter: none; box-shadow: none; }
+  ` });
   await page.route('**/*', route =>
     route.request().url().startsWith(origin + '/') ? route.continue() : route.abort());
-  if (film.open) {
+  if (film.openMessage) {
     // Let the real viewer initialise its schema in the render profile.
     await win.goto(viewerUrl + '?docId=seed');
     await win.getByText("This conversation isn't in your index yet").waitFor({ state: 'attached', timeout: 5000 });
@@ -97,8 +92,22 @@ export async function setup({ page, win }) {
   }
   await win.addStyleTag({ content: '.shell{visibility:hidden} html{scrollbar-width:none}' });
   await win.locator('input.search').waitFor({ state: 'attached', timeout: 5000 });
-  await win.locator('.dictation-hint[hidden]').evaluateAll(hints => {
-    for (const hint of hints) hint.style.display = 'none';
+  // Frame the real palette tightly and enlarge its small labels for the
+  // embedded player. These presentation overrides apply only to the capture.
+  await win.locator('input.search').evaluate(input => {
+    const style = document.createElement('style');
+    style.textContent = `
+      .backdrop { padding-top: 17px; background: #e8eff0; }
+      .search { font-size: 22px; }
+      .search-meta { margin-top: 4px; }
+      .dictation-hint[hidden] { display: none; }
+      .result-btn { padding-block: 6px; }
+      .result-title { font-size: 19px !important; }
+      .platform-pill { font-size: 16px; max-width: none; }
+      .snippet { font-size: 15px; -webkit-line-clamp: 1; }
+      .result-btn .meta { display: none; }
+    `;
+    input.getRootNode().append(style);
   });
 }
 
@@ -119,20 +128,15 @@ export function build() {
   const open = {
     t: 4,
     run: async ({ win }) => {
-      const name = (film.open === 'deleted' ? 'Open ' : 'Open saved copy of ') + corpus[0].title;
+      const name = 'Open saved copy of ' + corpus[0].title;
       await win.getByRole('button', { name, exact: true }).dispatchEvent('click', {}, { timeout: 3500 });
       if (!(await win.evaluate(() => window.__calls.includes('OPEN_RESULT')))) {
         throw new Error('The product did not request to open the selected result.');
       }
-      const params = new URLSearchParams({ docId: corpus[0].id });
-      if (film.open === 'deleted') params.set('via', 'deleted');
-      else {
-        params.set('msg', '1');
-        params.set('q', film.query);
-      }
+      const params = new URLSearchParams({ docId: corpus[0].id, msg: '1', q: film.query });
       await win.goto(viewerUrl + '?' + params);
       await win.locator('#viewer-transcript .bubble').last().waitFor({ timeout: 5000 });
-      await win.addStyleTag({ content: 'html{scrollbar-width:none}' });
+      await win.addStyleTag({ content: 'html{scrollbar-width:none} #viewer-transcript .bubble{font-size:17px}' });
       console.log('Checked saved transcript for ' + variant);
     },
   };
@@ -140,14 +144,14 @@ export function build() {
     id: variant, dur: 7,
     keys: {
       'cam.x': [[0, 960]],
-      'cam.y': [[0, 445], ...(film.open ? [[3.99, 445], [4, 465]] : [])],
-      'cam.s': [[0, 1.86], ...(film.open ? [[3.99, 1.86], [4, 1.47]] : [])],
+      'cam.y': [[0, 308], ...(film.openMessage ? [[3.99, 308], [4, 340]] : [])],
+      'cam.s': [[0, 3.04], ...(film.openMessage ? [[3.99, 3.04], [4, 2.05]] : [])],
       'phone.o': [[0, 0]],
       'laptop.x': [[0, 360]], 'laptop.y': [[0, 92]], 'laptop.s': [[0, 1]], 'laptop.o': [[0, 1]],
-      url: [[0, 'LLMnesia Search'], ...(film.open ? [[4, 'LLMnesia Viewer']] : [])],
-      'label.html': [[0, film.captions[0]], ...(film.open ? [[4, film.captions[1]]] : [])],
+      url: [[0, 'LLMnesia Search'], ...(film.openMessage ? [[4, 'LLMnesia Viewer']] : [])],
+      'label.html': [[0, film.captions[0]], ...(film.openMessage ? [[4, film.captions[1]]] : [])],
       'label.o': [[0, 1]],
     },
-    actions: [...type, check, ...(film.open ? [open] : [])],
+    actions: [...type, check, ...(film.openMessage ? [open] : [])],
   }];
 }

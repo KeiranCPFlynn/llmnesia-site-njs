@@ -52,7 +52,7 @@
   ],
   "headers": [
     {
-      "source": "/guide-install-loops/v1/:path*",
+      "source": "/guide-install-loops/v2/:path*",
       "headers": [
         {
           "key": "Cache-Control",

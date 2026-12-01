@@ -9,20 +9,23 @@ preview inside the existing guide install box.
 ## What changed
 
 The primary CTA on each blog guide is eligible. On desktop, the preview
-sits beside the install button. On mobile, it follows the computer-link form
-and its note. A small pause button sits below the picture. Guides that lack
-an intro CTA use their end-of-article box. Loss and export guides use the
-existing search clip because the saved-copy clip's text was hard to read at
-the displayed size. The saved-copy render is retained in the assets. Other
-coding and Google AI Mode guides use their specific clips, and search is the
-default elsewhere. The original landing experience renders until PostHog
-returns an explicit arm.
+sits beside the install button in a card that can extend into the right
+gutter. The button keeps its original padding and stays on one line. On
+mobile, the preview follows the computer-link form and its note. A small
+pause button sits below the picture. Guides that lack an intro CTA use their
+end-of-article box.
 
-The loop loads near the viewport, plays silently when at least half in view,
-and pauses when scrolled away or when the tab is hidden. Readers can pause
-it. Reduced-motion readers see a static poster and download no video. The
-search clip uses fictional chats and opens the exact matching message in the
-extension viewer.
+Loss and export guides use the search clip. Other coding and Google AI Mode
+guides use their specific clips, and search is the default elsewhere. The
+three v2 renders zoom in on the product, with larger search text, result
+titles and platform badges. The search clip uses fictional chats and opens
+the exact matching message in the extension viewer. The unused saved-copy
+clip and poster were removed from v1 after checking for references.
+
+The original landing experience renders until PostHog returns an explicit
+arm. The loop loads near the viewport, plays silently when at least half in
+view, and pauses when scrolled away or when the tab is hidden. Readers can
+pause it. Reduced-motion readers see a static poster and download no video.
 
 ## File sizes and transfer
 
@@ -31,20 +34,19 @@ The WebM and MP4 files have the same burnt-in captions.
 
 | Clip | WebM bytes | MP4 bytes | Poster bytes |
 | --- | ---: | ---: | ---: |
-| Search | 72,785 | 70,811 | 20,991 |
-| Keep a copy (unused) | 34,484 | 38,980 | 18,213 |
-| Coding sessions | 34,199 | 36,268 | 17,062 |
-| Google AI Mode | 37,947 | 42,194 | 17,404 |
+| Search | 87,734 | 88,562 | 42,086 |
+| Coding sessions | 52,937 | 65,881 | 35,295 |
+| Google AI Mode | 68,676 | 60,361 | 37,703 |
 
 Vercel configuration sets `Cache-Control: public, max-age=31536000, immutable`
-on the versioned `/guide-install-loops/v1/` paths. Use a new versioned path
-when replacing a clip. The heaviest visitor download is about 94 KB for one
+on the versioned `/guide-install-loops/v2/` paths. Use a new versioned path
+when replacing a clip. The heaviest visitor download is about 131 KB for one
 video format plus its poster. At roughly 10,000 monthly guide landings and
-50% treatment, a cold-cache estimate is about 0.47 GB per month if each
-treatment landing sees one preview and downloads the largest clip. More guide
-visits in the same session can increase requests. Reuse of the three active clips and
-lazy loading reduce transfer. Production CDN headers remain to be verified
-after deployment.
+50% treatment, the cold-cache estimate is about 0.65 GB per month if every
+treatment landing sees the largest clip. More guide visits in the same
+session can increase requests. Reuse of the three active clips and lazy
+loading reduce transfer. Production CDN headers remain to be verified after
+deployment.
 
 ## PostHog setup for approval
 
@@ -82,24 +84,28 @@ deployment, and the exact PostHog setup and launch above.
 
 ## Local verification
 
-The four loops were rendered sequentially at low priority using the existing
-site renderer from `claude/video-content-strategy-52667f`, with the public
-extension 0.4.29 UI and synthetic fixtures. The renderer checked the expected
-search results and both viewer transitions. Desktop and mobile screenshots
-use the same recovery guide and a local flag stub.
+The three v2 loops were rendered sequentially at low priority using the
+existing site renderer from `claude/video-content-strategy-52667f`, with
+the public extension 0.4.29 UI and synthetic fixtures. The renderer checked
+the expected results and the search clip’s transition to the matching
+message. Titles and platform badges were checked visually at 380 px.
+Desktop and mobile screenshots use the same recovery guide and a local
+flag stub.
 
 The revised build passed on 1 December 2026, including the static export
 and localization checks. Offline Chromium checked flag loading, search
 selection for loss and export guides, both event counts, playback controls,
 off-screen pausing, and poster-only requests with reduced motion.
 
-On the recovery guide, the CTA box began at the same page position in both
-arms at both widths. At 390 px, the email button's top-left was identical
-in both arms (x 45, y 1103.72 in page coordinates), with the 300 px preview
-below the form note. At 1440 px, the install button's top-left also matched
-(x 413, y 824.53). The 384 px preview fit beside it, and the longer install
-label wrapped to two lines in treatment. The 26 × 26 px pause control sat
-below the picture at both widths.
+On the recovery guide, the CTA box starts at the same page position in
+both arms at both widths. At 1440 px, the single-line desktop button
+matches control at x 413, y 824.53 in page coordinates. It measures
+317.05 × 51.19 px with 12 px vertical and 32 px horizontal padding. The
+preview is 392.95 px wide. At 390 px, the 300 × 32 px email button also
+matches control, at x 45, y 1103.72. The 300 px preview follows the form
+note. The 26 × 26 px pause control sits below the picture at both widths.
+All four screenshots were recaptured. The two control images were
+byte-for-byte identical to the previous captures.
 
 | Viewport | Control | Loop |
 | --- | --- | --- |
