@@ -2,6 +2,8 @@
 
 The ten guides were selected by November 2026 Search Console impressions. Each entry below shows the full opening paragraph and first FAQ answer before and after. Product claims were checked against the extension’s browser capture, history import, and Claude Code import implementations.
 
+Build and static content checks passed on 1 December 2026.
+
 Founder decision: approve the exact copy below and deployment of this branch. Start the four-week read on the deployment date. Track guide install-click rate and name searches for this cohort and use the fixed AI Overview query list for the mention measure.
 
 ## google-ai-mode-history
@@ -12,7 +14,7 @@ Founder decision: approve the exact copy below and deployment of this branch. St
 
 **Opening after**
 
-**To find your Google AI Mode history, open [google.com/ai](https://www.google.com/ai), select AI Mode history in the left sidebar, and choose a conversation.** With Google AI Mode access enabled, LLMnesia can import the chats Google still shows you and keep a searchable copy on your computer. To resume the original chat, sign in to the account you used and ask a follow-up in the Ask anything box.
+**To find your Google AI Mode history, open [google.com/ai](https://www.google.com/ai), select AI Mode history in the left sidebar, and choose a conversation.** Turn on Google AI Mode access under Google AI Mode in LLMnesia's settings to import chats still visible in your Google account and search your copies on your computer. To resume the original chat, sign in to the account you used and ask a follow-up in the Ask anything box.
 
 **First FAQ**
 
@@ -24,7 +26,7 @@ No. AI Mode is part of Google Search, so its conversations are saved with your S
 
 **Answer after**
 
-AI Mode history lives in Google Search. Gemini and AI Studio each keep their own history. Open Google AI Mode and select AI Mode history in the left sidebar to see your saved chats. With Google AI Mode access enabled, LLMnesia can import the chats Google still shows you and keep a searchable copy on your computer.
+AI Mode history lives in Google Search. Gemini and AI Studio each keep their own history. Open Google AI Mode and select AI Mode history in the left sidebar to see your saved chats. Turn on Google AI Mode access under Google AI Mode in LLMnesia's settings to import chats still visible in your Google account and search your copies on your computer.
 
 [Google Search Help on AI Mode history](https://support.google.com/websearch/answer/16011537)
 
@@ -36,7 +38,7 @@ AI Mode history lives in Google Search. Gemini and AI Studio each keep their own
 
 **Opening after**
 
-**ChatGPT cannot restore a chat you deleted through the app, API, or support.** For future chats, LLMnesia saves a searchable copy on your computer as you use ChatGPT after installing the extension. If a chat is missing, check Archived Chats and the original account or workspace before assuming you deleted it.
+**ChatGPT cannot restore a chat you deleted through the app, API, or support.** Once installed, LLMnesia keeps a searchable copy of your new ChatGPT chats on your computer. If a chat is missing, check Archived Chats and the original account or workspace before assuming you deleted it.
 
 **First FAQ**
 
@@ -48,7 +50,7 @@ Not directly. Once you delete a ChatGPT conversation, it is removed from your ac
 
 **Answer after**
 
-ChatGPT cannot restore a deleted chat through the app, API, or support. Check Archived Chats and the original account or workspace if you are unsure whether you deleted it. For future chats, LLMnesia saves a searchable copy on your computer as you use ChatGPT after installing the extension.
+ChatGPT cannot restore a deleted chat through the app, API, or support. Browser history can help you find the original URL, and browser cache, a shared link that still works, or a data export from before deletion may contain some or all of the text. Check Archived Chats and the original account or workspace if you are unsure whether you deleted it. If LLMnesia saved the chat before deletion, you can search that copy on your computer.
 
 [OpenAI on deleting and archiving chats](https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt)
 
@@ -60,7 +62,7 @@ ChatGPT cannot restore a deleted chat through the app, API, or support. Check Ar
 
 **Opening after**
 
-**You cannot undo a confirmed chat deletion in Claude.** LLMnesia saves a searchable copy of your Claude chats on your computer as you use Claude after installing the extension. Before assuming a chat was deleted, check older history, the project it belonged to, and the account you used.
+**You cannot undo a confirmed chat deletion in Claude.** Install LLMnesia to start keeping searchable copies of your Claude chats on your computer. Before assuming a chat was deleted, check older history, the project it belonged to, and the account you used.
 
 **First FAQ**
 
@@ -72,7 +74,7 @@ Not directly. Once you delete a Claude conversation, it is removed from your acc
 
 **Answer after**
 
-You cannot undo a confirmed chat deletion in Claude. If a chat is missing, first check older history, the project it belonged to, and the account you used. LLMnesia saves a searchable copy on your computer as you use Claude after installing the extension.
+You cannot undo a confirmed chat deletion in Claude. Your browser history may turn up the URL, while a cached page, a shared link that still works, or an earlier data export may preserve some or all of the conversation. If you are unsure it was deleted, check older history, the project, and the account you used. You can also look for a copy LLMnesia saved before deletion.
 
 [Anthropic on deleting Claude chats](https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation)
 
@@ -84,7 +86,7 @@ You cannot undo a confirmed chat deletion in Claude. If a chat is missing, first
 
 **Opening after**
 
-**ChatGPT removes a deleted chat from your history immediately and normally schedules server deletion within 30 days, with legal and security exceptions.** LLMnesia saves a searchable copy on your computer as you use ChatGPT after installing the extension, so you can keep chats you saved before deletion. Regular and archived chats stay until you delete them or a workspace retention policy removes them. [OpenAI's retention guide](https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt) explains the timing.
+**ChatGPT removes a deleted chat from your history immediately and normally schedules server deletion within 30 days, with legal and security exceptions.** With LLMnesia installed, any new ChatGPT chats it saves remain searchable on your computer even if you later delete them from ChatGPT. Regular and archived chats stay until you delete them or a workspace retention policy removes them. [OpenAI's retention guide](https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt) explains the timing.
 
 **First FAQ**
 
@@ -96,7 +98,7 @@ When you delete a ChatGPT conversation, it is removed from your account view imm
 
 **Answer after**
 
-ChatGPT removes a deleted chat from your history immediately and normally schedules server deletion within 30 days, with legal and security exceptions. You cannot use that window to restore the chat. LLMnesia saves a searchable copy on your computer as you use ChatGPT after installing the extension, so you can keep chats you saved before deletion.
+ChatGPT removes a deleted chat from your history immediately and normally schedules server deletion within 30 days, with legal and security exceptions. You cannot use that window to restore the chat. If LLMnesia saved a copy on your computer before deletion, you can still search it there.
 
 [OpenAI on chat retention and deletion](https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt)
 
@@ -108,7 +110,7 @@ ChatGPT removes a deleted chat from your history immediately and normally schedu
 
 **Opening after**
 
-**If a ChatGPT conversation disappears, check the account, workspace, and Archived Chats, then reload the history before assuming it was deleted.** LLMnesia saves a searchable copy on your computer as you use ChatGPT after installing the extension, so you can find chats it already saved even if the sidebar stops showing them.
+**If a ChatGPT conversation disappears, check the account, workspace, and Archived Chats, then reload the history before assuming it was deleted.** If you've been using LLMnesia, search the copies it has already saved on your computer, even if the chat no longer appears in the sidebar.
 
 **First FAQ**
 
@@ -156,7 +158,7 @@ Whether your employer can see your ChatGPT conversations depends on three things
 
 **Opening after**
 
-Your employer generally has no direct access through OpenAI to chats in an unmanaged personal ChatGPT account, while access in a company-managed account depends on its plan, settings, and permissions. If workplace policy allows you to keep copies, LLMnesia saves a searchable copy on your computer as you use ChatGPT after installing the extension. Activity on a work device or network may still be monitored. This post breaks down each layer so you know exactly where you stand.
+Your employer generally has no direct access through OpenAI to chats in an unmanaged personal ChatGPT account, while access in a company-managed account depends on its plan, settings, and permissions. Activity on a work device or network may still be monitored. This post breaks down each layer so you know exactly where you stand.
 
 **First FAQ**
 
@@ -168,7 +170,7 @@ It depends on the account, device, and network. On a personal ChatGPT account, y
 
 **Answer after**
 
-Your employer generally has no direct access through OpenAI to chats in an unmanaged personal ChatGPT account. Access in a company-managed account depends on its plan, settings, and permissions. A work device or network may be monitored regardless of account. If workplace policy allows you to keep copies, LLMnesia saves a searchable copy on your computer as you use ChatGPT after installing the extension.
+Your employer generally has no direct access through OpenAI to chats in an unmanaged personal ChatGPT account. Access in a company-managed account depends on its plan, settings, and permissions. A work device or network may be monitored regardless of account.
 
 [OpenAI on managed-account access](https://help.openai.com/en/articles/20001067-data-access-for-your-managed-chatgpt-account)
 
@@ -180,7 +182,7 @@ Resuming an old AI conversation is more than reopening it. When you reopen a cha
 
 **Opening after**
 
-To resume a saved AI conversation, reopen it from your ChatGPT, Claude, or Gemini history and send a follow-up in the same thread. LLMnesia saves a searchable copy on your computer as you use these assistants after installing the extension, so you can find the thread by what you said and reopen the original while it is still available. In long threads, earlier messages may fall outside the model's context. This guide covers both, plus how to carry context forward when you cannot just reopen the original.
+To resume a saved AI conversation, reopen it from your ChatGPT, Claude, or Gemini history and send a follow-up in the same thread. Once LLMnesia is installed, you can search the chats it saves on your computer by what you wrote, then reopen the original while it is still available. In long threads, earlier messages may fall outside the model's context. This guide covers both, plus how to carry context forward when you cannot just reopen the original.
 
 **First FAQ**
 
@@ -192,7 +194,7 @@ Yes. Reopen the conversation from your history and send a new message, and ChatG
 
 **Answer after**
 
-Yes. Reopen the saved conversation in ChatGPT and send a follow-up in the same thread. In long conversations, earlier messages may fall outside the model's context. LLMnesia saves a searchable copy on your computer as you use ChatGPT after installing the extension, so you can find what you said and reopen the original while it is still available.
+Yes. Reopen the saved conversation in ChatGPT and send a follow-up in the same thread. In long conversations, earlier messages may fall outside the model's context. If LLMnesia has saved the chat to your computer, search for a phrase you remember and reopen the original while it is still available.
 
 ## where-does-claude-code-store-history
 
@@ -226,7 +228,7 @@ ChatGPT conversation history is stored on OpenAI's servers, tied to your account
 
 **Opening after**
 
-ChatGPT stores your saved conversation history on OpenAI's servers under your account. LLMnesia saves a searchable copy on your computer as you use ChatGPT after installing the extension, and can import the chats still in your account. When you sign in to ChatGPT on another device, the sidebar loads your saved chats from OpenAI.
+ChatGPT stores your saved conversation history on OpenAI's servers under your account. With LLMnesia, you can search new ChatGPT chats saved on your computer after installation and import older ones still in your account. When you sign in to ChatGPT on another device, the sidebar loads your saved chats from OpenAI.
 
 **First FAQ**
 
@@ -238,4 +240,4 @@ ChatGPT conversation history is stored on OpenAI's servers, tied to your account
 
 **Answer after**
 
-ChatGPT stores your saved conversation history on OpenAI's servers under your account and loads it when you sign in. For a searchable copy on your computer, LLMnesia saves chats as you use ChatGPT after installing the extension and can import the chats still in your account.
+ChatGPT stores your saved conversation history on OpenAI's servers under your account and loads it when you sign in. Install LLMnesia to keep new chats searchable on your computer. You can also import existing chats that are still in your ChatGPT account.
