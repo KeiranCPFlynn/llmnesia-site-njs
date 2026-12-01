@@ -17,7 +17,7 @@ ctaHeadline: "Search your saved Claude Code sessions by keyword alongside your b
 ctaButtonLabel: "Search Claude Code sessions, free"
 faq:
   - question: "Where does Claude Code store conversation history?"
-    answer: "By default, local Claude Code session transcripts are JSONL files in project subfolders under ~/.claude/projects. If you started Claude Code with CLAUDE_CONFIG_DIR set, look under projects in that configuration directory instead."
+    answer: "Claude Code stores local session transcripts as .jsonl files in project subfolders under ~/.claude/projects/ by default. If you use CLAUDE_CONFIG_DIR, check the projects folder under that directory. You can import the session files you still have into LLMnesia to keep a searchable copy on your computer."
   - question: "What format are Claude Code session files in?"
     answer: "Session transcripts use JSON Lines (.jsonl), with one JSON object per line. A file can contain prompts, replies, tool calls, tool results and metadata."
   - question: "Can I find a session from another project?"
@@ -45,7 +45,7 @@ relatedSlugs:
   - "where-is-chatgpt-history-stored"
 ---
 
-**Claude Code stores local session history under `~/.claude/projects/` by default.** Look inside the folder for the project you worked in. Its `.jsonl` files contain saved session transcripts. If you use `CLAUDE_CONFIG_DIR`, look in the `projects` folder under that directory instead. For the equivalent paths in OpenAI's Codex, see [where Codex stores session history](/blog/where-does-codex-store-session-history).
+**Claude Code stores local session transcripts as `.jsonl` files in project subfolders under `~/.claude/projects/` by default.** Import the session files you still have into LLMnesia to keep a searchable copy on your computer alongside your browser AI chats. If you use `CLAUDE_CONFIG_DIR`, look in the `projects` folder under that directory instead. For the equivalent paths in OpenAI's Codex, see [where Codex stores session history](/blog/where-does-codex-store-session-history).
 
 ## Find the session folder on your computer
 
