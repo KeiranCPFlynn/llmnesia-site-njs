@@ -1,9 +1,9 @@
 ---
-title: "Deleted Grok Chats: No Undo, But Check These"
+title: "Deleted Grok Chats: Check the 30-Day Deleted Folder"
 slug: "recover-deleted-grok-conversation"
-description: "Grok has no trash folder, so deleted conversations cannot be restored. Act fast on the browser cache window, then check backups of chats saved beforehand."
+description: "Grok keeps deleted chats on a Deleted Conversations page for 30 days before removing them for good. Check there first, then your browser history and backups."
 publishDate: "2026-04-23"
-updatedDate: "2026-09-02"
+updatedDate: "2026-12-01"
 author: "Keiran Flynn"
 primaryKeyword: "recover deleted grok conversation"
 secondaryKeywords:
@@ -15,7 +15,7 @@ secondaryKeywords:
 intent: "informational"
 faq:
   - question: "Can you recover a deleted Grok conversation?"
-    answer: "Not directly. Once you delete a conversation from your Grok history, there is no recovery mechanism in the interface. Partial recovery may be possible immediately after deletion through browser cache or your browser's recently closed tabs. If you had LLMnesia installed and the conversation was indexed before deletion, the content is available in your local index."
+    answer: "Often, if you act within 30 days. Grok lists recently deleted chats on its Deleted Conversations page (grok.com/deleted-conversations) and permanently deletes them after 30 days. Check that page first. After 30 days, the only copies left are ones saved elsewhere, such as a browser cache, an export, or an LLMnesia copy made before deletion."
   - question: "Will xAI support restore a deleted Grok conversation?"
     answer: "xAI does not restore deleted conversations through customer support as a standard service. Deletion is treated as a user action with no administrative recovery path. Grok conversations are tied to your X account, and X's data policies apply."
   - question: "What if I deleted a Grok conversation by accident right now?"
@@ -40,19 +40,19 @@ relatedSlugs:
   - "how-to-backup-ai-conversations"
 ---
 
-**You have a few real shots at recovering a deleted Grok conversation, and they work best in the first minute.** Press your browser's back button or reopen the last closed tab right away, since a cached copy often survives briefly after deletion. For older chats, recovery depends on a backup you already had, which is why an automatic local copy is the only dependable long-term fix.
+**Check Grok's Deleted Conversations page first: Grok keeps deleted chats there for 30 days before deleting them permanently.** Open [grok.com/deleted-conversations](https://grok.com/deleted-conversations) while signed in to the account you used and look for the chat. Once the 30 days have passed, recovery depends on a copy saved somewhere else, which is why an automatic local copy is the dependable long-term fix.
 
-Grok conversations deleted from your history are not recoverable through the interface. There is no trash bin, no undo, and no support-assisted recovery. What's possible depends entirely on what happened immediately after the deletion and what backup mechanisms were in place beforehand.
+On 1 December 2026, that page said: "Conversations marked for deletion will be permanently deleted after 30 days." xAI support does not offer a separate recovery service, so after that window, what's possible depends on what backups were in place beforehand.
 
 ## What deletion means in Grok
 
 When you delete a conversation from Grok:
 
-1. It disappears from your Grok history immediately
-2. The direct URL to that conversation no longer loads the content
-3. The conversation is removed from xAI's systems tied to your X account
+1. It disappears from your Grok chat list immediately
+2. It moves to the Deleted Conversations page (grok.com/deleted-conversations)
+3. After 30 days there, Grok deletes it permanently
 
-There is no confirmation step by default, and no recovery option. If you're looking at your Grok sidebar and don't see the conversation, it's gone from xAI's servers.
+If a chat is missing from your sidebar, check the Deleted Conversations page before assuming it is gone.
 
 ## The X account integration
 
@@ -60,7 +60,7 @@ Grok conversations are stored as part of your X account data. This has implicati
 
 - **Cross-platform deletion:** Deleting from grok.com also removes it from x.com/i/grok
 - **No separate archive:** There's no "Grok data" section in X settings that retains deleted conversations
-- **Account-level persistence:** Your Grok history persists as long as your X account exists, but individual deletions are permanent
+- **Account-level persistence:** Your Grok history persists as long as your X account exists, and deleted chats are kept for 30 days on the Deleted Conversations page before permanent deletion
 
 Before assuming a conversation is fully lost, check if you might have accessed it from a different device or browser where a cached version might still exist.
 
@@ -70,17 +70,18 @@ Sometimes what looks like a deleted conversation is actually a case of deleted G
 
 - **Wrong X/Grok account:** if you're signed into a different X account than the one the conversation was created under, that history simply won't appear — it isn't missing, it's attached to another login.
 - **Browser profile mismatch:** using a different browser profile, a private/incognito window, or a separate browser entirely can show a blank or different history list even though the conversation still exists under your usual profile.
-- **Conversation permanently deleted:** if it was intentionally or accidentally deleted, it's removed from xAI's systems and won't reappear in settings no matter how you look for it.
+- **Conversation deleted:** a deleted chat moves to the Deleted Conversations page for 30 days. After that it is removed permanently and won't reappear.
 - **UI or settings changes:** xAI periodically updates the Grok interface, and conversations can appear to be missing simply because they've moved to a different tab, list, or view than before.
 - **Temporary loading issue:** history lists can fail to load fully due to a slow connection or a temporary glitch, making conversations look absent when they're still on the server.
 
 **Quick checklist before you conclude anything is lost:**
 
-1. Refresh the page and sign in again to rule out a stale session.
-2. Confirm you're checking the correct X username/account.
-3. Check both access paths — grok.com and x.com/i/grok — since one may show a conversation the other doesn't.
-4. Search your browser history for the conversation's URL.
-5. Check any local indexed copy, such as an LLMnesia index, in case the conversation was captured before it went missing from settings.
+1. Open grok.com/deleted-conversations to see whether the chat was deleted in the last 30 days.
+2. Refresh the page and sign in again to rule out a stale session.
+3. Confirm you're checking the correct X username/account.
+4. Check both access paths — grok.com and x.com/i/grok — since one may show a conversation the other doesn't.
+5. Search your browser history for the conversation's URL.
+6. Check any local indexed copy, such as an LLMnesia index, in case the conversation was captured before it went missing from settings.
 
 If your history looks thin generally, it may also be worth reviewing [Grok conversation history limits](/blog/grok-conversation-history-limits) to see whether retention limits, not a bug or account mismatch, explain what you're seeing.
 
@@ -167,6 +168,6 @@ Grok conversations may be used to train xAI models unless you opt out in your X 
 
 ## The recovery reality
 
-For Grok, as with all AI platforms, the honest answer is: recovery after deletion is only possible in a narrow window immediately following the deletion (browser cache), or if a backup mechanism was in place beforehand (LLMnesia, manual export).
+For Grok, the honest answer is: check the Deleted Conversations page first, because Grok keeps deleted chats there for 30 days. After that, recovery is only possible from a copy made beforehand (LLMnesia, a manual export) or, right after deletion, from a browser cache.
 
 The prevention stack — LLMnesia for automatic local indexing, external sharing for important conversations, and immediate copying of critical outputs — eliminates the loss scenario before it can happen. The recovery scenario is always harder than prevention.
