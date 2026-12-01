@@ -1,5 +1,6 @@
 import ComputerLinkCapture from './computer-link-capture';
 import InstallLink from './install-link';
+import GuideInstallLoop from './guide-install-loop';
 
 // Friendly display names for the platforms LLMnesia supports. Keys match the
 // platform tokens produced by getCtaProps() in lib/content.js. Unsupported
@@ -156,7 +157,8 @@ export default function InlineInstallCta({
   placement = 'inline',
   slug = null,
   headline = null,
-  buttonLabel = null
+  buttonLabel = null,
+  guideLoop = null
 }) {
   const framing = headline || buildCopy(platform, family);
   const recoveryGuide = RECOVERY_SEARCH_GUIDES[platform] || GENERIC_RECOVERY_SEARCH_GUIDE;
@@ -174,6 +176,29 @@ export default function InlineInstallCta({
     utm_content: platform || 'generic',
     ...(slug && { utm_term: slug })
   };
+
+  const action = (
+    <>
+      {/* Desktop: lead with the native store for the visitor's browser. */}
+      <div className="inline-install-cta__desktop">
+        <InstallLink className="button button-large" utm={utm}>
+          {buttonLabel || 'Add to Chrome, free'}
+        </InstallLink>
+        <p className="inline-install-cta__note">For Chrome and Edge on a computer. {platform === 'character-ai' ? 'Free local search. Optional encrypted Vault sync.' : 'No account. No cloud. Your chats stay local.'}</p>
+      </div>
+
+      {/* Mobile: install is a dead end, so capture an email to send the link. */}
+      <ComputerLinkCapture
+        lead="LLMnesia requires Chrome or Edge on a computer. The extension doesn’t run on phones or tablets. Email yourself the install link to open on your computer."
+        utm={{
+          utm_source: 'blog',
+          utm_medium: 'mobile_capture_fallback',
+          utm_campaign: 'mobile_install_link',
+          ...(slug && { utm_term: slug })
+        }}
+      />
+    </>
+  );
 
   return (
     <aside
@@ -198,26 +223,13 @@ export default function InlineInstallCta({
         )}
       </div>
 
-      <div className="inline-install-cta__action">
-        {/* Desktop: lead with the native store for the visitor's browser. */}
-        <div className="inline-install-cta__desktop">
-          <InstallLink className="button button-large" utm={utm}>
-            {buttonLabel || 'Add to Chrome, free'}
-          </InstallLink>
-          <p className="inline-install-cta__note">For Chrome and Edge on a computer. {platform === 'character-ai' ? 'Free local search. Optional encrypted Vault sync.' : 'No account. No cloud. Your chats stay local.'}</p>
-        </div>
-
-        {/* Mobile: install is a dead end, so capture an email to send the link. */}
-        <ComputerLinkCapture
-          lead="LLMnesia requires Chrome or Edge on a computer. The extension doesn’t run on phones or tablets. Email yourself the install link to open on your computer."
-          utm={{
-            utm_source: 'blog',
-            utm_medium: 'mobile_capture_fallback',
-            utm_campaign: 'mobile_install_link',
-            ...(slug && { utm_term: slug })
-          }}
-        />
-      </div>
+      {guideLoop ? (
+        <GuideInstallLoop family={family} loop={guideLoop} placement={placement} slug={slug}>
+          {action}
+        </GuideInstallLoop>
+      ) : (
+        <div className="inline-install-cta__action">{action}</div>
+      )}
 
       {showVaultTeaser && (
         <p className="inline-install-cta__vault" data-cta-vault={family}>

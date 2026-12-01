@@ -4579,6 +4579,44 @@ main>section:nth-of-type(even) .how-num {
   flex: 0 0 auto;
 }
 
+.inline-install-cta__action--loop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 16rem);
+  align-items: start;
+  flex: 1 1 100%;
+  gap: 1rem;
+}
+
+.inline-install-cta__loop {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--t-paper);
+}
+
+.inline-install-cta__loop video,
+.inline-install-cta__loop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inline-install-cta__loop-toggle {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.4rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  background: var(--t-paper);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
 .inline-install-cta__desktop {
   display: grid;
   justify-items: start;
@@ -4626,6 +4664,14 @@ main>section:nth-of-type(even) .how-num {
 
   .inline-install-cta__action {
     width: 100%;
+  }
+
+  .inline-install-cta__action--loop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inline-install-cta__loop {
+    grid-row: 1;
   }
 
   .inline-install-cta__desktop {

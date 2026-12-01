@@ -7,7 +7,8 @@ import {
   getVideoForEntry,
   getRelatedLinks,
   getStaticParamsForType,
-  renderMdxWithCta
+  renderMdxWithCta,
+  splitAfterIntro
 } from '../../../lib/content';
 import { buildPageMetadata, buildOgImageUrl } from '../../../lib/metadata';
 import {
@@ -43,6 +44,14 @@ export async function generateMetadata({ params }) {
   });
 }
 
+function getGuideLoop({ platform, family, slug }) {
+  if (platform === 'google-ai-mode') return 'google-ai-mode';
+  if (platform === 'claude-code' || platform === 'zcode' || /(?:^|-)codex(?:-|$)/.test(slug)) {
+    return 'coding';
+  }
+  return family === 'loss' || family === 'export' ? 'keep-copy' : 'search';
+}
+
 export default async function BlogArticlePage({ params }) {
   const { slug } = await params;
   const entry = getContentBySlug('blog', slug);
@@ -52,9 +61,11 @@ export default async function BlogArticlePage({ params }) {
   }
 
   const ctaProps = getCtaProps(entry);
+  const guideLoop = getGuideLoop(ctaProps);
+  const inline = Boolean(splitAfterIntro(entry.content));
   const demo = getDemoForEntry(entry);
   const video = getVideoForEntry(entry);
-  const body = await renderMdxWithCta(entry.content, ctaProps, {
+  const body = await renderMdxWithCta(entry.content, { ...ctaProps, guideLoop: inline ? guideLoop : null }, {
     demoScenes: demo ? demo.scenes : null,
     video
   });
@@ -90,7 +101,7 @@ export default async function BlogArticlePage({ params }) {
       breadcrumb={breadcrumb}
       schemas={schemas}
       relatedLinks={getRelatedLinks(entry)}
-      ctaProps={ctaProps}
+      ctaProps={{ ...ctaProps, guideLoop: inline ? null : guideLoop }}
     />
   );
 }
