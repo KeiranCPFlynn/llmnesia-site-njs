@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.4.30",
+    "date": "2026-12-01",
+    "published": true,
+    "curated": true,
+    "title": "Exact phrase search",
+    "summary": "Search can now match an exact phrase. This update also fixes ChatGPT history imports that stopped early, new Gemini chats saved twice, and saved memories on ChatGPT.",
+    "highlights": [
+      "Choose Exact phrase in Full Search filters, or wrap words in double quotes, to find chats with those words together and in order.",
+      "ChatGPT history import keeps going when ChatGPT sends back a short page, and tells you if the list may be incomplete.",
+      "A new Gemini chat is saved once, even when Gemini gives it a new link partway through.",
+      "On ChatGPT, typing in the memory form stays in the form, and Insert memories fills the message box again.",
+      "Searches written as full questions focus on the words that carry the topic."
+    ]
+  },
+  {
     "version": "0.4.29",
     "date": "2026-11-27",
     "published": true,
