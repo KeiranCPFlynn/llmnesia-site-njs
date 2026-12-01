@@ -149,3 +149,45 @@ Read four weeks after the founder deploys: page-level CTR in Search Console,
 final data, against the 1 to 28 November baseline in the table above, keeping
 average position within about one place. Success is a 50% relative CTR lift on
 at least half the rewritten pages.
+
+## Added 1 December: backup pages (G11)
+
+Below the 900-impression threshold, added because the founder asked about the
+backup angle and the data shows the same zero-click pattern at winnable
+positions. Neither page is experiment-frozen and neither snippet had changed
+since publication.
+
+| Page | Nov impressions | Nov CTR |
+|---|---:|---:|
+| how-to-backup-ai-conversations | 397 | 0.00% |
+| ai-chat-history-backup-strategy | 192 | 0.00% |
+
+All-time context: how-to-backup-ai-conversations has 1,040 impressions and 1
+click; it sits at position 2-3 for "how to back up ai conversations to cloud
+storage" (44 impressions) and for "do any of the consumer ai systems save
+conversations locally as files i can access directly?" (42) with zero clicks.
+The strategy page holds position 2.7 for "how to back up ai conversations to
+cloud storage" and 4.7 for "local storage to cloud sync for ai chats", also
+with zero clicks.
+
+### how-to-backup-ai-conversations
+
+- Old title (55 with suffix): "How to Back Up AI Conversations: Local, Export & Vault"
+- New title (48): "How to Back Up AI Conversations on Every Platform"
+- Old description (137): "Build a reliable AI chat backup with official exports, a searchable local index, and optional end-to-end encrypted Vault sync across desktops."
+- New description (152): "ChatGPT, Claude, Gemini and Character.AI have official exports. Grok, DeepSeek, Perplexity and Mistral have none. Here is how to back up all of them."
+
+Claims verified in body: ChatGPT, Claude, Gemini and Character.AI sections
+each document an official export; Perplexity, Grok, Mistral and DeepSeek
+sections each open with "No official export".
+
+### ai-chat-history-backup-strategy
+
+- Old title (46 with suffix): "An AI Chat History Backup Strategy That Sticks"
+- New title (43): "A 3-2-1 Backup Strategy for AI Chat History"
+- Old description (139): "Losing AI chats to deletion and limits? Build a simple backup routine across every tool so no conversation disappears again, with a free local index."
+- New description (148): "Keep three copies of every AI chat: the original, a continuous local index, and periodic exports stored off-site. No single failure takes them all."
+
+Claims verified in body: "Copy 1: The original on the platform", "Copy 2: A
+continuous local layer", "Copy 3: A periodic archive elsewhere", and "no
+single point of failure should be able to lose your data".
