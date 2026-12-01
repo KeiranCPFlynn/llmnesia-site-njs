@@ -3,7 +3,7 @@ title: "How Developers Use AI Coding Assistants Without Losing Solutions"
 slug: "developer-ai-coding-assistant-history"
 description: "Developers who use AI heavily face a specific retrieval problem: the debugging solution, the architecture pattern, the function signature they got last month is gone when they need it again. This guide covers the patterns that keep AI coding solutions findable."
 publishDate: "2026-04-20"
-updatedDate: "2026-04-20"
+updatedDate: "2026-12-01"
 author: "Keiran Flynn"
 primaryKeyword: "ai coding assistant history"
 secondaryKeywords:
@@ -25,6 +25,12 @@ faq:
   - question: "What about AI coding tools like GitHub Copilot or Cursor — does LLMnesia cover those?"
     answer: "LLMnesia currently covers browser-based AI chat interfaces (ChatGPT, Claude, Gemini, and others). IDE-integrated tools like GitHub Copilot and Cursor operate differently and are not currently supported."
 sources:
+  - label: "Google: find and manage Gemini chats"
+    url: "https://support.google.com/gemini/answer/13666746"
+  - label: "Claude: past-chat search and scope"
+    url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  - label: "OpenAI: finding chats, projects and files"
+    url: "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt"
   - label: "LLMnesia — developers use case"
     url: "https://www.llmnesia.com/use-cases/developers"
   - label: "LLMnesia product overview"
@@ -45,9 +51,9 @@ You spent 40 minutes with Claude debugging a race condition last month. You aske
 
 ## The developer retrieval problem
 
-Standard AI chat retrieval problems apply to everyone: title-only search, multi-platform silos, no full-text index. For developers, these limitations have a specific cost.
+Developers often need to retrieve precise work across browser chats, coding tools and accounts. Native message search can help inside a service, but a local index can bring saved conversations from several supported tools into one search.
 
-**Debugging solutions are highly specific.** An error message, a library version, a specific race condition — the details are precise. Title-only search can't find "the conversation about that weird async issue with Prisma" because the conversation was titled "JavaScript help" or "Database question". The specific fix is buried inside.
+**Debugging solutions are highly specific.** Try the error message, library name or version in the original assistant's content search. ChatGPT can match message text even when a conversation has a generic title. If the fix may be in another assistant or coding session, search the saved copies together.
 
 **Solutions are often reached after a long exchange.** A useful debugging session isn't one question and one answer — it's ten exchanges where the AI asks clarifying questions, proposes an approach, you test it, it fails, you iterate. The useful output is at the end of a long conversation. Searching by keyword needs to land you at the solution, not at the start.
 

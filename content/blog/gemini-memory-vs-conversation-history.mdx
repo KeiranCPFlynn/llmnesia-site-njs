@@ -3,7 +3,7 @@ title: "Gemini Memory vs Conversation History Explained"
 slug: "gemini-memory-vs-conversation-history"
 description: "Gemini has two systems: Apps Activity (history) and personalised memory. Here is what each does, how to control them, and what neither covers."
 publishDate: "2026-05-01"
-updatedDate: "2026-06-04"
+updatedDate: "2026-12-01"
 author: "Keiran Flynn"
 primaryKeyword: "gemini memory vs conversation history"
 secondaryKeywords:
@@ -29,6 +29,12 @@ faq:
   - question: "What happens to Gemini history when I delete my Google account?"
     answer: "Deleting your Google account removes all associated data, including Gemini Apps Activity. There is no recovery mechanism. Before deleting a Google account, use Google Takeout (takeout.google.com) to export your Gemini history as part of a full account data export."
 sources:
+  - label: "Google: find and manage Gemini chats"
+    url: "https://support.google.com/gemini/answer/13666746"
+  - label: "Claude: past-chat search and scope"
+    url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  - label: "OpenAI: finding chats, projects and files"
+    url: "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt"
   - label: "Google — Gemini Apps Activity Help"
     url: "https://support.google.com/gemini/answer/13278668"
   - label: "Google — Manage your Gemini Apps Activity"
@@ -64,7 +70,7 @@ When you have a conversation with Gemini at gemini.google.com (or through the Ge
 **How to find it:**
 Gemini conversations appear in the left sidebar on gemini.google.com, organised by date. You can also access your full Gemini Apps Activity at myactivity.google.com — this gives you a view of all your past Gemini interactions, filterable by date.
 
-**The limitation:** Conversation history is not full-text searchable from within Gemini. The sidebar shows conversations by date with auto-generated titles. If you're looking for a specific piece of content from a conversation weeks ago, native Gemini gives you no effective way to find it.
+**Search and reference have different settings.** Use Gemini's side-panel chat search for saved history. Past-chat reference has additional account and history/memory requirements. Google's search guide does not establish that matching is restricted to titles.
 
 ## How to navigate and manage your Gemini history
 
@@ -72,7 +78,7 @@ Gemini conversations appear in the left sidebar on gemini.google.com, organised 
 1. The left sidebar shows recent conversations by date
 2. Click any conversation to reopen and continue it
 3. Hover over a conversation to see the delete option
-4. The sidebar search (if available) covers titles only
+4. Use Gemini's chat search for saved history; Google's help does not establish a title-only matching restriction
 
 **From myactivity.google.com (more complete view):**
 1. Go to myactivity.google.com
@@ -140,19 +146,17 @@ If you're using a personal Google account for work-related AI tasks, the consume
 |--------|-------------------------------|--------------------------|
 | What it stores | Full conversation transcripts | Inferred preferences |
 | Visible to user | Yes, via sidebar and myactivity.google.com | Indirectly — no dedicated review panel |
-| Used in new conversations? | No (each conversation starts fresh) | Potentially, via Google's personalisation |
-| Searchable | By date only, not by content | N/A |
+| Used in new conversations? | Past-chat reference is available on supported accounts with the required settings | History and Memory must be enabled for the documented past-chat reference feature |
+| Searchable | Use Gemini chat search; history/account settings apply | Past-chat reference depends on account and settings |
 | Privacy control | Pause or delete via myactivity.google.com | Control via Gemini Apps Activity settings |
 | Auto-deletion | Yes (18 months default) | N/A |
 | Data retention | Per your Google Account settings | Per Google's data use policies |
 
 ## Does Gemini use past conversations in new ones?
 
-In the direct sense: **no.** Starting a new conversation with Gemini does not give it awareness of what was discussed in previous conversations. Each session begins fresh without knowledge of prior transcript content.
+On supported accounts, yes. Google's guidance says eligible personal-account users can ask Gemini about previous chats by topic or timeframe when the required History and Memory settings are enabled. Account, age and product-surface restrictions apply.
 
-In the indirect sense: Google may use your Gemini Apps Activity data to personalise and improve Gemini's responses over time — but this is more analogous to how search history improves search results than to a memory system that recites specific facts from past conversations.
-
-This is an important distinction from ChatGPT's explicit Memory feature.
+Chat search, past-chat reference and retention settings are related but different controls. Check [Google's current guidance](https://support.google.com/gemini/answer/13666746) rather than assuming every new conversation is isolated from all previous chats.
 
 ## Exporting your Gemini history
 
@@ -170,7 +174,7 @@ The export contains your conversation history as structured data. It's not a con
 
 ## The search gap neither system fills
 
-Like ChatGPT's Memory and history, neither Gemini's conversation history nor its personalisation provides what power users typically want most: **full-text search across past conversation content**.
+Gemini provides chat search, while past-chat reference has its own account and history settings. These differ from ChatGPT's memory and message search. A local cross-platform index adds one search across the conversations you have saved from both.
 
 Claude now takes a different approach on paid plans: you can ask it to retrieve context from past chats, with searches scoped differently inside and outside Projects. See [how Claude past-chat search works](/blog/search-claude-conversation-history).
 

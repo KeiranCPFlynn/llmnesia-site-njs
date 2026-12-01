@@ -3,7 +3,7 @@ title: "Does ChatGPT Train on Your Conversations? What OpenAI Does With Your Cha
 slug: "does-chatgpt-train-on-your-conversations"
 description: "Yes, by default OpenAI may use personal ChatGPT conversations to improve its models. Here is exactly when that happens, how to opt out, and how to keep a private record of your chats."
 publishDate: "2026-06-04"
-updatedDate: "2026-06-04"
+updatedDate: "2026-12-01"
 author: "Keiran Flynn"
 primaryKeyword: "does chatgpt train on your conversations"
 secondaryKeywords:
@@ -24,6 +24,12 @@ faq:
   - question: "How can I keep a private, searchable copy of my ChatGPT conversations?"
     answer: "Use a local-first tool. LLMnesia is a free Chrome extension that indexes your ChatGPT conversations on your own device as you browse them, so you can search the full text later. The index stays local and is never uploaded to LLMnesia's servers, which keeps your record independent of OpenAI's settings."
 sources:
+  - label: "Google: find and manage Gemini chats"
+    url: "https://support.google.com/gemini/answer/13666746"
+  - label: "Claude: past-chat search and scope"
+    url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  - label: "OpenAI: finding chats, projects and files"
+    url: "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt"
   - label: "OpenAI Help Center: How do I turn off model training"
     url: "https://help.openai.com/en/articles/8983082-how-do-i-turn-off-model-training-to-stop-openai-training-models-on-my-conversations"
   - label: "OpenAI: How your data is used to improve model performance"
@@ -126,7 +132,7 @@ For individuals and teams handling sensitive material regularly, moving the work
 
 ## Keeping a private, searchable record of your chats
 
-If you rely on ChatGPT for real work, you face two pressures at once: you want a record you can search, and you may not want everything you type feeding a training pipeline. Opting out of training handles the second. The first is a retrieval problem, and ChatGPT's native history only searches conversation titles, not the text inside your messages.
+If you rely on ChatGPT for work, you may want both a searchable record and control over training use. Opting out of training and finding saved work are separate settings and tasks. ChatGPT sidebar Search can match message content; a local index adds a retained copy and search across the supported services you use.
 
 A local-first approach solves both without compromise. LLMnesia is a free, local-first Chrome extension that searches your AI chat history across ChatGPT, Claude, Gemini and 10+ platforms. It indexes your conversations on your own device as you browse them, so the searchable record lives with you, not on an external server. You can opt out of OpenAI's training, keep your own full-text archive, and search across every platform from one place.
 
@@ -139,7 +145,7 @@ For most personal users who use ChatGPT for work or study:
 1. Turn off **Improve the model for everyone** in Data Controls.
 2. Keep conversation history on so you retain a record.
 3. Use Temporary Chat for genuinely sensitive one-off questions.
-4. Install a local-first indexer so you can actually find past answers, since native search only matches titles.
+4. Use a local index if you want to search retained copies across supported assistants, in addition to ChatGPT's native message search.
 
 That combination gives you the productivity of saved history with control over what OpenAI learns from you.
 

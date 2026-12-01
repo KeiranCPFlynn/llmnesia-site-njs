@@ -1,9 +1,9 @@
 ---
 title: "Claude Projects vs Chats: The Real Difference"
 slug: "claude-projects-vs-conversation-history"
-description: "History is a full archive of every chat. Projects group chats by topic and add shared instructions and files, but Claude still cannot read across chats."
+description: "Claude Projects group chats, instructions and files. Paid-plan past-chat search can retrieve message content, with separate project and account scope."
 publishDate: "2026-05-01"
-updatedDate: "2026-05-01"
+updatedDate: "2026-12-01"
 author: "Keiran Flynn"
 primaryKeyword: "claude projects vs conversation history"
 secondaryKeywords:
@@ -29,6 +29,12 @@ faq:
   - question: "What should I put in Claude Project instructions?"
     answer: "Project instructions should contain context that applies to every conversation in that project: your role and the project's purpose, your preferred output format (bullet points vs prose, response length), your audience, any standing constraints ('always cite sources', 'prefer Python'), and recurring factual context (your tech stack, company background, client preferences). Don't put instructions that only apply to one conversation — those belong in the conversation itself."
 sources:
+  - label: "Google: find and manage Gemini chats"
+    url: "https://support.google.com/gemini/answer/13666746"
+  - label: "Claude: past-chat search and scope"
+    url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  - label: "OpenAI: finding chats, projects and files"
+    url: "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt"
   - label: "Anthropic — Claude Projects documentation"
     url: "https://support.anthropic.com/en/articles/9517075-what-are-projects"
   - label: "LLMnesia — AI conversation search"
@@ -109,7 +115,7 @@ Creating a Project in Claude is straightforward, but getting value from it depen
 | Shared instructions | No | Yes (per project) |
 | Shared document attachments | No | Yes (per project) |
 | Persists context between conversations | No | Partially (instructions + docs only) |
-| Searchable | Titles only | Titles only |
+| Searchable | Past-chat content search on eligible paid plans | Past-chat searches stay within the specific project |
 | Available on free tier | Yes | No (Pro+) |
 | All conversations included | Yes | Only conversations you add |
 | Max document size | N/A | Varies by plan |
@@ -165,7 +171,7 @@ Each layer handles a different kind of persistence. History records everything. 
 
 ## Searching across Claude history and Projects
 
-Neither conversation history nor Projects provide full-text search across conversation content. Claude's sidebar search covers titles, not the text within past conversations.
+Claude offers past-chat content search on eligible paid plans. It can search chats outside projects, while project searches stay within the specific project. This is different from a local index that searches the copies you saved from several assistants.
 
 For actual search — finding the specific response, analysis, or draft from a past session — you need a tool that indexes conversation content. LLMnesia indexes your Claude conversations locally on your device, including conversations within Projects, and makes all of that content searchable by keyword. The index is stored on your device and never transmitted externally.
 

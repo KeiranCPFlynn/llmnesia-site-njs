@@ -3,7 +3,7 @@ title: "NotebookLM Chat History: Limits, Retention, and Search Gaps"
 slug: "notebooklm-conversation-history-limits"
 description: "NotebookLM added chat history in late 2025, but it is stored per-notebook with no cross-notebook search and limited export. This guide explains what NotebookLM retains, how its notebook-bound model limits retrieval, and how to handle the rest of your AI history."
 publishDate: "2026-06-03"
-updatedDate: "2026-06-03"
+updatedDate: "2026-12-01"
 author: "Keiran Flynn"
 primaryKeyword: "notebooklm conversation history limits"
 secondaryKeywords:
@@ -25,6 +25,12 @@ faq:
   - question: "Does LLMnesia support NotebookLM?"
     answer: "LLMnesia does not currently support NotebookLM. If you use ChatGPT, Claude, Gemini, Perplexity, or other supported platforms alongside NotebookLM, LLMnesia indexes those conversations locally on your device and lets you search across all of them from one place, which covers the general-purpose half of a typical research workflow."
 sources:
+  - label: "Google: find and manage Gemini chats"
+    url: "https://support.google.com/gemini/answer/13666746"
+  - label: "Claude: past-chat search and scope"
+    url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  - label: "OpenAI: finding chats, projects and files"
+    url: "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt"
   - label: "NotebookLM"
     url: "https://notebooklm.google.com/"
   - label: "NotebookLM chat history announcement"
@@ -104,7 +110,7 @@ For the full method walkthrough, see [how to search NotebookLM conversation hist
 
 ## The rest of your AI workflow
 
-Most NotebookLM users do not use it alone. NotebookLM handles source-grounded research; ChatGPT, Claude, Gemini, or Perplexity handle general reasoning, drafting, and coding. The retrieval problem for that second group is the same title-only search limitation NotebookLM has, just across more platforms.
+NotebookLM often sits alongside ChatGPT, Claude, Gemini or Perplexity in a research workflow. Those services have different search capabilities and separate histories. The cross-platform problem is finding work across those histories or in the copies you kept locally, rather than a universal title-only search restriction.
 
 [LLMnesia](https://www.llmnesia.com/) is a free, local-first Chrome extension that indexes those general-purpose AI conversations on your device and makes them full-text searchable from one place. It does not currently support NotebookLM, so it does not solve NotebookLM's own search gap, but it does cover the general-purpose half of a typical research workflow.
 

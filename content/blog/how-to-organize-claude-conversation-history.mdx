@@ -3,7 +3,7 @@ title: "Organize Claude Chats: Archive, Rename, Projects"
 slug: "how-to-organize-claude-conversation-history"
 description: "Archive finished chats, rename the rest, and group ongoing work in Projects on paid plans. A system that stays findable as your history grows."
 publishDate: "2026-04-23"
-updatedDate: "2026-04-23"
+updatedDate: "2026-12-01"
 author: "Keiran Flynn"
 primaryKeyword: "organize claude conversation history"
 secondaryKeywords:
@@ -19,12 +19,16 @@ faq:
   - question: "Can I rename Claude conversations?"
     answer: "Yes. In the Claude sidebar, hover over a conversation and use the menu to rename it. Claude generates an automatic title for each conversation, but renaming manually to something descriptive significantly improves how navigable your history becomes at scale."
   - question: "Can I search Claude conversation content?"
-    answer: "Not natively. Claude's search covers conversation titles, not the text inside conversations. To search what was actually said in past conversations, you need a browser extension like LLMnesia, which indexes Claude conversation content locally and makes it full-text searchable."
+    answer: "On eligible paid plans, Claude can search past message content when you ask it to find previous conversations. Account and project boundaries apply. LLMnesia adds a local search over copies you have saved and indexed from several assistants."
   - question: "What's Claude's Projects feature and who can use it?"
     answer: "Claude Projects lets you group conversations by topic or purpose and add persistent knowledge (documents, instructions, context) that applies across all conversations in the project. It's available on Claude Pro ($20/month), Team, and Enterprise plans. Each project acts as a focused workspace with its own context."
   - question: "What's the best way to manage hundreds of Claude conversations?"
     answer: "Combine three practices: use Projects to group ongoing work, rename important conversations immediately after they end, and use a browser extension like LLMnesia for full-text search so you can find conversations by content rather than relying on titles or memory."
 sources:
+  - label: "Claude: past-chat search and scope"
+    url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  - label: "OpenAI: finding chats, projects and files"
+    url: "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt"
   - label: "Claude — Anthropic"
     url: "https://claude.ai/"
   - label: "Anthropic Help Center"
@@ -99,7 +103,7 @@ If your sidebar becomes cluttered with completed work you want to keep but not s
 
 Claude's native search covers conversation titles. If you search "API", it finds conversations with "API" in the title — not conversations where you discussed APIs extensively but titled differently.
 
-For a small conversation library this is manageable. As you accumulate months of conversations, it breaks down: the title-based search misses exactly the conversations where the relevant discussion happened.
+For an older conversation, use the available history tools rather than only scanning titles. On eligible paid plans, Claude's past-chat search can retrieve message content within its account and project boundaries.
 
 **LLMnesia** extends search to conversation content. The extension indexes Claude conversations locally as you have them. Searching in LLMnesia finds passages from within conversations — not just titles.
 

@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-01",
+  "branch": "codex/native-search-facts",
+  "base_production_commit": "b938c7f",
+  "scope": "Correct inaccurate native message-search claims and dependent examples, FAQs, tables and metadata. Content-only changes; no site deployment.",
+  "content_files": [
+    "content/blog/ai-chat-history-broken-native-search.mdx",
+    "content/blog/ai-chat-history-for-academics.mdx",
+    "content/blog/ai-chat-history-for-analysts.mdx",
+    "content/blog/ai-chat-history-for-coaches.mdx",
+    "content/blog/ai-chat-history-for-executives.mdx",
+    "content/blog/ai-chat-history-for-freelancers.mdx",
+    "content/blog/ai-chat-history-for-healthcare-professionals.mdx",
+    "content/blog/ai-chat-history-for-paralegals.mdx",
+    "content/blog/ai-chat-history-for-project-managers.mdx",
+    "content/blog/ai-chat-history-for-seo-specialists.mdx",
+    "content/blog/ai-chat-history-for-small-business-owners.mdx",
+    "content/blog/ai-chat-history-for-social-media-managers.mdx",
+    "content/blog/ai-chat-history-for-startup-teams.mdx",
+    "content/blog/ai-chat-history-for-students.mdx",
+    "content/blog/ai-chat-history-for-translators.mdx",
+    "content/blog/ai-chat-history-for-ux-researchers.mdx",
+    "content/blog/ai-chat-history-for-virtual-assistants.mdx",
+    "content/blog/ai-chat-retrieval-explained.mdx",
+    "content/blog/ai-second-brain-chat-history.mdx",
+    "content/blog/best-ai-for-conversation-history.mdx",
+    "content/blog/chatgpt-conversation-history-limits.mdx",
+    "content/blog/chatgpt-memory-full-what-to-do.mdx",
+    "content/blog/chatgpt-memory-vs-conversation-history.mdx",
+    "content/blog/chatgpt-projects-vs-conversation-history.mdx",
+    "content/blog/chatgpt-vs-claude-conversation-history.mdx",
+    "content/blog/chatgpt-vs-copilot-conversation-history.mdx",
+    "content/blog/claude-conversation-history-limits.mdx",
+    "content/blog/claude-projects-vs-conversation-history.mdx",
+    "content/blog/claude-vs-gemini-conversation-history.mdx",
+    "content/blog/deepseek-grok-mistral-chat-history.mdx",
+    "content/blog/deepseek-vs-chatgpt-conversation-history.mdx",
+    "content/blog/developer-ai-coding-assistant-history.mdx",
+    "content/blog/does-chatgpt-train-on-your-conversations.mdx",
+    "content/blog/does-claude-train-on-your-conversations.mdx",
+    "content/blog/find-old-chatgpt-conversations.mdx",
+    "content/blog/gemini-memory-vs-conversation-history.mdx",
+    "content/blog/gemini-vs-chatgpt-conversation-history.mdx",
+    "content/blog/grok-vs-chatgpt-conversation-history.mdx",
+    "content/blog/how-to-find-old-perplexity-conversations.mdx",
+    "content/blog/how-to-organize-ai-conversations-for-work.mdx",
+    "content/blog/how-to-organize-chatgpt-conversation-history.mdx",
+    "content/blog/how-to-organize-claude-conversation-history.mdx",
+    "content/blog/how-to-organize-gemini-conversation-history.mdx",
+    "content/blog/how-to-resume-an-old-ai-conversation.mdx",
+    "content/blog/how-to-stop-ai-from-training-on-your-data.mdx",
+    "content/blog/is-it-safe-to-use-chatgpt-for-work.mdx",
+    "content/blog/microsoft-copilot-conversation-history-limits.mdx",
+    "content/blog/notebooklm-conversation-history-limits.mdx",
+    "content/blog/perplexity-conversation-history-limits.mdx",
+    "content/blog/perplexity-spaces-vs-conversation-history.mdx",
+    "content/blog/perplexity-vs-chatgpt-conversation-history.mdx",
+    "content/blog/search-perplexity-conversation-history.mdx",
+    "content/blog/what-is-llmnesia.mdx",
+    "content/blog/where-is-chatgpt-history-stored.mdx",
+    "content/blog/why-ai-chatbots-dont-remember-conversations.mdx",
+    "content/blog/why-cant-i-find-my-old-ai-conversations.mdx",
+    "content/compare/llmnesia-vs-chatgpt-history.mdx",
+    "content/use-cases/students.mdx"
+  ],
+  "counts": {
+    "blog": 56,
+    "compare": 1,
+    "use-cases": 1
+  },
+  "key_pages": [
+    "/blog/find-old-chatgpt-conversations",
+    "/blog/why-cant-i-find-my-old-ai-conversations",
+    "/blog/ai-chat-history-broken-native-search",
+    "/compare/llmnesia-vs-chatgpt-history"
+  ],
+  "sources": [
+    {
+      "url": "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt",
+      "finding": "ChatGPT search can match titles and messages in the relevant account/workspace. Archived, locked and deleted chats have distinct rules."
+    },
+    {
+      "url": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data",
+      "finding": "Corrected export availability, possible seven-day wait, current archive viewer and deletion limitations in the main ChatGPT guide."
+    },
+    {
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "finding": "Eligible paid plans can retrieve past-chat content, subject to settings and account/project boundaries."
+    },
+    {
+      "url": "https://support.google.com/gemini/answer/13666746",
+      "finding": "Gemini offers chat search and eligible past-chat reference. The guidance does not establish title-only matching."
+    },
+    {
+      "url": "https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace",
+      "finding": "Perplexity documents history search by title or phrase from a conversation."
+    }
+  ],
+  "other_work_checked": [
+    {
+      "chat": "Website traffic insights review",
+      "source_url": "https://llmnesia.com/open#docId=vibe%3Aeea2d2d3-36e9-b286-e8d6-84da8af36e3f",
+      "result": "Existing snippet/content batch already deployed as b938c7f. This correction starts from that production version and does not repeat its SEO wave."
+    },
+    {
+      "chat": "Complete growth briefs C1, C2, C4, C5",
+      "thread_id": "01a22fce-8f24-70e3-b88c-9838e06170fd",
+      "result": "Read active work and final status. C1, C4 and C5 are separate local branches with completed builds; C2 scoreboard is committed in Insights. No changes made to those worktrees or their feature flags."
+    },
+    {
+      "chat": "Fix sentence search and chat imports",
+      "thread_id": "01a22fc3-a612-7e70-99ff-ecb6e2a940c2",
+      "result": "Read latest release recommendation. Sentence/phrase and ChatGPT import fixes are owned there for 0.4.30. This task changes no extension code and makes no promise that unreleased exact-phrase behaviour is public."
+    }
+  ],
+  "integration_with_c4": {
+    "commit": "bdf99c3",
+    "overlapping_files": [
+      "content/blog/how-to-resume-an-old-ai-conversation.mdx",
+      "content/blog/where-is-chatgpt-history-stored.mdx"
+    ],
+    "resolution_for_combined_release": "When combining with C4, keep its new opening and first FAQ on the resume article, and retain this correction's updated third FAQ, native-search table, sources and date. The stored-history article's corrected lower-body search paragraph and sources can coexist with C4's opening and first FAQ. Do not replace the full files with either branch wholesale.",
+    "deployment_status": "No C4, C1 or C5 changes are included in this correction branch."
+  },
+  "kept_stable": [
+    "Titles, slugs, canonicals and publication dates",
+    "CTAs, experiment code and feature flags",
+    "Extension code and release artifacts",
+    "Other chats' tracked and untracked work"
+  ],
+  "validation": {
+    "mdx_pages_compiled": 58,
+    "full_build": "PASSED: installed Next Webpack production build, one worker, low priority, 2 GB JS heap limit. All normal build-script export/localization checks completed.",
+    "build_environment_note": "Default Turbopack rejected the external node_modules symlink in the isolated worktree. Used installed Next Webpack mode without installing dependencies. Temporary cpus:1 and build-script overrides are restored before commit.",
+    "publication": "Prepared locally only. Deploying main to llmnesia.com still requires authorization for this correction.",
+    "static_content_routes": 233,
+    "homepage_languages": 3,
+    "homepage_copy_slots": 271,
+    "core_localization_pages": 15,
+    "exported_pages_checked": 58,
+    "export_checks": "Current descriptions, canonicals, updated dates, emitted FAQ JSON-LD and primary-page llms-full summaries match the corrected source.",
+    "tracked_build_config_restored": true,
+    "checked_at": "2026-12-01T04:41:09.340Z"
+  }
+}

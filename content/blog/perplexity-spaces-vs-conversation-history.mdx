@@ -3,7 +3,7 @@ title: "Perplexity Spaces vs Conversation History: How to Organise Your Research
 slug: "perplexity-spaces-vs-conversation-history"
 description: "Perplexity has two overlapping ways to manage your research: conversation history in your Library and Spaces for organised, collaborative research. This guide explains how each works, how to create and use Spaces effectively, and how to combine them for serious research workflows."
 publishDate: "2026-05-01"
-updatedDate: "2026-05-01"
+updatedDate: "2026-12-01"
 author: "Keiran Flynn"
 primaryKeyword: "perplexity spaces conversation history"
 secondaryKeywords:
@@ -23,12 +23,16 @@ faq:
   - question: "Can I share a Perplexity Space with my team?"
     answer: "Yes. Spaces support collaboration — you can invite team members to a Space, and all members can access the Space's threads, files, and settings. This collaborative access is one of the primary differentiators between Spaces and simple conversation history."
   - question: "How do I search my Perplexity Library?"
-    answer: "Perplexity's Library includes a search that covers thread titles and topics. It's more functional than many platforms' history search but doesn't provide full-text search across the content of each thread. To search inside past thread content, LLMnesia indexes Perplexity threads locally on your device and makes them full-text searchable."
+    answer: "Use Search in Perplexity's sidebar or Cmd+K on Mac / Ctrl+K on Windows. Its history search can find past work by title or phrase. Open a result to inspect its text and sources. LLMnesia adds one local search across copies you have saved from supported assistants."
   - question: "Can I use Perplexity Spaces for business research?"
     answer: "Yes, and it's one of the strongest use cases. A 'Competitive intelligence' Space can hold ongoing research threads, uploaded competitor reports, and custom instructions for how Perplexity should approach that research domain. Team members can contribute threads and access shared research. The combination of web search with citations plus persistent context makes Spaces particularly effective for systematic business research."
   - question: "What file types can I upload to a Perplexity Space?"
     answer: "Perplexity Spaces support uploading PDFs, text files, and other document formats. The uploaded files become available as context when you start new threads within the Space — Perplexity can reference them alongside its web search results. This is particularly useful for research that builds on a fixed body of literature, reports, or proprietary documents."
 sources:
+  - label: "OpenAI: finding chats, projects and files"
+    url: "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt"
+  - label: "Perplexity: Cmd+K history search"
+    url: "https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace"
   - label: "Perplexity AI"
     url: "https://www.perplexity.ai/"
   - label: "Perplexity Spaces documentation"
@@ -63,7 +67,7 @@ Your Perplexity Library is the base layer. Every thread you start — whether in
 - Finding threads from a specific date range
 
 **What Library search covers:**
-Perplexity's Library includes a search function that searches thread titles and related topics. It's more useful than many AI platforms' history search, but it still doesn't provide full-text search across the content within each thread — if you're looking for a specific data point, citation, or paragraph from a response weeks ago, the Library search won't reliably surface it.
+Perplexity's history search can find previous work by title or phrase from the conversation. Use the sidebar Search or Cmd+K on Mac / Ctrl+K on Windows, then open a matching thread to inspect the relevant text and sources.
 
 **The growing-sidebar problem:** Active Perplexity users generate a lot of threads quickly. Because Perplexity is optimised for research queries (where you might ask ten related questions in sequence), threads accumulate faster than on general-purpose AI platforms. Without organisation, the Library becomes a long flat list within weeks.
 
@@ -116,7 +120,7 @@ These become part of Perplexity's reference set for every thread in the Space.
 | Custom instructions | No | Yes (per Space) |
 | File attachments | No | Yes (per Space) |
 | Team collaboration | No | Yes |
-| Thread search | Titles/topics | Titles/topics |
+| Thread search | History search by title or phrase | Check current Space and history scope |
 | All threads included | Yes | Only threads you start within Space |
 | Available on free tier | Yes | No (Pro+) |
 
@@ -177,7 +181,7 @@ One Space per market segment or geography. Custom instructions focused on: marke
 
 ## Searching across Perplexity history and Spaces
 
-Neither Library search nor Spaces provide full-text search across the content of your threads. Finding a specific citation, a paragraph from a past response, or a data point from a research session from two months ago isn't possible through Perplexity's native interface.
+Perplexity's history search can find past work by title or phrase. Use the sidebar Search or Cmd+K on Mac / Ctrl+K on Windows, then open a matching thread to inspect its sources and text. Spaces organise related work; a local index adds one search across copies saved from several services.
 
 LLMnesia indexes your Perplexity threads locally as you use the platform in Chrome. The index includes the full content of each thread — Perplexity's responses, citations, and your questions — and is full-text searchable. Since the index is local, your research doesn't leave your device when you search it.
 

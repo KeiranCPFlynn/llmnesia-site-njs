@@ -3,7 +3,7 @@ title: "How to Search Perplexity Chat History and Threads"
 slug: "search-perplexity-conversation-history"
 description: "Find saved Perplexity Threads through Library, browser history, in-thread search, or a private full-text index across every conversation."
 publishDate: "2026-04-17"
-updatedDate: "2026-09-22"
+updatedDate: "2026-12-01"
 author: "Keiran Flynn"
 primaryKeyword: "search perplexity conversation history"
 secondaryKeywords:
@@ -17,7 +17,7 @@ faq:
   - question: "Where is my Perplexity conversation history stored?"
     answer: "Perplexity conversation history is stored as Threads in your Library, accessible from the left sidebar on perplexity.ai. Each search or conversation creates a Thread that is saved to your account. You need to be logged in for history to persist across devices."
   - question: "Can I search inside Perplexity threads by keyword?"
-    answer: "Perplexity's Library allows basic title and topic filtering, but does not offer full-text search across the content of your threads. To search within past responses, you need either a browser Ctrl+F inside an open thread or a dedicated conversation indexing extension like LLMnesia."
+    answer: "Use Search in Perplexity's sidebar or Cmd+K on Mac / Ctrl+K on Windows. Its release notes describe finding past work by title or phrase from the conversation. Open the matching thread to inspect the answer; browser Find can help locate text loaded in that thread."
   - question: "How do I delete Perplexity thread history?"
     answer: "Open the thread you want to delete from your Library, click the three-dot menu (⋯) next to the thread title, and select Delete. You can also clear all history from Account Settings → Privacy. Note that deleted threads cannot be recovered."
   - question: "Does Perplexity Pro change how conversation history works?"
@@ -25,6 +25,10 @@ faq:
   - question: "Does LLMnesia support Perplexity?"
     answer: "Yes. LLMnesia indexes Perplexity conversations at perplexity.ai as you use them. The index is stored locally on your device, not in Perplexity's servers. You can search Perplexity threads alongside ChatGPT, Claude, and Gemini history from one search interface."
 sources:
+  - label: "OpenAI: finding chats, projects and files"
+    url: "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt"
+  - label: "Perplexity: Cmd+K history search"
+    url: "https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace"
   - label: "Perplexity help centre"
     url: "https://www.perplexity.ai/hub/faq"
   - label: "LLMnesia — supported platforms"
@@ -81,22 +85,16 @@ When you submit a query on Perplexity, a Thread is created. A Thread can be a si
 Key characteristics of Perplexity's history system:
 
 - **Account-linked:** Threads are tied to your Perplexity account, not your browser. Log in on any device to access the same history.
-- **Title-based navigation:** The Library shows Thread titles, which are usually derived from your first query. There is no native full-text search across Thread content.
+- **History search:** Use the sidebar Search or Cmd+K / Ctrl+K to find past work by title or phrase from a conversation.
 - **Citations preserved:** Perplexity Threads retain the cited sources alongside the answers — a feature that makes old threads particularly valuable to revisit for research.
 
-The critical limitation: Perplexity does not let you search the *content* of your threads from the Library view. You can scroll, filter by date, or search Thread titles — but not the full text of answers.
+Search the original Perplexity account first. A generic title does not by itself establish that wording from a thread cannot match. If your work spans services, a local index can search the copies you successfully saved together.
 
-## Method 1: Use Library title search
+## Method 1: Use Perplexity history search
 
-The fastest starting point is the Library's title search bar at the top of the sidebar.
+Open Search in the sidebar, or press Cmd+K on Mac / Ctrl+K on Windows. Enter a title or distinctive phrase you remember from the conversation, then open a matching thread.
 
-1. Open perplexity.ai and sign in
-2. Click **Library** in the left sidebar
-3. Use the search bar at the top of the Library to search by Thread title
-
-This works if your first query was specific enough to match. For example, if your Thread started with "best way to structure a Python async function", that phrase will appear in the title and surface in search.
-
-The failure case: if your Thread started with a vague question, or if Perplexity auto-titled it with a summary that doesn't match the phrase you remember, title search returns nothing.
+Try a different term if the result is missing and confirm you are in the original account. A missing result alone does not prove a thread was deleted.
 
 ## Method 2: Filter by date range
 
@@ -132,7 +130,7 @@ Not a scalable solution for large thread archives, but works for smaller histori
 
 ## Method 6: A cross-platform search extension (LLMnesia)
 
-For Perplexity users who do significant research and want to find specific answers months later, a conversation indexing extension provides what Perplexity's native tools do not: full-text content search.
+For research spread across several assistants, a local index can search the copies you saved together. This complements Perplexity's native history search rather than filling a universal absence of message-content search.
 
 LLMnesia indexes Perplexity threads as you use them — capturing both your queries and Perplexity's full answers, including cited content. The index is stored locally on your device.
 
@@ -173,14 +171,14 @@ However, there are practical limits: Perplexity does not currently provide a bul
 | Feature | Perplexity | ChatGPT |
 |---------|------------|---------|
 | History access | Library sidebar | Left sidebar |
-| Search type | Title search | Title search |
-| Full-text search | No | No (native) |
+| Search type | History search by title or phrase | Titles and messages |
+| Find wording from messages | Search for a phrase from the conversation | Search can match messages |
 | Cited sources | Yes (preserved in thread) | No |
 | Export | No (individual copy only) | Yes (data export to JSON) |
 | Cross-device sync | Yes (account-based) | Yes (account-based) |
 | Thread organisation | Collections (Pro) | Folders (paid) |
 
-Both platforms have the same fundamental limitation: no full-text search of conversation content. Perplexity threads are arguably more valuable to retrieve because of the preserved citations — which makes the missing search capability more costly.
+Both services offer native search: ChatGPT matches titles and messages, and Perplexity supports history search by title or phrase. A local index helps with one search across the copies retained from both services.
 
 ## Frequently asked questions
 

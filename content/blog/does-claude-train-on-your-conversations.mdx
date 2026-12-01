@@ -3,7 +3,7 @@ title: "Does Claude Train on Your Conversations? Anthropic's 2025 Policy Change 
 slug: "does-claude-train-on-your-conversations"
 description: "Since August 2025, Anthropic may use consumer Claude conversations for model training unless you opt out. Here is what changed, how the setting works, and how to keep a private record of your chats."
 publishDate: "2026-06-04"
-updatedDate: "2026-06-04"
+updatedDate: "2026-12-01"
 author: "Keiran Flynn"
 primaryKeyword: "does claude train on your conversations"
 secondaryKeywords:
@@ -24,6 +24,10 @@ faq:
   - question: "How can I keep a private copy of my Claude conversations?"
     answer: "Use a local-first tool. LLMnesia is a free Chrome extension that indexes your Claude conversations on your own device as you browse, so the searchable record stays local and is never uploaded to LLMnesia's servers. That gives you a personal archive independent of Anthropic's training and retention settings."
 sources:
+  - label: "Claude: past-chat search and scope"
+    url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  - label: "OpenAI: finding chats, projects and files"
+    url: "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt"
   - label: "Anthropic: Updates to Consumer Terms and Privacy Policy"
     url: "https://www.anthropic.com/news/updates-to-our-consumer-terms"
   - label: "Anthropic Privacy Center: Is my data used for model training?"
@@ -120,9 +124,9 @@ For teams handling sensitive material, the commercial tiers and the API change t
 
 ## Keeping a private, searchable record
 
-Claude's native history, like most platforms, only searches conversation titles, not the full text of your messages. So even when your chats are saved, finding a specific answer from weeks ago is hard. Combine that with a 30-day retention window if you opt out, and a long-term personal archive is something you have to maintain yourself.
+Claude's native tools include past-chat content search on eligible paid plans. Search availability, training choices and retention are separate concerns; check the account's current rules rather than assuming a training opt-out removes your visible chat history. Keep a separate copy of important work if you need one.
 
-A local-first tool solves both problems. LLMnesia is a free, local-first Chrome extension that searches your AI chat history across ChatGPT, Claude, Gemini and 10+ platforms. It indexes your Claude conversations on your own device as you browse them, so the searchable record stays with you regardless of Anthropic's retention setting, and you get full-text search instead of title-only search.
+LLMnesia can keep a searchable local copy of supported Claude conversations you capture or import. After indexing, you can search those saved messages alongside copies from other assistants. It cannot recover content it never saved, and a partial import is not proof of a complete account archive.
 
 For the equivalent breakdown on the other major assistant, see [does ChatGPT train on your conversations?](/blog/does-chatgpt-train-on-your-conversations). For the broader picture, read [are AI conversations private?](/blog/are-ai-conversations-private) and [local-first AI tools and privacy](/blog/local-first-ai-tools-privacy).
 

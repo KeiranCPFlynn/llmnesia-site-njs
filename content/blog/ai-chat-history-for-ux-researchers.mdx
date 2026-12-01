@@ -3,7 +3,7 @@ title: "AI Chat History for UX Researchers: Synthesis, Interviews, and Insights"
 slug: "ai-chat-history-for-ux-researchers"
 description: "UX researchers use AI to draft interview guides, synthesise transcripts, cluster findings, and shape research reports. Those conversations are part of the research trail and reusable across studies. This guide covers what to keep, how to handle participant data, and how to make AI history searchable."
 publishDate: "2026-06-03"
-updatedDate: "2026-06-03"
+updatedDate: "2026-12-01"
 author: "Keiran Flynn"
 primaryKeyword: "ai chat history for ux researchers"
 secondaryKeywords:
@@ -21,10 +21,16 @@ faq:
   - question: "How should UX researchers organise AI conversations across studies?"
     answer: "Organise by study, and within each study separate conversations by phase: planning, fieldwork support, synthesis, and reporting. Put a distinctive context line in the opening message so the auto-generated title is findable. A local full-text index lets you search the body of conversations, which matters when an insight from a past study applies to a new one."
   - question: "Why is native AI history search a problem for UX researchers?"
-    answer: "Most AI platforms only search conversation titles, not message content. A researcher's insights, theme definitions, and guide wording live in the body of conversations. Title-only search cannot find a specific synthesis from three studies ago, which is exactly the cross-study retrieval UX research benefits from."
+    answer: "Search the original assistant for distinctive wording from the theme, synthesis or interview guide. ChatGPT can match messages. A local cross-platform index helps you find saved research from several assistants in one place, while keeping the relevant study and account boundaries clear."
   - question: "Does LLMnesia work for UX researchers?"
     answer: "Yes. LLMnesia indexes UX research AI conversations locally on your device across ChatGPT, Claude, Gemini, Perplexity, and others, so synthesis, guides, and insight statements from past studies are searchable as one corpus. The index stays on your machine, which matters when conversations reference participant-adjacent material."
 sources:
+  - label: "Google: find and manage Gemini chats"
+    url: "https://support.google.com/gemini/answer/13666746"
+  - label: "Claude: past-chat search and scope"
+    url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+  - label: "OpenAI: finding chats, projects and files"
+    url: "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt"
   - label: "LLMnesia — AI conversation search"
     url: "https://www.llmnesia.com/"
   - label: "AI chat history for designers"
@@ -73,10 +79,11 @@ This is not legal advice, and your organisation's research and privacy policies,
 
 ## Why native search fails UX research specifically
 
-The value of a UX research conversation lives in its body: the theme definition, the insight wording, the guide question that worked. Most AI platforms only search titles, so a conversation titled "synthesis" can hold the exact framing you want for a new study and never surface in a title search. Because the real payoff in UX research is applying what you learned in one study to the next, cross-study retrieval is precisely what title search cannot do.
+The theme definition or guide wording you need may sit in a chat with an unhelpful title. Try a distinctive term in the original assistant's message search. A local index helps with cross-study retrieval when your saved research spans several services.
 
 | Retrieval method | Finds the insight inside a chat? | Works across studies? |
 |---|---|---|
+| Native message or past-chat search | Available in services such as ChatGPT | Service/account and project scope apply |
 | Sidebar title scan | No | Slow at scale |
 | Browser Ctrl+F | Only in one open chat | No |
 | Re-synthesising from notes | n/a | Wastes prior work |
