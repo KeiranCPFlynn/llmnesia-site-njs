@@ -7,6 +7,9 @@ import { VIDEOS, videoObjectSchema } from '../../lib/videos';
 import { softwareApplicationSchema, homepageFaqSchema } from '../../lib/schema';
 import { formatSiteText, siteHtml } from '../../lib/site-copy';
 import { languageCampaign } from '../../lib/site-language';
+import releases from '../data/changelog.json';
+
+const latestMcp = releases.find((r) => r.product === 'mcp' && r.published !== false);
 
 export default function McpPage({ language = 'en' }) {
   const t = (id, values) => formatSiteText(id, language, values);
@@ -271,6 +274,10 @@ export default function McpPage({ language = 'en' }) {
                 className="mcp-hero-secondary"
                 href="https://www.npmjs.com/package/@llmnesia/mcp"
                dangerouslySetInnerHTML={{ __html: html('mcp.copy081') }} ></a>
+              <a
+                className="mcp-hero-secondary"
+                href="/changelog?product=mcp"
+              >{t('mcp.copy082', { VERSION: latestMcp.version })}</a>
             </div>
           </div>
         </section>

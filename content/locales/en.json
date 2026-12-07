@@ -842,5 +842,6 @@
   "purchase.copy072": "Get Vault",
   "purchase.copy073": "Setup needs a computer. You create your Vault once in the LLMnesia extension for Chrome or Edge, then you can open it on your phone.",
   "purchase.codePlaceholder": "8-digit code",
-  "homepage.top.compatibility": "Works in Chrome or Edge on a laptop or desktop, not on phones or tablets."
+  "homepage.top.compatibility": "Works in Chrome or Edge on a laptop or desktop, not on phones or tablets.",
+  "mcp.copy082": "Newest MCP release v{{VERSION}} — see what's new →"
 }

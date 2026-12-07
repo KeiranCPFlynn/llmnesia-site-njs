@@ -2240,6 +2240,49 @@ main>section:nth-of-type(even) .how-num {
   padding: 4rem 1.5rem 6rem;
 }
 
+.changelog-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.changelog-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--t-rule);
+  border-radius: 999px;
+  background: var(--t-card);
+  color: var(--t-ink-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.changelog-tab:hover {
+  border-color: var(--t-ink-3);
+  color: var(--t-ink);
+}
+
+.changelog-tab.is-active {
+  background: var(--t-ink);
+  border-color: var(--t-ink);
+  color: var(--t-card);
+}
+
+.changelog-tab-count {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--t-wash);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.changelog-tab.is-active .changelog-tab-count {
+  background: rgba(255, 255, 255, 0.18);
+}
+
 .changelog-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);

@@ -1,5 +1,390 @@
 [
   {
+    "version": "0.3.7",
+    "date": "2026-11-24",
+    "product": "helper",
+    "title": "Health reporting with older helpers",
+    "highlights": [
+      "Keeps local-session health reporting working when paired with older helpers, and never replaces a newer installed helper with an older bundled one."
+    ]
+  },
+  {
+    "version": "0.3.6",
+    "date": "2026-11-24",
+    "product": "helper",
+    "title": "Mistral Vibe session indexing",
+    "highlights": [
+      "Indexes Mistral Vibe sessions as a new local source (helper protocol 6), including recovery of stalled sessions from journal projection deltas.",
+      "Claude Code, Codex, and ZCode behavior is unchanged, so older extension builds keep working."
+    ]
+  },
+  {
+    "version": "0.2.18",
+    "date": "2026-11-24",
+    "product": "mcp",
+    "title": "Hybrid semantic search (staged, not yet published)",
+    "highlights": [
+      "Search conversations by meaning as well as words: the MCP server can now answer questions against local embedding vectors fused with keyword search.",
+      "Opt-in and dogfood-gated for now; this entry goes public when the 0.2.18 npm release ships."
+    ],
+    "published": false
+  },
+  {
+    "version": "0.2.17",
+    "date": "2026-11-24",
+    "product": "mcp",
+    "title": "Extension and helper compatibility rules",
+    "highlights": [
+      "Documented which extension and helper versions work together, so `doctor` can warn about mismatches instead of failing mid-sync."
+    ]
+  },
+  {
+    "version": "0.3.5",
+    "date": "2026-11-01",
+    "product": "helper",
+    "title": "Symlinked Claude Code projects",
+    "highlights": [
+      "Discovers Claude Code projects relocated through symbolic links under ~/.claude/projects; broken or cyclic links no longer break the scan.",
+      "The legacy @llmnesia/claude-code-host installer now depends on this helper line."
+    ]
+  },
+  {
+    "version": "0.2.16",
+    "date": "2026-10-27",
+    "product": "mcp",
+    "title": "Patched Node runtimes required",
+    "highlights": [
+      "The MCP server now refuses to run on unpatched Node.js runtimes, closing a security issue in how sessions were parsed. Update Node, then restart your MCP client."
+    ]
+  },
+  {
+    "version": "0.3.4",
+    "date": "2026-10-23",
+    "product": "helper",
+    "title": "Split-backup memory bug repaired",
+    "highlights": [
+      "Fixes the local helper memory bug that could corrupt legacy backup exports split between conversation headers and message records."
+    ]
+  },
+  {
+    "version": "0.2.15",
+    "date": "2026-10-23",
+    "product": "mcp",
+    "title": "Repaired helper bundled, split-backup recovery",
+    "highlights": [
+      "Bundles the repaired local helper 0.3.4 so a fresh MCP install no longer restores the split-backup memory bug.",
+      "New `repair-split-backups` command recovers legacy backup exports that were split between conversation headers and message records, without a full rebuild."
+    ]
+  },
+  {
+    "version": "0.3.3",
+    "date": "2026-10-20",
+    "product": "helper",
+    "title": "Sync stability fixes",
+    "highlights": [
+      "Stabilizes local-session sync around newly backfilled and large chats."
+    ]
+  },
+  {
+    "version": "0.2.14",
+    "date": "2026-10-20",
+    "product": "mcp",
+    "title": "Node 24 parsing fixes",
+    "highlights": [
+      "Fixes Unicode line splitting and blank turns on Node 24, which could corrupt imported local sessions."
+    ]
+  },
+  {
+    "version": "0.2.13",
+    "date": "2026-10-11",
+    "product": "mcp",
+    "title": "Inventory fingerprint migration",
+    "highlights": [
+      "Migrates persisted inventory fingerprints to the fp2 format so large libraries reconcile correctly after upgrade."
+    ]
+  },
+  {
+    "version": "0.3.2",
+    "date": "2026-10-10",
+    "product": "helper",
+    "title": "Recovery package",
+    "highlights": [
+      "Shipped with MCP 0.2.12 as a recovery package for index reconciliation issues."
+    ]
+  },
+  {
+    "version": "0.2.12",
+    "date": "2026-10-10",
+    "product": "mcp",
+    "title": "Index reconciliation recovery",
+    "highlights": [
+      "Fixes MCP index reconciliation and preserves SQLite row IDs, shipped together with helper 0.3.2 as a recovery package."
+    ]
+  },
+  {
+    "version": "0.2.11",
+    "date": "2026-10-10",
+    "product": "mcp",
+    "title": "SQLite write-result hotfix",
+    "highlights": [
+      "Fixes a write-result handling bug that could surface as failed syncs under load."
+    ]
+  },
+  {
+    "version": "0.2.10",
+    "date": "2026-10-07",
+    "product": "mcp",
+    "title": "Index and listing fixes",
+    "highlights": [
+      "Fixes index and listing failures seen after large imports, so search results stay complete and stable."
+    ]
+  },
+  {
+    "version": "0.3.1",
+    "date": "2026-09-27",
+    "product": "helper",
+    "title": "0.3 line patch",
+    "highlights": [
+      "Patch release of the 0.3 local session host."
+    ]
+  },
+  {
+    "version": "0.3.0",
+    "date": "2026-09-27",
+    "product": "helper",
+    "title": "Local session host 0.3 series",
+    "highlights": [
+      "Starts the 0.3 series of the local agent host that powers coding-agent session indexing for MCP."
+    ]
+  },
+  {
+    "version": "0.2.9",
+    "date": "2026-09-27",
+    "product": "mcp",
+    "title": "Dependency fix",
+    "highlights": [
+      "Fixes an npm dependency resolution issue that broke installation for some setups; shipped alongside extension 0.4.8."
+    ]
+  },
+  {
+    "version": "0.2.8",
+    "date": "2026-09-17",
+    "product": "mcp",
+    "title": "ZCode registration in installer",
+    "highlights": [
+      "The one-step installer now registers the LLMnesia MCP server with ZCode when it is installed, and `doctor` checks it."
+    ]
+  },
+  {
+    "version": "0.2.7",
+    "date": "2026-09-09",
+    "product": "mcp",
+    "title": "Clickable sources in Viewer",
+    "highlights": [
+      "Sources shown in the MCP Viewer are now clickable and open the original chat."
+    ]
+  },
+  {
+    "version": "0.2.6",
+    "date": "2026-09-02",
+    "product": "mcp",
+    "title": "Better search filters, automated corpus upkeep",
+    "highlights": [
+      "MCP search gains `any`, `all`, and exact-phrase matching so clients can choose how strictly results match.",
+      "Corpus maintenance is now automated, keeping the local index fresh without manual commands."
+    ]
+  },
+  {
+    "version": "0.2.5",
+    "date": "2026-08-30",
+    "product": "mcp",
+    "title": "Smaller corpus storage",
+    "highlights": [
+      "Compacts MCP corpus storage so large libraries take noticeably less disk space."
+    ]
+  },
+  {
+    "version": "0.2.4",
+    "date": "2026-08-30",
+    "product": "mcp",
+    "title": "Corpus maintenance automation",
+    "highlights": [
+      "Automates routine corpus maintenance between releases."
+    ]
+  },
+  {
+    "version": "0.2.3",
+    "date": "2026-08-27",
+    "product": "mcp",
+    "title": "Setup polish",
+    "highlights": [
+      "Improves the guided MCP setup flow for newly configured clients."
+    ]
+  },
+  {
+    "version": "0.2.2",
+    "date": "2026-08-27",
+    "product": "mcp",
+    "title": "Setup polish",
+    "highlights": [
+      "Continues installer and setup guidance improvements."
+    ]
+  },
+  {
+    "version": "0.2.1",
+    "date": "2026-08-26",
+    "product": "mcp",
+    "title": "Source links",
+    "highlights": [
+      "Adds source links so MCP results point back to the original conversations."
+    ]
+  },
+  {
+    "version": "0.2.0",
+    "date": "2026-08-25",
+    "product": "mcp",
+    "title": "Extension-guided setup",
+    "highlights": [
+      "Setup now leads through the browser extension's guidance, and the installer handles more client configurations automatically."
+    ]
+  },
+  {
+    "version": "0.1.15",
+    "date": "2026-08-20",
+    "product": "mcp",
+    "title": "Version drift fix",
+    "highlights": [
+      "Stops server.json's version drifting from package.json, so clients always see the true MCP version."
+    ]
+  },
+  {
+    "version": "0.1.14",
+    "date": "2026-08-19",
+    "product": "mcp",
+    "title": "Backfill sync fix",
+    "highlights": [
+      "Fixes MCP sync for newly backfilled chats so they appear in search promptly."
+    ]
+  },
+  {
+    "version": "0.2.0",
+    "date": "2026-08-18",
+    "product": "helper",
+    "title": "Initial local agent host",
+    "highlights": [
+      "First public `@llmnesia/local-agent-host` release: the native helper that streams local coding-agent sessions into the LLMnesia index."
+    ]
+  },
+  {
+    "version": "0.1.9",
+    "date": "2026-08-16",
+    "product": "mcp",
+    "title": "Claude Desktop registration fixes",
+    "highlights": [
+      "Fixes MCP registration in Claude Desktop config."
+    ]
+  },
+  {
+    "version": "0.1.13",
+    "date": "2026-08-16",
+    "product": "mcp",
+    "title": "Clearer Windows setup",
+    "highlights": [
+      "Avoids misleading Claude setup instructions on Windows."
+    ]
+  },
+  {
+    "version": "0.1.12",
+    "date": "2026-08-16",
+    "product": "mcp",
+    "title": "Claude Desktop packaging fixes",
+    "highlights": [
+      "Fixes the Claude Desktop extension configuration format and startup."
+    ]
+  },
+  {
+    "version": "0.1.10",
+    "date": "2026-08-16",
+    "product": "mcp",
+    "title": "Claude Desktop extension",
+    "highlights": [
+      "Packages LLMnesia as a Claude Desktop extension alongside the npm MCP server."
+    ]
+  },
+  {
+    "version": "0.1.8",
+    "date": "2026-08-15",
+    "product": "mcp",
+    "title": "Setup simplification",
+    "highlights": [
+      "Simplifies MCP setup across clients and declares the stdio transport for configured clients."
+    ]
+  },
+  {
+    "version": "0.1.7",
+    "date": "2026-08-14",
+    "product": "mcp",
+    "title": "Install hardening",
+    "highlights": [
+      "Hardens installation and upgrade paths."
+    ]
+  },
+  {
+    "version": "0.1.6",
+    "date": "2026-08-14",
+    "product": "mcp",
+    "title": "One-step install hardening",
+    "highlights": [
+      "Makes one-step installation more reliable across platforms."
+    ]
+  },
+  {
+    "version": "0.1.5",
+    "date": "2026-08-14",
+    "product": "mcp",
+    "title": "Codex local session indexing",
+    "highlights": [
+      "Adds Codex local session indexing, so chats from the Codex CLI are searchable through MCP alongside browser chats.",
+      "Installation and Node upgrade paths are hardened."
+    ]
+  },
+  {
+    "version": "0.1.3",
+    "date": "2026-08-09",
+    "product": "mcp",
+    "title": "Node upgrade onboarding",
+    "highlights": [
+      "Improves onboarding when an upgrade of Node.js is required."
+    ]
+  },
+  {
+    "version": "0.1.2",
+    "date": "2026-08-09",
+    "product": "mcp",
+    "title": "Published bin path fix",
+    "highlights": [
+      "Fixes the published bin path so the package runs from a global npm install."
+    ]
+  },
+  {
+    "version": "0.1.1",
+    "date": "2026-08-09",
+    "product": "mcp",
+    "title": "Install hardening",
+    "highlights": [
+      "Install now uses a durable runtime copy instead of a bare command name."
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "date": "2026-08-09",
+    "product": "mcp",
+    "title": "Initial public release",
+    "highlights": [
+      "First public `@llmnesia/mcp` release: a stdio MCP server with search tools over your local LLMnesia index (SQLite FTS5), plus a one-step installer with `install`, `doctor`, and `uninstall`."
+    ]
+  },
+  {
     "version": "0.4.30",
     "date": "2026-12-01",
     "published": true,

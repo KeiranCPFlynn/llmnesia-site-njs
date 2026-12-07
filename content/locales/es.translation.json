@@ -8398,6 +8398,16 @@
       "translatedAt": "2026-10-30T09:00:00.000Z",
       "reviewedHash": "bf449a77a3dc15112f618b1786e3d5f1494dea0a0a133bd4eccc40939395610b",
       "reviewedAt": "2026-10-30T09:00:00.000Z"
+    },
+    "mcp.copy082": {
+      "sourceHash": "a0529c273434ac1ec559a5aa38ec17709c568ce903392345b672b847255509d5",
+      "machineHash": "1c219250bafd8d56594a4a7574df253d49e497cd30b305493a46381154b3c62d",
+      "model": "quality_optimized",
+      "billedCharacters": 52,
+      "needsMarkupReview": false,
+      "translatedAt": "2026-12-07T09:22:09.934607Z",
+      "reviewedHash": "1c219250bafd8d56594a4a7574df253d49e497cd30b305493a46381154b3c62d",
+      "reviewedAt": "2026-12-07T09:22:09.934607Z"
     }
   }
 }
