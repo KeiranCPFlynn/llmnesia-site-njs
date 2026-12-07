@@ -30,6 +30,8 @@ faq:
     answer: "Not by default. Syncs run when you run them, and each provider keeps a watermark so later runs only fetch genuinely new conversations. Automatic daily sync is opt-in: 'gbrain config set connectors.chatgpt.auto_sync true' plus 'gbrain autopilot --install'."
   - question: "What about the assistants gbrain cannot sync?"
     answer: "There is no connector and often no export lane for Gemini, Perplexity, DeepSeek, Copilot and the rest. A capture layer like LLMnesia indexes those conversations automatically as you chat, and its gbrain export writes them as Markdown pages in the format gbrain natively indexes."
+  - question: "Do my agents need gbrain at all to use my captured history?"
+    answer: "No. LLMnesia's free local MCP connection lets Claude Desktop, Claude Code, Cursor, Codex and ZCode search your captured conversations and answer from them directly, citing the source chats. gbrain adds distilled facts, supersession and shared curated knowledge on top of that; retrieval itself does not require a brain."
 sources:
   - label: "GBrain chat connectors guide, checked 7 December 2026"
     url: "https://github.com/garrytan/gbrain/blob/stable/docs/guides/chat-connectors.md"
@@ -85,7 +87,7 @@ Nothing in gbrain's connector or export lanes covers Gemini, Perplexity, DeepSee
 
 That is the gap a capture layer fills. LLMnesia is a Chrome extension that indexes conversations automatically as you chat, across ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Copilot and the other major platforms, with everything kept on your device and no cookie or terminal step. Its gbrain export writes any captured conversation, including from assistants gbrain cannot sync, as a Markdown page in the format gbrain natively indexes: drop the file into a folder your brain reads and it is searchable alongside everything the connectors brought in.
 
-So the practical split for most people: keep the connectors for ChatGPT and Claude if the cookie step does not bother you, and give the brain everything else through a capture layer. If you would rather manage one capture path for all assistants, skip the connectors entirely and export from LLMnesia: one workflow, every platform.
+So the practical split for most people: keep the connectors for ChatGPT and Claude if the cookie step does not bother you, and give the brain everything else through a capture layer. If you would rather manage one capture path for all assistants, skip the connectors entirely and export from LLMnesia: one workflow, every platform. And since LLMnesia's own local MCP connection already lets Claude Desktop, Claude Code, Cursor, Codex and ZCode search and answer from that captured history directly, the connectors are only buying you gbrain's distillation, not retrieval itself.
 
 ## When sync misbehaves
 
