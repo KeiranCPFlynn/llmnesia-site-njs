@@ -1,0 +1,94 @@
+---
+title: "How to Sync ChatGPT and Claude With GBrain"
+slug: "how-to-sync-chatgpt-claude-with-gbrain"
+description: "GBrain's live connectors reach exactly two assistants: ChatGPT and Claude, connected by pasting a session cookie into the terminal. Here is how that setup works, what it covers, and what to use for the assistants gbrain cannot reach."
+publishDate: "2026-12-07"
+updatedDate: "2026-12-07"
+author: "Keiran Flynn"
+primaryKeyword: "gbrain chatgpt sync"
+secondaryKeywords:
+  - "sync chatgpt to gbrain"
+  - "gbrain claude sync"
+  - "gbrain connectors"
+  - "gbrain cookie setup"
+  - "connect chatgpt to gbrain"
+  - "gbrain not syncing"
+intent: "informational"
+category: "how-to"
+relatedSlugs:
+  - "blog/how-to-get-ai-chat-history-into-gbrain"
+  - "compare/llmnesia-vs-gbrain"
+  - "blog/how-to-export-chatgpt-conversation-history"
+faq:
+  - question: "How do I connect ChatGPT or Claude to gbrain?"
+    answer: "Run 'gbrain connectors auth chatgpt --cookie -' (or 'claude' instead of 'chatgpt') in a terminal and paste your browser session cookie when prompted: the full Cookie header for ChatGPT, or the sessionKey value for Claude. Then run 'gbrain connectors sync chatgpt --full' to import your history. The cookie stays in gbrain's local config with file permissions set to owner-only."
+  - question: "Which assistants have live gbrain connectors?"
+    answer: "ChatGPT and Claude only, at the time of writing. Perplexity has no live connector, and Gemini, DeepSeek, Copilot, Grok's web chat and other web assistants are not covered by connectors. Coding-agent harnesses like Claude Code, Codex, OpenClaw, Hermes and Grok are archived separately by gbrain's conversation archive, which is on by default for a personal brain."
+  - question: "Do I have to paste a cookie?"
+    answer: "The cookie paste-in is gbrain's primary lane for both live providers, because the credential is your own browser session. If you would rather not share a session cookie, gbrain's own docs point you to the export lane instead: download your ChatGPT or Claude account export and import it with 'gbrain transcripts ingest'."
+  - question: "Does gbrain sync automatically?"
+    answer: "Not by default. Syncs run when you run them, and each provider keeps a watermark so later runs only fetch genuinely new conversations. Automatic daily sync is opt-in: 'gbrain config set connectors.chatgpt.auto_sync true' plus 'gbrain autopilot --install'."
+  - question: "What about the assistants gbrain cannot sync?"
+    answer: "There is no connector and often no export lane for Gemini, Perplexity, DeepSeek, Copilot and the rest. A capture layer like LLMnesia indexes those conversations automatically as you chat, and its gbrain export writes them as Markdown pages in the format gbrain natively indexes."
+sources:
+  - label: "GBrain chat connectors guide, checked 7 December 2026"
+    url: "https://github.com/garrytan/gbrain/blob/stable/docs/guides/chat-connectors.md"
+  - label: "GBrain conversation archive and connectors"
+    url: "https://github.com/garrytan/gbrain/blob/stable/docs/guides/what-youd-build.md"
+  - label: "LLMnesia gbrain export"
+    url: "https://www.llmnesia.com/"
+canonicalPath: "/blog/how-to-sync-chatgpt-claude-with-gbrain"
+---
+GBrain can pull your chat history in from ChatGPT and Claude on its own, through its live connectors. The setup is honest about what it is: you paste a browser session cookie into a terminal, gbrain uses your own credential to fetch your conversations, and each later sync picks up only what is new. If you use exactly those two assistants and are comfortable with the cookie step, it works. If you use more than two, this page also covers what happens to the rest.
+
+## What the connectors cover
+
+GBrain's live providers are ChatGPT and Claude. Their conversations sync incrementally: gbrain records a watermark of the newest conversation it has imported, and the next run lists your account newest-first, stops near the watermark, and re-imports anything edited inside a small trailing window so no gap opens silently. An opt-in schedule can keep this running daily.
+
+Two limits are worth knowing before you start:
+
+1. **No other web assistant has a connector.** Perplexity, Gemini, DeepSeek, Copilot, Grok's web chat and the others are not on the connector list, and gbrain's own docs describe Perplexity support as not existing yet.
+2. **Agent sessions are a separate lane.** Conversations from Claude Code, Codex, OpenClaw, Hermes and Grok do not use connectors at all; gbrain's conversation archive handles those, one redacted page per conversation per day, on by default for a personal brain.
+
+## Setting up the ChatGPT sync
+
+1. Sign in to ChatGPT in your browser, open the developer tools, and copy your full `Cookie` request header for the chatgpt.com site.
+2. In a terminal, run:
+
+   ```bash
+   gbrain connectors auth chatgpt --cookie -
+   ```
+
+   and paste the header, then press Ctrl-D. gbrain saves the credential locally with owner-only file permissions.
+3. Preview before the full import:
+
+   ```bash
+   gbrain connectors sync chatgpt --dry-run
+   gbrain connectors sync chatgpt --limit 5
+   ```
+
+4. Run the full backfill, then check state with `gbrain connectors status`:
+
+   ```bash
+   gbrain connectors sync chatgpt --full
+   ```
+
+Claude works the same way with `claude` in place of `chatgpt`, except the credential to paste is your `sessionKey` value.
+
+## If you would rather not paste a cookie
+
+GBrain's own docs name the alternative: the export lane. Both platforms let you download your account data, and `gbrain transcripts ingest` imports the export files through the same redaction and indexing pipeline the connectors feed. The trade is the same as any account export: it is a snapshot, so nothing new arrives until you export and ingest again, and the export itself can take days to arrive.
+
+## The assistants connectors do not reach
+
+Nothing in gbrain's connector or export lanes covers Gemini, Perplexity, DeepSeek, Copilot, Grok's web chat, or the other web assistants. Those conversations never reach the brain unless you bring them yourself.
+
+That is the gap a capture layer fills. LLMnesia is a Chrome extension that indexes conversations automatically as you chat, across ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Copilot and the other major platforms, with everything kept on your device and no cookie or terminal step. Its gbrain export writes any captured conversation, including from assistants gbrain cannot sync, as a Markdown page in the format gbrain natively indexes: drop the file into a folder your brain reads and it is searchable alongside everything the connectors brought in.
+
+So the practical split for most people: keep the connectors for ChatGPT and Claude if the cookie step does not bother you, and give the brain everything else through a capture layer. If you would rather manage one capture path for all assistants, skip the connectors entirely and export from LLMnesia: one workflow, every platform.
+
+## When sync misbehaves
+
+- **Check the credential first.** `gbrain connectors status` shows credential provenance, expiry and sync state without printing the secret. A stale cookie is the most common cause of a failed run.
+- **Check the watermark before assuming data is missing.** Syncs stop at the watermark minus a small window; a conversation you edited long after its first import may need a fresh run with a wider window or the export lane.
+- **Remember what the connector never saw.** A conversation on an unsupported assistant is not a sync failure. It needs the capture layer, not another sync attempt.

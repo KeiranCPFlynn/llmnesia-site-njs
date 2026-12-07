@@ -11,6 +11,8 @@ secondaryKeywords:
   - "gbrain chatgpt sync"
   - "gbrain claude sync"
   - "gbrain transcripts ingest"
+  - "export ai conversations to gbrain"
+  - "llmnesia gbrain export"
   - "capture ai conversations for gbrain"
 intent: "informational"
 category: "how-to"
@@ -26,7 +28,7 @@ faq:
   - question: "What does gbrain's conversation archive actually store?"
     answer: "One redacted page per conversation per day from agent harness sessions. That is a summary-grade record for the brain to reason over, not a complete verbatim transcript, so keep a separate archive if you need the full text."
   - question: "Can LLMnesia send conversations straight into gbrain?"
-    answer: "Not automatically today. LLMnesia captures conversations across 10+ assistants automatically and keeps them searchable with the full text, so you can find and retrieve any transcript — including from assistants gbrain's connectors do not cover — and add the ones that matter as pages to your brain."
+    answer: "Yes. LLMnesia's gbrain export writes conversations as Markdown pages in the format gbrain natively indexes. In the LLMnesia viewer, the gbrain button next to the Markdown export downloads one conversation as a page; in options, Export gbrain pages zips every conversation at once. Unzip the pages into a folder your brain reads and they become searchable like its own conversation pages."
   - question: "Is gbrain free to use?"
     answer: "GBrain is MIT-licensed and free to self-host, with a managed option at gbrain.io. It runs locally on PGLite by default or Postgres for scale, and synthesis needs a connected agent or a chat API key."
 sources:
@@ -59,19 +61,21 @@ For anything you have already talked about, gbrain can import the export files t
 2. Run `gbrain transcripts ingest` against the downloaded files.
 3. gbrain writes the conversations into your brain as pages it can cite.
 
-This backfills history the connectors never saw, but it is a snapshot: nothing new is ingested until you export and run it again, and assistants that offer no export at all — or make you wait days for one — leave gaps.
+This backfills history the connectors never saw, but it is a snapshot: nothing new is ingested until you export and run it again, and assistants that offer no export at all - or make you wait days for one - leave gaps.
 
 ## Route 3: Capture everything first, then feed the brain
 
 The pattern most people converge on is splitting the job: a capture layer that never misses a conversation, and gbrain as the memory that distills it.
 
-That is what LLMnesia does on the capture side. It is a Chrome extension that indexes your conversations automatically as you chat — ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Copilot and the other major web assistants, plus your local Claude Code session folders — with everything kept on your device. There is no cookie to copy or terminal step; capture starts when the extension is installed.
+That is what LLMnesia does on the capture side. It is a Chrome extension that indexes your conversations automatically as you chat - ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Copilot and the other major web assistants, plus your local Claude Code session folders - with everything kept on your device. There is no cookie to copy or terminal step; capture starts when the extension is installed.
 
-When a conversation matters enough to become part of your brain's memory:
+Feeding the brain from there is one click. LLMnesia's gbrain export writes conversations as Markdown pages in the format gbrain natively indexes:
 
-1. Search for it in LLMnesia across every assistant at once, including the ones gbrain cannot sync.
-2. Retrieve the full transcript — LLMnesia keeps the complete conversation, not a daily summary.
-3. Add it to your brain as a Markdown page, in the format gbrain already understands.
+1. **One conversation:** in the LLMnesia viewer, click the `gbrain` button in the export row (next to Markdown and Copy). The page downloads as a `.md` file.
+2. **Everything at once:** in LLMnesia's options, under Backup & Restore, click `Export gbrain pages`. You get one zip with every conversation, organised by assistant and date.
+3. **Into the brain:** unzip the pages into a folder your brain reads. If you keep your brain's pages in a git checkout, that is the folder; gbrain also has a direct command, `gbrain import <folder> --no-embed`, which loads markdown pages and indexes them immediately.
+
+The pages arrive in gbrain's own conversation format: speaker-attributed turns with timestamps, a title, the original chat link, and a transcript-import block, so gbrain's search quotes them as transcripts and its hygiene tooling treats them like native pages. No connector, cookie or export wait covers the assistants gbrain cannot reach; the capture layer does, and the export bridges the gap.
 
 The advantage is coverage without effort: gbrain's connectors decide which two assistants count, while a capture layer makes every conversation available to be promoted into memory, from any platform, whenever it turns out to matter.
 
@@ -81,7 +85,7 @@ The advantage is coverage without effort: gbrain's connectors decide which two a
 |---|---|
 | You only use ChatGPT and Claude | Connectors (Route 1) |
 | You are backfilling old history | Export ingest (Route 2) |
-| You use several assistants, or want full transcripts kept | Capture layer + manual promotion (Route 3) |
+| You use several assistants, or want full transcripts kept | Capture layer export (Route 3) |
 | You live in Claude Code or Codex | gbrain's built-in archive already has you |
 
-Whatever you choose, keep one thing in mind: gbrain's archive stores one redacted page per conversation per day. That is enough for the brain to reason over, but it is not a verbatim record. If the exact wording of a past conversation could ever matter — a decision, a snippet of code, a promise someone made — make sure something is keeping the full text. That is the job a capture layer does, and it is why the two tools are better together than either is alone.
+Whatever you choose, keep one thing in mind: gbrain's archive stores one redacted page per conversation per day. That is enough for the brain to reason over, but it is not a verbatim record. If the exact wording of a past conversation could ever matter - a decision, a snippet of code, a promise someone made - make sure something is keeping the full text. That is the job a capture layer does, and it is why the two tools are better together than either is alone.

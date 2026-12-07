@@ -1,0 +1,72 @@
+---
+title: "GBrain With Claude Code and Codex: What Your Agent Sessions Look Like"
+slug: "gbrain-with-claude-code-and-codex"
+description: "GBrain archives Claude Code and Codex sessions automatically, one redacted page per conversation per day. That is a record for the brain to reason over, not a full transcript. Here is how the archive works, where its limits are, and how to keep the complete sessions searchable too."
+publishDate: "2026-12-07"
+updatedDate: "2026-12-07"
+author: "Keiran Flynn"
+primaryKeyword: "gbrain claude code"
+secondaryKeywords:
+  - "gbrain codex"
+  - "claude code conversation history"
+  - "claude code session archive"
+  - "codex session history"
+  - "search claude code sessions"
+  - "coding agent memory"
+intent: "informational"
+category: "explainer"
+relatedSlugs:
+  - "blog/how-to-find-an-old-claude-code-conversation"
+  - "compare/llmnesia-vs-gbrain"
+  - "blog/how-to-get-ai-chat-history-into-gbrain"
+faq:
+  - question: "Does gbrain capture Claude Code sessions automatically?"
+    answer: "Yes, on a personal brain the conversation archive is on by default and writes one redacted page per conversation per local day for supported agent harnesses, including Claude Code, Codex, OpenClaw, Hermes and Grok. A maintenance pass keeps it current, and 'gbrain transcripts archive backfill' can reach older history."
+  - question: "What exactly does the archive store per session?"
+    answer: "One redacted page per conversation per day, in the same speaker format as 'gbrain transcripts ingest', plus one index page per day. No facts are extracted from archive pages and no synthesis runs on them. It is a summary-grade record for retrieval, not a verbatim transcript."
+  - question: "How much history does gbrain import at setup?"
+    answer: "'gbrain setup claude-code' or 'gbrain setup codex' offers to import the coding-agent sessions already on the machine: the newest session on a first yes, and the rest of the last 30 days only on a second yes. Anything older needs 'gbrain transcripts archive backfill --from <date>'."
+  - question: "How is this different from keeping the full sessions searchable?"
+    answer: "The archive is redacted and day-sliced, which is what the brain's retrieval wants. If you need the exact wording, the full file, or one search across coding sessions and web chats together, you want the raw transcripts indexed as well, which is what a capture layer like LLMnesia does with local Claude Code session folders."
+  - question: "Can I keep both?"
+    answer: "Yes, and they serve different jobs: gbrain's archive feeds agent memory and retrieval with provenance, while a full local index covers the exact record and cross-platform search. LLMnesia can also export any session as a gbrain page when a conversation matters enough to promote into the brain."
+sources:
+  - label: "GBrain conversation archive guide, checked 7 December 2026"
+    url: "https://github.com/garrytan/gbrain/blob/stable/docs/guides/conversation-archive.md"
+  - label: "GBrain: what you'd build without it"
+    url: "https://github.com/garrytan/gbrain/blob/stable/docs/guides/what-youd-build.md"
+  - label: "LLMnesia for Claude Code"
+    url: "https://www.llmnesia.com/claude-code"
+canonicalPath: "/blog/gbrain-with-claude-code-and-codex"
+---
+If you run Claude Code or Codex and install GBrain, something quietly happens: the conversation archive starts writing your agent sessions into the brain, one redacted page per conversation per day, with no model calls and no setup beyond the brain itself. For a developer evaluating agent memory this is one of gbrain's best features. It is also worth understanding precisely what it keeps, because what the archive stores and what you might later need are not always the same thing.
+
+## What the archive does
+
+On a personal brain, the archive is on by default. A maintenance pass reads your local agent sessions for supported harnesses: Claude Code, Codex, OpenClaw, Hermes and Grok. For each conversation on each local day it writes a page like `conversations/<harness>/<day>/<label>-<hash8>`, plus one index page per day. The pages carry frontmatter with the harness, the day, the timezone and the message count, in the same speaker format gbrain uses for its transcript imports.
+
+Three properties matter when you decide how much to rely on it:
+
+1. **It is redacted.** gbrain runs its secret scanner over every page before writing it, so credentials and API keys that passed through your terminal sessions do not land in the brain.
+2. **It is day-sliced.** A long session becomes one page per local day, rewritten in place while the day is still open and closed after a quiet period. Sessions that cross midnight are split by day.
+3. **It is deliberately summary-grade.** The brain's own docs say no facts are extracted and no synthesis runs on archive pages. They rank slightly below pages you wrote yourself, and search caps how many archive hits appear per result list. That is retrieval design, not a bug: the archive is there so a question like "what did we decide about the deploy pipeline" gets answered with citations.
+
+## What it does not do
+
+The archive is not a session manager. It does not keep the full verbatim transcript: a redacted, day-sliced page is enough for the brain to reason over, but if you need the exact wording of a past session, the full file with your diffs and command output in place, or your Claude Code history alongside Codex history and web chats in one search, the archive is not that tool. gbrain's docs are direct about this: skip gbrain when your notes or chats fit cheaply inside one prompt window.
+
+It also starts from where you enable it. Setup offers the newest session first, and the rest of the last 30 days only on a second yes; anything older needs an explicit backfill with a start date. A brain that has been running for a month has a month of archive, nothing more.
+
+## Keeping the full record too
+
+This is where the two tools split the job cleanly. LLMnesia indexes your local Claude Code session folders: the terminal sessions, the VS Code extension's and the desktop app's, all in one searchable index alongside your ChatGPT, Claude and Gemini web chats. Full text, exact wording, direct jump-back, no cookie, no terminal setup beyond picking the sessions folder.
+
+For a developer's actual week, the shape that works is:
+
+- **GBrain's archive** feeding agent memory: durable decisions with provenance, cited answers, the "what did we decide" questions across sessions and agents.
+- **A full local index** holding the complete record: the exact transcript, the session you need to reread line by line, one search across every assistant you use, coding or web.
+- **The bridge:** when a session matters enough to promote into the brain's memory, LLMnesia's gbrain export writes it as a Markdown page in the format gbrain natively indexes, with the full conversation rather than the redacted daily slice.
+
+## Checking the archive is keeping up
+
+GBrain ships its own health checks for this. `gbrain transcripts archive status` reports what each reader saw and when; `gbrain doctor --only transcript_archive_freshness` warns when the newest archived day lags the newest session day; `gbrain transcripts archive backfill --from <date>` closes wider gaps. If a day was held back, status names the code, so a missing page is explainable rather than silent.
