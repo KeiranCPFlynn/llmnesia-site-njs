@@ -1,93 +1,94 @@
 ---
-title: "How to Get Your AI Chat History Into GBrain"
+title: "How to Import AI Chat History Into GBrain (3 Ways)"
 slug: "how-to-get-ai-chat-history-into-gbrain"
-description: "GBrain remembers what your agents need to know, but its chat connectors only cover ChatGPT and Claude. Three practical routes in: gbrain's built-in sync, a one-time export ingest, and an automatic capture layer for the assistants gbrain does not reach."
+description: "Get ChatGPT, Claude, Gemini and Perplexity chats into GBrain: live connectors, a one-time export import, or capture for assistants GBrain can't sync."
 publishDate: "2026-12-07"
 updatedDate: "2026-12-07"
 author: "Keiran Flynn"
-primaryKeyword: "get chat history into gbrain"
+ctaHeadline: "Capture every ChatGPT, Claude, Gemini and Perplexity conversation automatically, search it in one place, and download any chat as Markdown for your brain. Free and local."
+ctaButtonLabel: "Capture my AI chats, free"
+primaryKeyword: "import chat history into gbrain"
 secondaryKeywords:
-  - "gbrain import conversations"
-  - "gbrain chatgpt sync"
-  - "gbrain claude sync"
+  - "gbrain import"
+  - "gbrain import chatgpt"
   - "gbrain transcripts ingest"
+  - "gbrain gemini"
+  - "gbrain perplexity"
   - "export ai conversations to gbrain"
-  - "llmnesia gbrain export"
-  - "capture ai conversations for gbrain"
 intent: "informational"
 category: "how-to"
 relatedSlugs:
   - "compare/llmnesia-vs-gbrain"
+  - "blog/how-to-sync-chatgpt-claude-with-gbrain"
   - "blog/how-to-export-chatgpt-conversation-history"
-  - "blog/how-to-export-claude-conversation-history"
 faq:
-  - question: "How do conversations get into gbrain?"
-    answer: "Three ways. The conversation archive writes a redacted page per conversation per day from supported agent harnesses (Claude Code, Codex, OpenClaw, Hermes, Grok). Downloaded ChatGPT and Claude exports can be imported with 'gbrain transcripts ingest'. Connectors can sync new conversations from those same two accounts. Anything you can save as a Markdown page can also be added to a brain directly."
-  - question: "Does gbrain sync Gemini, Perplexity, DeepSeek or other web assistants?"
-    answer: "Not through its chat connectors. gbrain's connectors cover ChatGPT and Claude accounts plus its supported agent harnesses. For other assistants you need the account's own export, where one exists, or a separate capture layer that keeps the transcripts for you."
-  - question: "What does gbrain's conversation archive actually store?"
-    answer: "One redacted page per conversation per day from agent harness sessions. That is a summary-grade record for the brain to reason over, not a complete verbatim transcript, so keep a separate archive if you need the full text."
-  - question: "Can LLMnesia send conversations straight into gbrain?"
-    answer: "Yes. LLMnesia's gbrain export writes conversations as Markdown pages in the format gbrain natively indexes. In the LLMnesia viewer, the gbrain button next to the Markdown export downloads one conversation as a page; in options, Export gbrain pages zips every conversation at once. Unzip the pages into a folder your brain reads and they become searchable like its own conversation pages."
-  - question: "Is gbrain free to use?"
-    answer: "GBrain is MIT-licensed and free to self-host, with a managed option at gbrain.io. It runs locally on PGLite by default or Postgres for scale, and synthesis needs a connected agent or a chat API key."
+  - question: "How do conversations get into GBrain?"
+    answer: "Four ways. The conversation archive writes coding-agent sessions (Claude Code, Codex, OpenClaw, Hermes, Grok) into the brain automatically. Live connectors sync ChatGPT and Claude after you paste a session cookie. 'gbrain transcripts ingest' imports the official ChatGPT and Claude export files. And 'gbrain import <folder>' loads any Markdown pages you give it."
+  - question: "Does GBrain sync Gemini, Perplexity, DeepSeek or other web assistants?"
+    answer: "No. GBrain's live connectors cover ChatGPT and Claude only, and its docs list Perplexity as not supported yet. For other assistants you need to get the conversations as Markdown yourself, from the assistant's own export where one exists or from a capture tool, and load them with 'gbrain import'."
+  - question: "What does GBrain's conversation archive store?"
+    answer: "One page per conversation per local day for supported coding agents, holding that day's messages in a speaker-attributed format, with secrets redacted before anything is written. No facts are extracted from archive pages and no synthesis runs on them; they are there to be searched and cited."
+  - question: "Can LLMnesia send conversations into GBrain?"
+    answer: "Yes, as Markdown. LLMnesia captures conversations from ChatGPT, Claude, Gemini, Perplexity and 10+ other assistants automatically, and the download button in its viewer saves any conversation as a .md file. Put the files in a folder and run 'gbrain import <folder>'."
+  - question: "Is GBrain free?"
+    answer: "Yes. GBrain is MIT-licensed and free to self-host, running on local PGLite by default or Postgres, with a managed option at gbrain.io. Some features need a connected agent or an LLM API key."
 sources:
   - label: "GBrain README, checked 7 December 2026"
     url: "https://github.com/garrytan/gbrain"
-  - label: "GBrain conversation archive and connectors"
-    url: "https://github.com/garrytan/gbrain/blob/stable/docs/guides/what-youd-build.md"
+  - label: "GBrain conversation archive guide"
+    url: "https://github.com/garrytan/gbrain/blob/stable/docs/guides/conversation-archive.md"
   - label: "GBrain chat connectors guide"
     url: "https://github.com/garrytan/gbrain/blob/stable/docs/guides/chat-connectors.md"
   - label: "LLMnesia product overview"
     url: "https://www.llmnesia.com/"
 canonicalPath: "/blog/how-to-get-ai-chat-history-into-gbrain"
 ---
-GBrain turns Markdown into a shared, cited memory your agents can read and write. But a brain is only as good as what gets into it, and gbrain's own chat coverage is narrow: its connectors sync ChatGPT and Claude, and its conversation archive covers agent harnesses like Claude Code, Codex, OpenClaw, Hermes and Grok. Everything you discussed in Gemini, Perplexity, DeepSeek, Copilot or Grok's web chat stays outside the brain unless you bring it in yourself. Here are the three practical routes, and where each one stops.
+There are three ways to get AI chat history into GBrain: its live connectors (ChatGPT and Claude), a one-time import of an official export file, or Markdown files you load with `gbrain import`. The first two only cover ChatGPT and Claude. For Gemini, Perplexity, DeepSeek, Copilot or Grok's web chat, the third route is the only one, and a capture tool makes it easy.
 
-## Route 1: Let gbrain's connectors do the syncing
-
-For ChatGPT and Claude, gbrain can sync new conversations from your accounts through its chat connectors, set up from the terminal alongside your brain.
-
-This is the lowest-effort route for those two assistants, and if you live in ChatGPT and Claude it may be all you need. Two things to know before you rely on it:
-
-1. **Coverage stops there.** There is no connector for Gemini, Perplexity, DeepSeek, Copilot or the other web assistants, so conversations on those platforms never reach the brain.
-2. **You are syncing accounts, not the browser.** If you use several assistants in one browser, gbrain's connectors see only the two supported accounts.
-
-## Route 2: Ingest an export once with `gbrain transcripts ingest`
-
-For anything you have already talked about, gbrain can import the export files that ChatGPT and Claude let you download:
-
-1. Request your data export from ChatGPT or Claude in the platform's settings (our [ChatGPT export guide](/blog/how-to-export-chatgpt-conversation-history) and [Claude export guide](/blog/how-to-export-claude-conversation-history) walk through this).
-2. Run `gbrain transcripts ingest` against the downloaded files.
-3. gbrain writes the conversations into your brain as pages it can cite.
-
-This backfills history the connectors never saw, but it is a snapshot: nothing new is ingested until you export and run it again, and assistants that offer no export at all - or make you wait days for one - leave gaps.
-
-## Route 3: Capture everything first, then feed the brain
-
-The pattern most people converge on is splitting the job: a capture layer that never misses a conversation, and gbrain as the memory that distills it.
-
-That is what LLMnesia does on the capture side. It is a Chrome extension that indexes your conversations automatically as you chat - ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Copilot and the other major web assistants, plus your local Claude Code session folders - with everything kept on your device. There is no cookie to copy or terminal step; capture starts when the extension is installed.
-
-Feeding the brain from there is one click. LLMnesia's gbrain export writes conversations as Markdown pages in the format gbrain natively indexes:
-
-1. **One conversation:** in the LLMnesia viewer, click the `gbrain` button in the export row (next to Markdown and Copy). The page downloads as a `.md` file.
-2. **Everything at once:** in LLMnesia's options, under Backup & Restore, click `Export gbrain pages`. You get one zip with every conversation, organised by assistant and date.
-3. **Into the brain:** unzip the pages into a folder your brain reads. If you keep your brain's pages in a git checkout, that is the folder; gbrain also has a direct command, `gbrain import <folder> --no-embed`, which loads markdown pages and indexes them immediately.
-
-The pages arrive in gbrain's own conversation format: speaker-attributed turns with timestamps, a title, the original chat link, and a transcript-import block, so gbrain's search quotes them as transcripts and its hygiene tooling treats them like native pages. No connector, cookie or export wait covers the assistants gbrain cannot reach; the capture layer does, and the export bridges the gap.
-
-The advantage is coverage without effort: gbrain's connectors decide which two assistants count, while a capture layer makes every conversation available to be promoted into memory, from any platform, whenever it turns out to matter.
-
-One distinction keeps Route 3 in perspective: feeding the brain is not the only way agents can use your captured history. LLMnesia's own local MCP connection lets Claude Desktop, Claude Code, Cursor, Codex and ZCode search the archive and answer from it directly, citing the source chats. You only need the brain for what retrieval alone does not give you: distilled facts, supersession, and shared curated knowledge across agents and people.
+Coding agents are already handled: GBrain's conversation archive writes Claude Code, Codex, OpenClaw, Hermes and Grok sessions into the brain on its own. See [how GBrain archives Claude Code and Codex sessions](/blog/gbrain-with-claude-code-and-codex).
 
 ## Which route fits you
 
-| Situation | Best route |
+| Your situation | Best route |
 |---|---|
-| You only use ChatGPT and Claude | Connectors (Route 1) |
-| You are backfilling old history | Export ingest (Route 2) |
-| You use several assistants, or want full transcripts kept | Capture layer export (Route 3) |
-| You live in Claude Code or Codex | gbrain's built-in archive already has you |
+| You mostly use ChatGPT and Claude | Route 1: live connectors |
+| You want your old history in once | Route 2: export ingest |
+| You use Gemini, Perplexity, DeepSeek or others | Route 3: capture and import |
+| You live in Claude Code or Codex | Nothing to do: the archive has you |
 
-Whatever you choose, keep one thing in mind: gbrain's archive stores one redacted page per conversation per day. That is enough for the brain to reason over, but it is not a verbatim record. If the exact wording of a past conversation could ever matter - a decision, a snippet of code, a promise someone made - make sure something is keeping the full text. That is the job a capture layer does, and it is why the two tools are better together than either is alone.
+## Route 1: Live connectors for ChatGPT and Claude
+
+GBrain can sync your ChatGPT and Claude accounts directly. You paste your browser session cookie into the terminal once, then each sync fetches only conversations that are new or recently edited. Syncs run when you run them, or daily if you opt in to the schedule.
+
+This is the lowest-effort route if those are your two assistants. Two limits:
+
+1. **It stops at two assistants.** There is no connector for Gemini, Perplexity, DeepSeek, Copilot or other web assistants.
+2. **It needs your session cookie.** Some people would rather not hand one over, and cookies expire, so expect to paste a fresh one now and then.
+
+Step-by-step commands are in our [GBrain ChatGPT and Claude sync guide](/blog/how-to-sync-chatgpt-claude-with-gbrain).
+
+## Route 2: Import an export with `gbrain transcripts ingest`
+
+For history you already have, GBrain imports the official export files:
+
+1. Request your data export in ChatGPT or Claude's settings. Our [ChatGPT export guide](/blog/how-to-export-chatgpt-conversation-history) and [Claude export guide](/blog/how-to-export-claude-conversation-history) walk through it.
+2. Run `gbrain transcripts ingest` on the downloaded file.
+3. The conversations land in your brain as pages it can search and cite.
+
+This backfills everything the connectors never saw, and it needs no cookie. The catch is that it is a snapshot: nothing new arrives until you export and ingest again, and exports can take a while to arrive.
+
+## Route 3: Capture everything, then import what matters
+
+For every other assistant, the practical answer is a capture layer that keeps your conversations as you have them, so you can hand GBrain the ones worth keeping.
+
+That is what LLMnesia does. It is a free Chrome extension that indexes your conversations automatically as you chat: ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Copilot and the other major web assistants, plus your local Claude Code, Codex and ZCode sessions. Everything stays on your device, with no cookie or terminal step.
+
+Getting a conversation into GBrain from there:
+
+1. **Find it.** Search LLMnesia for the conversation and open it in the viewer.
+2. **Download it.** Click the download button in the export row to save it as a Markdown (`.md`) file.
+3. **Import it.** Put the files in a folder and run `gbrain import <folder>`. Add `--no-embed` to skip embeddings for now.
+
+Because capture is automatic, you never have to decide in advance what to keep. Every conversation is searchable in LLMnesia, and only the ones that turn out to matter need to go into the brain.
+
+You may not need the brain for retrieval at all. LLMnesia's free local [MCP connection](/mcp) lets Claude Desktop, Claude Code, Cursor, Codex and ZCode search your captured history and answer from it, citing the source chats. GBrain adds what plain retrieval does not: distilled facts, supersession and knowledge shared across agents and people. For a side-by-side view, see [GBrain vs LLMnesia](/compare/llmnesia-vs-gbrain).

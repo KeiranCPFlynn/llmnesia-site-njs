@@ -3102,55 +3102,7 @@ main>section:nth-of-type(even) .how-num {
   font-size: 0.8125rem;
 }
 
-/* Tables — wrapper handles border/radius/scroll; table itself is plain */
-.content-body .table-wrapper {
-  overflow-x: auto;
-  margin: 1.75rem 0;
-  border-radius: var(--radius);
-  border: 1px solid var(--t-rule);
-  background: var(--t-card);
-}
-
-.content-body .table-wrapper table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.875rem;
-  margin: 0;
-  min-width: 380px;
-}
-
-.content-body .table-wrapper thead {
-  background: var(--t-paper-2);
-}
-
-.content-body .table-wrapper th {
-  padding: 0.625rem 0.875rem;
-  text-align: left;
-  font-weight: 600;
-  font-size: 0.75rem;
-  color: var(--t-ink-2);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  border-bottom: 1px solid var(--t-rule);
-  white-space: nowrap;
-  font-family: var(--font-mono);
-}
-
-.content-body .table-wrapper td {
-  padding: 0.625rem 0.875rem;
-  border-bottom: 1px solid var(--t-rule-soft);
-  color: var(--t-ink-2);
-  vertical-align: top;
-  line-height: 1.5;
-}
-
-.content-body .table-wrapper tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.content-body .table-wrapper tbody tr:hover td {
-  background: var(--t-paper-2);
-}
+/* Tables: shared with blog posts, see the .post .prose block below */
 
 /* Images */
 .content-body img {
@@ -3886,66 +3838,134 @@ main>section:nth-of-type(even) .how-num {
   margin: 2.4em 0;
 }
 
-/* Tables — appear frequently in MDX content (platform comparisons) */
-.post .prose .table-scroll,
-.post .prose table {
-  display: block;
-  width: 100%;
-  max-width: 100%;
+/* Tables in MDX content (compare pages, use cases, blog posts).
+   Styled to match the homepage comparison table: card frame, tinted mono
+   header, bold first column as row labels, soft zebra rows. The column
+   headed "LLMnesia" gets the teal header used on the homepage. */
+.content-body .table-wrapper,
+.post .prose .table-wrapper,
+.post .prose .table-scroll {
   overflow-x: auto;
-  margin: 1.75em 0;
+  margin: 2rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(20, 36, 48, 0.04), 0 6px 18px -12px rgba(20, 36, 48, 0.18);
+  -webkit-overflow-scrolling: touch;
 }
 
-.post .prose table {
-  border-collapse: collapse;
+.content-body .table-wrapper table,
+.post .prose .table-wrapper table,
+.post .prose .table-scroll table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  overflow: visible;
+  border-collapse: separate;
+  border-spacing: 0;
   font-family: var(--font);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--text);
-}
-
-.post .prose table thead {
-  background: var(--t-paper-2);
-}
-
-.post .prose table th,
-.post .prose table td {
-  text-align: left;
-  vertical-align: top;
-  padding: 0.6rem 0.875rem;
-  border-bottom: 1px solid var(--t-rule);
-}
-
-.post .prose table th {
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--t-ink-2);
-  border-bottom: 1px solid var(--t-ink-3);
-  white-space: nowrap;
-}
-
-.post .prose table td {
+  font-size: 0.9rem;
+  line-height: 1.55;
   color: var(--text-muted);
 }
 
-.post .prose table tbody tr:last-child td {
+/* Three or more columns need room; scroll sideways on phones rather than crush them. */
+.content-body .table-wrapper table:has(th:nth-child(3)),
+.post .prose .table-wrapper table:has(th:nth-child(3)),
+.post .prose .table-scroll table:has(th:nth-child(3)) {
+  min-width: 480px;
+}
+
+.content-body .table-wrapper th,
+.post .prose .table-wrapper th,
+.post .prose .table-scroll th {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  vertical-align: bottom;
+  background: var(--t-paper-2);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.content-body .table-wrapper th.is-llmnesia,
+.post .prose .table-wrapper th.is-llmnesia {
+  background: var(--t-teal-soft);
+  color: var(--text);
+}
+
+.content-body .table-wrapper th.is-llmnesia::before,
+.post .prose .table-wrapper th.is-llmnesia::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.08em;
+}
+
+.content-body .table-wrapper td,
+.post .prose .table-wrapper td,
+.post .prose .table-scroll td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-muted);
+}
+
+.content-body .table-wrapper td:first-child,
+.post .prose .table-wrapper td:first-child,
+.post .prose .table-scroll td:first-child {
+  min-width: 9rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.content-body .table-wrapper tbody tr:nth-child(even) td,
+.post .prose .table-wrapper tbody tr:nth-child(even) td,
+.post .prose .table-scroll tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--t-paper-2) 45%, transparent);
+}
+
+.content-body .table-wrapper tbody tr:last-child td,
+.post .prose .table-wrapper tbody tr:last-child td,
+.post .prose .table-scroll tbody tr:last-child td {
   border-bottom: none;
 }
 
-.post .prose table tbody tr:hover td {
-  background: var(--t-paper-2);
+.content-body .table-wrapper tbody tr:hover td,
+.post .prose .table-wrapper tbody tr:hover td,
+.post .prose .table-scroll tbody tr:hover td {
+  background: var(--t-teal-soft);
+}
+
+.content-body .table-wrapper code,
+.post .prose .table-wrapper code {
+  font-size: 0.8em;
 }
 
 @media (max-width: 560px) {
-  .post .prose table {
-    font-size: 0.875rem;
+  .content-body .table-wrapper table,
+  .post .prose .table-wrapper table,
+  .post .prose .table-scroll table {
+    font-size: 0.85rem;
   }
 
-  .post .prose table th,
-  .post .prose table td {
-    padding: 0.5rem 0.625rem;
+  .content-body .table-wrapper th,
+  .content-body .table-wrapper td,
+  .post .prose .table-wrapper th,
+  .post .prose .table-wrapper td,
+  .post .prose .table-scroll th,
+  .post .prose .table-scroll td {
+    padding: 0.6rem 0.7rem;
   }
 }
 
