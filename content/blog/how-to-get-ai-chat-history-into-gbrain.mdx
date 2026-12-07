@@ -1,0 +1,87 @@
+---
+title: "How to Get Your AI Chat History Into GBrain"
+slug: "how-to-get-ai-chat-history-into-gbrain"
+description: "GBrain remembers what your agents need to know, but its chat connectors only cover ChatGPT and Claude. Three practical routes in: gbrain's built-in sync, a one-time export ingest, and an automatic capture layer for the assistants gbrain does not reach."
+publishDate: "2026-12-07"
+updatedDate: "2026-12-07"
+author: "Keiran Flynn"
+primaryKeyword: "get chat history into gbrain"
+secondaryKeywords:
+  - "gbrain import conversations"
+  - "gbrain chatgpt sync"
+  - "gbrain claude sync"
+  - "gbrain transcripts ingest"
+  - "capture ai conversations for gbrain"
+intent: "informational"
+category: "how-to"
+relatedSlugs:
+  - "compare/llmnesia-vs-gbrain"
+  - "blog/how-to-export-chatgpt-conversation-history"
+  - "blog/how-to-export-claude-conversation-history"
+faq:
+  - question: "How do conversations get into gbrain?"
+    answer: "Three ways. The conversation archive writes a redacted page per conversation per day from supported agent harnesses (Claude Code, Codex, OpenClaw, Hermes, Grok). Downloaded ChatGPT and Claude exports can be imported with 'gbrain transcripts ingest'. Connectors can sync new conversations from those same two accounts. Anything you can save as a Markdown page can also be added to a brain directly."
+  - question: "Does gbrain sync Gemini, Perplexity, DeepSeek or other web assistants?"
+    answer: "Not through its chat connectors. gbrain's connectors cover ChatGPT and Claude accounts plus its supported agent harnesses. For other assistants you need the account's own export, where one exists, or a separate capture layer that keeps the transcripts for you."
+  - question: "What does gbrain's conversation archive actually store?"
+    answer: "One redacted page per conversation per day from agent harness sessions. That is a summary-grade record for the brain to reason over, not a complete verbatim transcript, so keep a separate archive if you need the full text."
+  - question: "Can LLMnesia send conversations straight into gbrain?"
+    answer: "Not automatically today. LLMnesia captures conversations across 10+ assistants automatically and keeps them searchable with the full text, so you can find and retrieve any transcript — including from assistants gbrain's connectors do not cover — and add the ones that matter as pages to your brain."
+  - question: "Is gbrain free to use?"
+    answer: "GBrain is MIT-licensed and free to self-host, with a managed option at gbrain.io. It runs locally on PGLite by default or Postgres for scale, and synthesis needs a connected agent or a chat API key."
+sources:
+  - label: "GBrain README, checked 7 December 2026"
+    url: "https://github.com/garrytan/gbrain"
+  - label: "GBrain conversation archive and connectors"
+    url: "https://github.com/garrytan/gbrain/blob/stable/docs/guides/what-youd-build.md"
+  - label: "GBrain chat connectors guide"
+    url: "https://github.com/garrytan/gbrain/blob/stable/docs/guides/chat-connectors.md"
+  - label: "LLMnesia product overview"
+    url: "https://www.llmnesia.com/"
+canonicalPath: "/blog/how-to-get-ai-chat-history-into-gbrain"
+---
+GBrain turns Markdown into a shared, cited memory your agents can read and write. But a brain is only as good as what gets into it, and gbrain's own chat coverage is narrow: its connectors sync ChatGPT and Claude, and its conversation archive covers agent harnesses like Claude Code, Codex, OpenClaw, Hermes and Grok. Everything you discussed in Gemini, Perplexity, DeepSeek, Copilot or Grok's web chat stays outside the brain unless you bring it in yourself. Here are the three practical routes, and where each one stops.
+
+## Route 1: Let gbrain's connectors do the syncing
+
+For ChatGPT and Claude, gbrain can sync new conversations from your accounts through its chat connectors, set up from the terminal alongside your brain.
+
+This is the lowest-effort route for those two assistants, and if you live in ChatGPT and Claude it may be all you need. Two things to know before you rely on it:
+
+1. **Coverage stops there.** There is no connector for Gemini, Perplexity, DeepSeek, Copilot or the other web assistants, so conversations on those platforms never reach the brain.
+2. **You are syncing accounts, not the browser.** If you use several assistants in one browser, gbrain's connectors see only the two supported accounts.
+
+## Route 2: Ingest an export once with `gbrain transcripts ingest`
+
+For anything you have already talked about, gbrain can import the export files that ChatGPT and Claude let you download:
+
+1. Request your data export from ChatGPT or Claude in the platform's settings (our [ChatGPT export guide](/blog/how-to-export-chatgpt-conversation-history) and [Claude export guide](/blog/how-to-export-claude-conversation-history) walk through this).
+2. Run `gbrain transcripts ingest` against the downloaded files.
+3. gbrain writes the conversations into your brain as pages it can cite.
+
+This backfills history the connectors never saw, but it is a snapshot: nothing new is ingested until you export and run it again, and assistants that offer no export at all — or make you wait days for one — leave gaps.
+
+## Route 3: Capture everything first, then feed the brain
+
+The pattern most people converge on is splitting the job: a capture layer that never misses a conversation, and gbrain as the memory that distills it.
+
+That is what LLMnesia does on the capture side. It is a Chrome extension that indexes your conversations automatically as you chat — ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Copilot and the other major web assistants, plus your local Claude Code session folders — with everything kept on your device. There is no cookie to copy or terminal step; capture starts when the extension is installed.
+
+When a conversation matters enough to become part of your brain's memory:
+
+1. Search for it in LLMnesia across every assistant at once, including the ones gbrain cannot sync.
+2. Retrieve the full transcript — LLMnesia keeps the complete conversation, not a daily summary.
+3. Add it to your brain as a Markdown page, in the format gbrain already understands.
+
+The advantage is coverage without effort: gbrain's connectors decide which two assistants count, while a capture layer makes every conversation available to be promoted into memory, from any platform, whenever it turns out to matter.
+
+## Which route fits you
+
+| Situation | Best route |
+|---|---|
+| You only use ChatGPT and Claude | Connectors (Route 1) |
+| You are backfilling old history | Export ingest (Route 2) |
+| You use several assistants, or want full transcripts kept | Capture layer + manual promotion (Route 3) |
+| You live in Claude Code or Codex | gbrain's built-in archive already has you |
+
+Whatever you choose, keep one thing in mind: gbrain's archive stores one redacted page per conversation per day. That is enough for the brain to reason over, but it is not a verbatim record. If the exact wording of a past conversation could ever matter — a decision, a snippet of code, a promise someone made — make sure something is keeping the full text. That is the job a capture layer does, and it is why the two tools are better together than either is alone.

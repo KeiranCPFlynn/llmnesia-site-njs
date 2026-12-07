@@ -1,0 +1,86 @@
+---
+title: "LLMnesia vs GBrain: Capture vs Shared Agent Memory"
+slug: "llmnesia-vs-gbrain"
+description: "GBrain is Garry Tan's open-source shared memory layer that turns Markdown pages into a cited knowledge graph for AI agents. LLMnesia is a free, local-first Chrome extension that captures your full AI conversations automatically across ChatGPT, Claude, Gemini and 10+ platforms. They solve different halves of the same problem: gbrain remembers for your agents, LLMnesia makes sure nothing you said is ever lost."
+publishDate: "2026-12-07"
+updatedDate: "2026-12-07"
+author: "Keiran Flynn"
+primaryKeyword: "llmnesia vs gbrain"
+secondaryKeywords:
+  - "gbrain alternative"
+  - "gbrain vs memory tool"
+  - "capture ai conversations automatically"
+  - "gbrain chat sync"
+  - "ai conversation capture tool"
+intent: "commercial"
+category: "comparisons"
+relatedSlugs:
+  - "blog/how-to-get-ai-chat-history-into-gbrain"
+  - "compare/llmnesia-vs-mem-ai"
+  - "blog/how-to-move-ai-chat-history-between-assistants"
+faq:
+  - question: "Is LLMnesia an alternative to GBrain?"
+    answer: "They overlap on AI conversations but solve different jobs. GBrain is a shared memory layer that turns Markdown pages into a knowledge graph your coding agents read and write over MCP or its CLI. LLMnesia captures full web-assistant conversations automatically as you chat. Many people will want both: LLMnesia for capture, GBrain for agent memory."
+  - question: "Does GBrain capture ChatGPT and Claude conversations automatically?"
+    answer: "GBrain can import downloaded ChatGPT and Claude exports with 'gbrain transcripts ingest', and offers connectors that sync new conversations from those accounts. Its conversation archive covers agent harnesses like Claude Code, Codex, OpenClaw, Hermes and Grok. It does not cover assistants beyond ChatGPT and Claude, and setup is done in the terminal rather than in the browser."
+  - question: "Which assistants does each tool cover?"
+    answer: "GBrain archives agent harness sessions (Claude Code, Codex, OpenClaw, Hermes, Grok) and ChatGPT and Claude web chats. LLMnesia indexes ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Copilot, Grok and other web assistants automatically, plus local Claude Code session folders, in one searchable index."
+  - question: "When is GBrain the better fit?"
+    answer: "When your main need is agents sharing durable, cited knowledge: decisions saved in one coding agent surfacing in another, facts with provenance, per-page access control for a team, and retrieval measured against public evals. GBrain is MIT-licensed and free to self-host."
+  - question: "When is LLMnesia the better fit?"
+    answer: "When your main need is never losing what you and your assistants actually said. LLMnesia has no setup beyond installing the extension, captures conversations in the background across 10+ platforms, and gives you full-text search with a direct jump back to the original chat."
+  - question: "Can I use LLMnesia and GBrain together?"
+    answer: "Yes, and that combination is stronger than either alone. LLMnesia keeps the complete transcript of what was said on every platform; GBrain distills durable knowledge from it. Use LLMnesia as your capture layer and feed the conversations that matter into GBrain as Markdown pages."
+sources:
+  - label: "GBrain README, checked 7 December 2026"
+    url: "https://github.com/garrytan/gbrain"
+  - label: "GBrain: what you'd build without it (conversation archive and connectors)"
+    url: "https://github.com/garrytan/gbrain/blob/stable/docs/guides/what-youd-build.md"
+  - label: "GBrain proof page: where gbrain wins and loses"
+    url: "https://github.com/garrytan/gbrain/blob/stable/docs/proof.md"
+  - label: "LLMnesia product overview"
+    url: "https://www.llmnesia.com/"
+canonicalPath: "/compare/llmnesia-vs-gbrain"
+---
+GBrain gives your AI agents shared, cited memory: plain Markdown pages that become a typed knowledge graph, read and written by Claude Code, Codex, Cursor or ChatGPT over MCP or the CLI. LLMnesia is a free, local-first Chrome extension that captures the full text of your AI conversations automatically as you chat. They attack the same problem — your context keeps leaking away between sessions — from opposite ends, and the honest answer is that they complement each other more than they compete.
+
+## LLMnesia vs GBrain at a glance
+
+| | GBrain | LLMnesia |
+|---|---|---|
+| Core job | Shared memory your agents read and write | Capture and search of what you actually said |
+| Format | Markdown pages with wikilinks and frontmatter | Full conversation transcripts |
+| Web-assistant capture | ChatGPT and Claude (exports and connectors) | ChatGPT, Claude, Gemini and 10+ more, automatically |
+| Coding-agent capture | Built-in archive for Claude Code, Codex, OpenClaw, Hermes, Grok | Indexes local Claude Code session folders |
+| Setup | Terminal install and configuration | Install the extension and keep chatting |
+| Where data lives | Your own Postgres/PGLite, or self-hosted files | Local-first, on your device |
+| What you get back | Cited answers, facts with provenance, access control | Full-text search, jump-back links to the original chat |
+| Price | MIT-licensed, free to self-host (managed option at gbrain.io) | Free extension |
+| Best for | Agents that need durable, shared knowledge | Never losing a conversation again |
+
+## What GBrain is
+
+GBrain is Garry Tan's open-source memory layer for AI agents. Your notes stay plain Markdown; wikilinks and frontmatter become typed graph edges, and a hybrid keyword-and-vector search serves pages to any connected agent with citations. It tracks facts with provenance, lets new facts supersede old ones, supports per-page access control for teams, and publishes an unusual amount of honest evidence: a public evals suite with ten verified wins and six published losses.
+
+Its conversation archive writes one redacted page per conversation per day from agent harnesses like Claude Code, Codex, OpenClaw, Hermes and Grok, and it can import downloaded ChatGPT and Claude exports or sync those accounts through connectors. It is serious infrastructure for people whose AI agents need to remember.
+
+## What LLMnesia is
+
+LLMnesia is a Chrome extension that indexes your AI conversations as they happen. Install it and your sessions on ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Copilot and the other major web assistants become full-text searchable, with a link that jumps straight back to the original chat. It also indexes your local Claude Code session folders into the same search. Everything stays on your device, and there is no import step, cookie handling or terminal configuration: capture starts the moment the extension is installed.
+
+## Where GBrain wins
+
+- **Agent memory done properly.** Facts carry provenance, supersession is explicit, and pages can be hidden from specific readers — measured against public evals, not just claimed.
+- **Multi-agent sharing.** Save a decision in Claude Code and it is available in Codex, Cursor or ChatGPT over MCP with OAuth-scoped access.
+- **Distillation.** GBrain is built to boil conversations down into maintained knowledge with citations, which raw transcripts are not.
+- **It is genuinely open.** MIT-licensed, self-hostable, with the evaluation losses published alongside the wins.
+
+## Where LLMnesia wins
+
+- **Capture is automatic and broad.** gbrain's own connectors cover ChatGPT and Claude; LLMnesia captures conversations across 10+ web assistants in the background, with nothing to paste into a terminal.
+- **The full transcript survives.** GBrain's archive stores one redacted page per conversation per day; LLMnesia keeps the complete conversation, searchable end to end, with the original chat one click away.
+- **Zero setup.** If you are not comfortable minting tokens, serving MCP endpoints or editing configs, LLMnesia works the moment it is installed.
+
+## The honest bottom line
+
+If your primary need is *agents that remember* — a shared brain your coding agents write to and cite from — GBrain is built for exactly that, and its public evals make it credible. If your primary need is *never losing what was said* — the Gemini conversation with the answer in it, the Claude Code session from three weeks ago — LLMnesia captures that with no effort on your part. gbrain's own docs tell you to skip it when your chats fit in one prompt window; LLMnesia's whole job is making sure you can always find the chat that does not. Used together, LLMnesia is the capture layer and GBrain is the memory.
