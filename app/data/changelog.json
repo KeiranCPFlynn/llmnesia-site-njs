@@ -385,6 +385,20 @@
     ]
   },
   {
+    "version": "0.4.31",
+    "date": "2026-12-09",
+    "published": true,
+    "curated": true,
+    "title": "Import older Gemini chats and unlock Vault on another device",
+    "summary": "Gemini imports now keep going past the first 100 chats when more are available. This update also makes import progress clearer and fixes a Vault unlock error on a new device.",
+    "highlights": [
+      "If an earlier Gemini import stopped at 100, open Gemini and run Import chats again after updating. Your previously saved chats stay searchable.",
+      "Import progress shows how many chats LLMnesia checked and how many it saved.",
+      "Character.AI imports report what was saved when some chats are refused. Ordinary reruns skip recent refusals. Choose Recover missing chats in Import options to retry them.",
+      "Vault fixes a case where the correct passphrase could be rejected on a new device and reports unfinished sync and restore work more accurately."
+    ]
+  },
+  {
     "version": "0.4.30",
     "date": "2026-12-01",
     "published": true,
