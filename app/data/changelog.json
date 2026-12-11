@@ -1,5 +1,18 @@
 [
   {
+    "version": "2026-12-11",
+    "date": "2026-12-11",
+    "product": "pwa",
+    "title": "Better answers from long chats and clearer Vault sync",
+    "summary": "Ask Vault now searches by meaning as well as keywords and can bring later revisions into answers from long conversations.",
+    "highlights": [
+      "Ask can combine an earlier specification with a later change, so the answer reflects the latest details you discussed.",
+      "Vault sync shows the current stage, progress and elapsed time. Full restores also estimate the time left once enough items have been checked. Skipped items and retry options are under Sync details.",
+      "Recent asks shows up to 30 answers. Tap a question to reopen its answer, or remove an individual entry using the × beside it. Long questions wrap on phones.",
+      "History suggestions close as soon as you send a question. The Read aloud controls and automatic playback have been removed."
+    ]
+  },
+  {
     "version": "0.3.7",
     "date": "2026-11-24",
     "product": "helper",

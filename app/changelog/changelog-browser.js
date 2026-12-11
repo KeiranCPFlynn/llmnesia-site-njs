@@ -5,6 +5,7 @@ import InstallLink from '../components/install-link';
 
 const PRODUCTS = [
   { id: 'extension', label: 'Browser extension' },
+  { id: 'pwa', label: 'Vault web app' },
   { id: 'mcp', label: 'MCP server' },
   { id: 'helper', label: 'Local helper' },
   { id: 'all', label: 'All products' }
@@ -57,7 +58,7 @@ function FullEntry({ release, badge, className }) {
   return (
     <article className={`changelog-entry ${className || ''}`} id={releaseId(release)}>
       <div className="changelog-entry-meta">
-        <span className="changelog-version">v{release.version}</span>
+        {release.product !== 'pwa' && <span className="changelog-version">v{release.version}</span>}
         <time className="changelog-date" dateTime={release.date}>
           {formatDate(release.date)}
         </time>
@@ -148,7 +149,7 @@ function ChangelogBrowserInner({ releases }) {
   }, []);
 
   const byProduct = useMemo(() => {
-    const map = { extension: [], mcp: [], helper: [] };
+    const map = { extension: [], pwa: [], mcp: [], helper: [] };
     for (const release of releases) {
       map[release.product || 'extension'].push(release);
     }
@@ -157,6 +158,7 @@ function ChangelogBrowserInner({ releases }) {
 
   const counts = {
     extension: byProduct.extension.length,
+    pwa: byProduct.pwa.length,
     mcp: byProduct.mcp.length,
     helper: byProduct.helper.length,
     all: releases.length
@@ -201,8 +203,14 @@ function ChangelogBrowserInner({ releases }) {
           <span className="changelog-panel-label">
             Latest {active === 'all' ? 'release' : PRODUCTS.find((p) => p.id === active).label.toLowerCase()}
           </span>
-          <strong>v{latest.version}</strong>
-          <time dateTime={latest.date}>{formatDate(latest.date)}</time>
+          {latest.product === 'pwa'
+            ? <strong><time dateTime={latest.date}>{formatDate(latest.date)}</time></strong>
+            : <><strong>v{latest.version}</strong><time dateTime={latest.date}>{formatDate(latest.date)}</time></>}
+          {active === 'pwa' && (
+            <a className="button button-small" href="https://vault.llmnesia.com">
+              Open Vault
+            </a>
+          )}
           {active === 'extension' && <InstallLink className="button button-small" />}
           {active === 'mcp' && (
             <a
@@ -266,7 +274,7 @@ function ChangelogBrowserInner({ releases }) {
               : filtered.map((release) => (
                   <li key={`${release.product}-${release.version}`}>
                     <a href={`#${releaseId(release)}`} className="changelog-rail-anchor">
-                      <span>v{release.version}</span>
+                      {release.product !== 'pwa' && <span>v{release.version}</span>}
                       <time dateTime={release.date}>{formatShortDate(release.date)}</time>
                     </a>
                   </li>

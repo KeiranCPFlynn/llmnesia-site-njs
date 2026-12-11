@@ -6,7 +6,7 @@ import ChangelogBrowser from './changelog-browser';
 export const metadata = buildPageMetadata({
   title: 'LLMnesia Changelog — What\'s New',
   description:
-    'Release notes and updates for LLMnesia: the browser extension, the @llmnesia/mcp server, and the local agent helper. Newest releases first.',
+    'Release notes and updates for LLMnesia: the browser extension, Vault web app, @llmnesia/mcp server, and local agent helper. Newest releases first.',
   canonicalPath: '/changelog'
 });
 
