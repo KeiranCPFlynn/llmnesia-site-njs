@@ -1,7 +1,7 @@
 ---
 title: "LLMnesia vs MemPalace: Memory for Coding Agents and All Your AI Chats"
 slug: "llmnesia-vs-mempalace"
-description: "MemPalace is free, open-source memory for coding agents: a command-line tool that saves Claude Code and Codex sessions through hooks, with other chats imported from exports. LLMnesia gives Claude Code, Codex, Cursor and other agents one memory of their sessions and of everything you discussed in ChatGPT, Claude, Gemini and 10+ other assistants, captured automatically. Both are agent memory over MCP; they differ in how much of your history they see."
+description: "MemPalace is free, open-source memory for coding agents: a command-line tool that saves Claude Code and Codex sessions through hooks, with other chats imported from exports. LLMnesia gives Claude Code, Codex, Cursor and other agents one memory of their sessions and of everything you discussed in ChatGPT, Claude, Gemini and 12 other AI assistants, captured automatically. Both are agent memory over MCP; they differ in how much of your history they see."
 publishDate: "2026-12-12"
 updatedDate: "2026-12-12"
 author: "Keiran Flynn"
@@ -29,7 +29,7 @@ faq:
   - question: "Do I need Python or a terminal?"
     answer: "MemPalace is a Python package you install with uv or pip (Python 3.10+), or run from its Docker image, and you configure hooks, plugins and an embedding model from the command line. LLMnesia needs no Python, no terminal and no model download: you install the browser extension, and its guided setup connects your desktop AI apps for you."
   - question: "Which assistants does each tool cover?"
-    answer: "MemPalace hooks save Claude Code, Codex CLI and Cursor sessions, with plugins for Claude Code, Codex, Cursor, Gemini CLI and Antigravity, and imports of ChatGPT, Claude and Slack exports. LLMnesia captures ChatGPT, Claude, Gemini, Character.AI, Grok, DeepSeek and the other major web assistants automatically, and indexes local Claude Code sessions plus Codex and ZCode, in one searchable index."
+    answer: "MemPalace hooks save Claude Code, Codex CLI and Cursor sessions, with plugins for Claude Code, Codex, Cursor, Gemini CLI and Antigravity, and imports of ChatGPT, Claude and Slack exports. LLMnesia captures ChatGPT, Claude, Gemini, Character.AI, Grok, DeepSeek and the other major web assistants automatically, and indexes local Claude Code sessions plus Codex, ZCode and Mistral Vibe, in one searchable index."
   - question: "When is MemPalace the better fit?"
     answer: "When you want a fully open-source, self-hosted memory, you are comfortable in the terminal, and your history is mostly coding-agent sessions. MemPalace gives you a choice of storage backends, a temporal fact graph, a self-hosted team server for a whole agent fleet, and reproducible retrieval benchmarks, all free under an MIT licence."
   - question: "Can I use both?"
@@ -51,15 +51,15 @@ sources:
     url: "https://www.llmnesia.com/pricing"
 canonicalPath: "/compare/llmnesia-vs-mempalace"
 ---
-Both are free memory for coding agents, served over MCP. MemPalace is an open-source command-line tool: your agents remember their own sessions, saved automatically through hooks, and your chats in other assistants come in from exports you import yourself. LLMnesia gives Claude Code, Codex, Cursor and other agents one memory of their sessions and of everything you discussed in ChatGPT, Claude, Gemini and 10+ other assistants, captured automatically as you chat. Set it up once, and it looks after itself.
+Both are free memory for coding agents, served over MCP. MemPalace is an open-source command-line tool: your agents remember their own sessions, saved automatically through hooks, and your chats in other assistants come in from exports you import yourself. LLMnesia gives Claude Code, Codex, Cursor and other agents one memory of their sessions and of everything you discussed in ChatGPT, Claude, Gemini and 12 other AI assistants, captured automatically as you chat. Set it up once, and it looks after itself.
 
 ## LLMnesia vs MemPalace at a glance
 
 | | MemPalace | LLMnesia |
 |---|---|---|
 | Who it is for | Developers who want free, self-hosted agent memory and are at home in the terminal | Anyone whose agents should remember their coding sessions and every AI chat, with no upkeep |
-| Web chat capture | ChatGPT, Claude and Slack exports, imported by hand | ChatGPT, Claude, Gemini and 10+ more, captured automatically |
-| Coding agent capture | Claude Code, Codex CLI and Cursor sessions, saved through hooks | Local Claude Code sessions (terminal, VS Code, desktop app), plus Codex and ZCode |
+| Web chat capture | ChatGPT, Claude and Slack exports, imported by hand | ChatGPT, Claude, Gemini and 12 more, captured automatically |
+| Coding agent capture | Claude Code, Codex CLI and Cursor sessions, saved through hooks | Local Claude Code sessions (terminal, VS Code, desktop app), plus Codex, ZCode and Mistral Vibe |
 | Setup | Python package or Docker, then hooks, plugins and an embedding model to configure | Install the extension and keep chatting; guided setup connects your desktop AI apps |
 | Interface | Command line; no app | Browser search, plus the Vault web app beta on phone and desktop with Vault |
 | Where data lives | Your machine: ChromaDB by default, Postgres, Qdrant or Milvus optional | Local-first, on your device; the MCP server makes zero network calls |
@@ -75,7 +75,7 @@ It is a Python package you install with uv or pip, or run from a Docker image, a
 
 ## What LLMnesia is
 
-LLMnesia is a free Chrome and Edge extension that indexes your AI conversations as they happen. Your sessions on ChatGPT, Claude, Gemini, Character.AI, Grok, DeepSeek and the other major web assistants become full-text searchable as you chat, with a link that jumps straight back to the original conversation. It also indexes your local Claude Code sessions, from the terminal, the VS Code extension and the desktop app, into the same search, and supports Codex and ZCode sessions too. Everything stays on your device, and there is no export step, no cookie handling and no terminal configuration.
+LLMnesia is a free Chrome and Edge extension that indexes your AI conversations as they happen. Your sessions on ChatGPT, Claude, Gemini, Character.AI, Grok, DeepSeek and the other major web assistants become full-text searchable as you chat, with a link that jumps straight back to the original conversation. It also indexes your local Claude Code sessions, from the terminal, the VS Code extension and the desktop app, into the same search, and supports Codex, ZCode and Mistral Vibe sessions too. Everything stays on your device, and there is no export step, no cookie handling and no terminal configuration.
 
 Its free MCP connection makes that archive agent memory. Claude Desktop, Claude Code, Cursor, Codex, ZCode and other desktop AI apps search your history locally and answer from it, citing the source chats. Start a coding session and ask "where did I leave off planning the migration", and the answer draws on the design you worked out in ChatGPT last month and the decision you reached in Claude on the web, with links back to both. Optional Vault adds end-to-end encrypted backup and sync across your computers, with the Vault web app beta to search and read your archive on your phone.
 
@@ -91,7 +91,7 @@ Its free MCP connection makes that archive agent memory. Claude Desktop, Claude 
 ## Where LLMnesia wins
 
 - **Your coding agents recall what you worked out elsewhere.** A design discussed in ChatGPT last month or a decision made in Claude on the web turns up in Claude Code's answers, not just the sessions the agent saved itself.
-- **Capture is automatic on 10+ assistants.** Web chats arrive with no exports to download, no import command to run and no Slack or ChatGPT archives to keep track of.
+- **Capture is automatic on 15 AI assistants.** Web chats arrive with no exports to download, no import command to run and no Slack or ChatGPT archives to keep track of.
 - **No Python, no terminal, no model download.** The extension and its guided MCP setup do the work; once connected, the memory maintains itself while you keep chatting.
 - **A real search interface, not only an agent tool.** Full-text search across every captured chat, with a jump back to the original conversation.
 - **Project context at the start of a session.** Ask your agent what you decided or where you left off, and it retrieves the actual conversations with sources, on this computer, with zero network calls from the MCP server.
