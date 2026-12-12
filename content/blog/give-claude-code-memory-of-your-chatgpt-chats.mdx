@@ -1,0 +1,90 @@
+---
+title: "Give Claude Code Memory of Your ChatGPT Chats"
+slug: "give-claude-code-memory-of-your-chatgpt-chats"
+description: "You plan in ChatGPT, decide in Claude, then open a coding agent that knows nothing about either. Here is how to give Claude Code, Codex, Cursor and other agents one memory of their own sessions and every AI chat you have had, captured automatically, with no exports."
+publishDate: "2026-12-12"
+updatedDate: "2026-12-12"
+author: "Keiran Flynn"
+primaryKeyword: "claude code memory"
+secondaryKeywords:
+  - "memory for coding agents"
+  - "coding agent memory"
+  - "chatgpt to claude code"
+  - "mcp memory server"
+  - "give claude code memory"
+  - "ai chat history for coding agents"
+intent: "informational"
+category: "explainer"
+relatedSlugs:
+  - "compare/llmnesia-vs-mempalace"
+  - "compare/llmnesia-vs-gbrain"
+  - "blog/claude-code-deletes-sessions-after-30-days"
+  - "blog/search-claude-code-conversation-history"
+faq:
+  - question: "Which coding agents can use this memory?"
+    answer: "Any desktop AI app that can run a local MCP connection, including Claude Code, Claude Desktop, Cursor, Codex and ZCode. The connection is set up per machine: Claude Code is connected automatically for your user account when it is installed, Cursor is connected automatically with existing settings preserved and backed up, Codex connects through the Codex CLI, and ZCode's user-level MCP configuration gets the server added with a backup first. For other local MCP apps, setup prints a standard connection block you can paste into their settings."
+  - question: "Is it free?"
+    answer: "Yes. The LLMnesia browser extension is free for Chrome and Microsoft Edge, and the MCP connection is free. The only paid part is Vault, an optional £88 a year or £8 a month service for end-to-end encrypted backup and sync across your computers, which you do not need for local capture, search or the MCP connection."
+  - question: "Does my data leave my computer?"
+    answer: "No. The corpus, the search index and the MCP server all stay on your machine, and the MCP server itself makes zero network calls. The only network call the extension makes is limited, anonymised product analytics covered in the privacy policy, and that never includes conversation content, prompts, replies or search queries. If you use Vault, your archive is encrypted on your device before upload with a key LLMnesia never receives, so sync adds an encrypted copy without exposing what is in it."
+  - question: "Which web assistants does it capture?"
+    answer: "ChatGPT, Claude, Gemini, Character.AI, Grok, DeepSeek and the rest of the supported platforms, automatically as you chat. Local Claude Code sessions join the same index from your sessions folder, and Codex and ZCode sessions are supported too."
+  - question: "Do I need to export anything from ChatGPT or Claude?"
+    answer: "No. Capture happens in the browser as you use each assistant, so there is nothing to download, no export file to keep current and no cookie handling. Older conversations from before you installed can be imported once, and everything new arrives on its own."
+sources:
+  - label: "LLMnesia MCP setup and clients"
+    url: "https://www.llmnesia.com/mcp"
+  - label: "LLMnesia for Claude Code"
+    url: "https://www.llmnesia.com/claude-code"
+  - label: "LLMnesia Vault (encrypted sync and web app beta)"
+    url: "https://www.llmnesia.com/vault"
+  - label: "LLMnesia pricing"
+    url: "https://www.llmnesia.com/pricing"
+canonicalPath: "/blog/give-claude-code-memory-of-your-chatgpt-chats"
+---
+Here is a familiar week. On Monday you sketch the approach in ChatGPT: the options for the API's retry behaviour, the trade-offs, the link someone shared. On Tuesday you pressure-test the decision in Claude on the web. On Wednesday you open Claude Code to build it, and the agent starts from nothing. It does not know what you chose, why you rejected the other options, or that the whole plan exists. So you re-explain, or paste fragments, or scroll through two apps hunting for the thread.
+
+The problem is not that coding agents lack memory tools. It is that most of them only remember the coding agent. Your thinking is scattered across every assistant you use, and the session that needs it is the one that can see none of it.
+
+## What "memory for coding agents" usually means
+
+The tools in this space typically index the agent's own sessions: your Claude Code history, your Codex history, maybe your terminal transcripts. That is genuinely useful, and it covers the loop of resuming yesterday's work. But it misses half the picture, because the thinking that produced the code often happened somewhere else entirely. You plan in one assistant, sanity-check in a second, then build in a third. A memory that stops at the coding agent's own sessions forgets the two conversations where the actual decisions were made.
+
+The other common model is import-based: download an export from ChatGPT, export from Claude, run a command to ingest them. It works, once. Then you do it again next month, and the month after, and every conversation between exports is missing.
+
+The version worth having is one memory that covers both sides: your coding agents' sessions and everything you discussed in every assistant, captured as it happens, with no upkeep.
+
+## How LLMnesia does it
+
+LLMnesia is a free Chrome and Edge extension that captures your AI conversations automatically as you chat. ChatGPT, Claude, Gemini, Character.AI, Grok, DeepSeek and the rest of the supported platforms become full-text searchable with nothing to export. It also indexes your local Claude Code session folder, so the terminal sessions, the VS Code extension's and the desktop app's join the same index, and Codex and ZCode sessions are supported too. Everything stays on your device.
+
+Then its free MCP connection turns that archive into memory your agents can consult. Claude Code, Claude Desktop, Cursor, Codex, ZCode and other desktop AI apps search your history locally and answer from it, citing the source chats. Start a session and ask "where did I leave off planning the migration" or "what did we decide about the beta launch", and the answer draws on the actual conversations, with a link back to each one.
+
+Setup is guided, and the /mcp page describes it in three steps:
+
+1. **Build your private history.** Install LLMnesia and import the older chats you want available. New conversations from supported AI platforms are captured automatically as you use them. Your searchable archive stays on this computer.
+2. **Follow the guided connection.** Open LLMnesia, then Full settings, then Connect desktop AI. Enable automatic sync, install Node.js if prompted (you need 22.13 or newer), then copy the complete command into PowerShell on Windows or Terminal on macOS.
+3. **Restart, then ask naturally.** Fully quit and reopen the browser and the connected AI app when Settings tells you to. Then ask what you decided, where you solved a problem, or what you discussed before.
+
+Claude Code is connected automatically for your user account when it is installed, so for most developers there is no configuration file to edit by hand. Every answer includes source links: the original chat where possible, otherwise the saved conversation in LLMnesia's local Viewer.
+
+## A worked example
+
+Say you are building a payments API (the example is invented, but the shape is real). Three weeks ago in ChatGPT you worked through retry behaviour for idempotency keys: backoff on 429s, no retry on 4xx, a cap of five attempts. Ten days ago in Claude on the web you decided to make the webhook signer tolerant of clock skew, after someone's edge case convinced you. Yesterday you started the implementation in Claude Code.
+
+With the memory connected, you open Claude Code in the repo and ask:
+
+> What did we decide about retries and webhook signature validation? Remind me why.
+
+The agent searches your history locally and answers from the two conversations: the retry policy from the ChatGPT thread with the exact parameters you settled on, the clock-skew decision from the Claude thread with the reasoning, each with a citation back to the source chat. You check the links, confirm it matches your recollection, and start writing code with the context loaded. No exports were downloaded, nothing was pasted, and neither assistant knew the coding agent existed.
+
+That is the whole trick: the memory was captured while you were thinking, not retrofitted after the fact. Set it up once and it looks after itself.
+
+## Good to know
+
+- The MCP package does not collect conversations on its own. It reads the corpus the browser extension builds, so the extension comes first.
+- The MCP server is local-only and makes zero network calls. Browser-only AI websites cannot reach a local connection on your computer.
+- Vault is separate and optional: an end-to-end encrypted backup and sync across your computers at £88 a year or £8 a month, with the Vault web app beta for searching and reading your archive on your phone. It is not required for MCP, though it can make MCP more useful on a second machine by bringing more history into your local archive.
+- A Projects feature for keeping a simple board for each project, linked to the chats it came from, is on the way.
+
+If your coding agent starts every session knowing nothing about the thinking that produced the work, this is the missing half of its memory.
