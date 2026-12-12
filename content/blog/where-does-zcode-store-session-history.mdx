@@ -24,7 +24,7 @@ faq:
   - question: "Can I grep ZCode sessions like Claude Code sessions?"
     answer: "Not directly. Claude Code sessions are plain-text .jsonl files, so a text search across ~/.claude/projects works. ZCode history is in SQLite databases, so tools like ripgrep cannot usefully search inside them — you need a SQLite-aware tool, or an indexer like LLMnesia that reads the history and makes the conversations searchable by keyword."
   - question: "How do I search my ZCode session history?"
-    answer: "ZCode's own interface shows your past sessions, but for keyword search across everything on disk you need to either query the SQLite databases yourself or index them with a tool. LLMnesia indexes your ZCode prompts and the assistant's replies locally — never subagent runs, commands, or tool output — and makes them searchable alongside your Claude Code, Codex, and web AI chats."
+    answer: "ZCode's own interface shows your past sessions, but for keyword search across everything on disk you need to either query the SQLite databases yourself or index them with a tool. LLMnesia indexes your ZCode prompts and the assistant's replies locally — never subagent runs, commands, or tool output — and makes them searchable alongside your Claude Code, Codex, Mistral Vibe, and web AI chats."
 sources:
   - label: "ZCode — official site"
     url: "https://zcode.z.ai/en"
@@ -93,6 +93,6 @@ The local-first approach — shared by ZCode and Claude Code — means your hist
 
 ## Making it searchable
 
-This is the gap tools like [LLMnesia](/zcode) fill. It indexes your ZCode sessions locally — **only your prompts and the assistant's replies**, never subagent runs, shell commands, or tool output — so results read like a clean transcript instead of raw database rows. The same search also covers your [Claude Code](/claude-code) and Codex sessions and your ChatGPT, Claude, and Gemini chats, and its free MCP connection lets ZCode itself search that history when you ask it a question about past work. Everything stays on your device.
+This is the gap tools like [LLMnesia](/zcode) fill. It indexes your ZCode sessions locally — **only your prompts and the assistant's replies**, never subagent runs, shell commands, or tool output — so results read like a clean transcript instead of raw database rows. The same search also covers your [Claude Code](/claude-code), Codex and Mistral Vibe sessions and your ChatGPT, Claude, and Gemini chats, and its free MCP connection lets ZCode itself search that history when you ask it a question about past work. Everything stays on your device.
 
 If you are trying to track down one particular session right now, the [step-by-step guide to finding an old ZCode session](/blog/how-to-find-an-old-zcode-session) works through each method in order.

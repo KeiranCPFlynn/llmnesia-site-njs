@@ -1,6 +1,7 @@
 import ComputerLinkCapture from './computer-link-capture';
 import InstallLink from './install-link';
 import GuideInstallLoop from './guide-install-loop';
+import { CTA_OVERFLOW } from '../../lib/platforms';
 
 // Friendly display names for the platforms LLMnesia supports. Keys match the
 // platform tokens produced by getCtaProps() in lib/content.js. Unsupported
@@ -108,7 +109,7 @@ function buildCopy(platform, family) {
     if (family === 'loss') {
       return `Install LLMnesia free so you never lose a Claude Code session again. It indexes your local sessions — from the terminal, the VS Code extension, and the desktop app — into one search, and lets you jump straight back into any of them.`;
     }
-    return `Search every Claude Code session you have ever run — from the terminal, the VS Code extension, and the desktop app — from one box, indexed locally on your device alongside ChatGPT, Claude, Gemini and 10+ more.`;
+    return `Search every Claude Code session you have ever run — from the terminal, the VS Code extension, and the desktop app — from one box, indexed locally on your device alongside ChatGPT, Claude, Gemini and ${CTA_OVERFLOW} more.`;
   }
 
   // ZCode is also a local coding agent, not a website LLMnesia crawls, so the
@@ -118,7 +119,7 @@ function buildCopy(platform, family) {
     if (family === 'loss') {
       return `Install LLMnesia free so you never lose track of a ZCode session again. It indexes the ZCode sessions on your machine into one search, so what you already worked through stays findable.`;
     }
-    return `Search every ZCode session on your machine from one box, indexed locally on your device, alongside your Claude Code and Codex sessions and your web AI chats.`;
+    return `Search every ZCode session on your machine from one box, indexed locally on your device, alongside your Claude Code, Codex and Mistral Vibe sessions and your web AI chats.`;
   }
 
   if (family === 'loss') {
@@ -147,7 +148,7 @@ function buildCopy(platform, family) {
 
   // capability (search / organize / general) — the default family.
   return label
-    ? `Search every ${label} chat you have ever had, instantly and locally, alongside ChatGPT, Claude, Gemini and 10+ more.`
+    ? `Search every ${label} chat you have ever had, instantly and locally, alongside ChatGPT, Claude, Gemini and ${CTA_OVERFLOW} more.`
     : `Search every ChatGPT, Claude and Gemini chat you have ever had, instantly and locally.`;
 }
 

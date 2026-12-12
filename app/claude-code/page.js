@@ -4,6 +4,7 @@ import JsonLd from '../components/json-ld';
 import ProCallout from '../components/pro-callout';
 import { buildPageMetadata } from '../../lib/metadata';
 import { softwareApplicationSchema, homepageFaqSchema } from '../../lib/schema';
+import { CTA_OVERFLOW } from '../../lib/platforms';
 
 export const metadata = buildPageMetadata({
   title: 'Search Your Claude Code Sessions — LLMnesia',
@@ -54,7 +55,7 @@ const FAQS = [
   },
   {
     q: 'Does it work with my web AI chats too?',
-    a: 'Yes. The same index also covers ChatGPT, Claude, Gemini and 10+ more, so one search spans your terminal sessions and your browser chats together — not a separate tool for each.'
+    a: `Yes. The same index also covers ChatGPT, Claude, Gemini and ${CTA_OVERFLOW} more, so one search spans your terminal sessions and your browser chats together — not a separate tool for each.`
   }
 ];
 
@@ -85,8 +86,8 @@ export default function ClaudeCodePage() {
             <p className="subheadline cc-hero-sub">
               Your sessions are split across the terminal, VS Code, and the desktop app — and
               separate from your web chats. LLMnesia indexes all of them locally into one
-              search, and hands you the command to resume any session in the right folder. Codex
-              and <a href="/zcode">ZCode</a> sessions are supported too. Want your desktop AI to search all of this
+              search, and hands you the command to resume any session in the right folder. Codex,
+              <a href="/zcode">ZCode</a> and Mistral Vibe sessions are supported too. Want your desktop AI to search all of this
               history for you? <a href="/mcp">See the free MCP connection.</a>
             </p>
             <div className="cc-hero-actions">

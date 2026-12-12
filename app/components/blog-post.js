@@ -1,6 +1,11 @@
 import InlineInstallCta from './inline-install-cta';
 import SiteChrome from './site-chrome';
 import JsonLd from './json-ld';
+import { PLATFORM_COUNT } from '../../lib/platforms';
+
+// The closing CTA names ChatGPT, Claude, Gemini and Grok inline; this is the
+// rest of the supported list after those four.
+const OTHER_AI_CHAT_COUNT = PLATFORM_COUNT - 4;
 
 const CATEGORY_LABELS = {
   'platform-guides': 'Platform Guides',
@@ -149,7 +154,7 @@ export default function BlogPost({ entry, body, breadcrumb, schemas, relatedLink
 
         <section className="post__section post__install-cta-alt" aria-label="Install LLMnesia">
           <p>
-            {characterGuide ? <><strong>Keep the stories you want to return to.</strong> Search chats you have saved with LLMnesia. Local search is free; encrypted Vault sync is optional. </> : <><strong>Search all your AI conversations in one place</strong>, LLMnesia indexes your ChatGPT, Claude, Gemini, Grok, and 10+ other AI chats locally on your device. No account, no cloud, completely private. </>}<a href="/">Install LLMnesia free →</a>
+            {characterGuide ? <><strong>Keep the stories you want to return to.</strong> Search chats you have saved with LLMnesia. Local search is free; encrypted Vault sync is optional. </> : <><strong>Search all your AI conversations in one place</strong>, LLMnesia indexes your ChatGPT, Claude, Gemini, Grok, and {OTHER_AI_CHAT_COUNT} other AI chats locally on your device. No account, no cloud, completely private. </>}<a href="/">Install LLMnesia free →</a>
           </p>
         </section>
 

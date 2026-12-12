@@ -3,11 +3,12 @@ import InstallLink from '../components/install-link';
 import JsonLd from '../components/json-ld';
 import { buildPageMetadata } from '../../lib/metadata';
 import { softwareApplicationSchema, homepageFaqSchema } from '../../lib/schema';
+import { CTA_OVERFLOW } from '../../lib/platforms';
 
 export const metadata = buildPageMetadata({
   title: 'Search Your ZCode Sessions — LLMnesia',
   description:
-    'LLMnesia indexes your local ZCode sessions — prompts and replies only, never subagent runs or tool output — into one search, alongside your Claude Code and Codex sessions and your web AI chats. Free, local, no account.',
+    'LLMnesia indexes your local ZCode sessions — prompts and replies only, never subagent runs or tool output — into one search, alongside your Claude Code, Codex and Mistral Vibe sessions and your web AI chats. Free, local, no account.',
   canonicalPath: '/zcode'
 });
 
@@ -27,7 +28,7 @@ const SETUP = [
   {
     kicker: 'Option B',
     title: 'Bring everything else in',
-    body: 'The same search also covers your local Claude Code and Codex sessions, plus ChatGPT, Claude, Gemini and 10+ web AI platforms — so one box spans every AI conversation you have, wherever it happened.',
+    body: `The same search also covers your local Claude Code, Codex and Mistral Vibe sessions, plus ChatGPT, Claude, Gemini and ${CTA_OVERFLOW} other web AI platforms — so one box spans every AI conversation you have, wherever it happened.`,
     note: 'Best if you work across more than one AI tool.'
   }
 ];
@@ -52,8 +53,8 @@ const FAQS = [
     aLink: { text: 'See the MCP connection', href: '/mcp' }
   },
   {
-    q: 'Does it work with Claude Code and Codex too?',
-    a: 'Yes. Local Claude Code and Codex sessions are indexed into the same search, alongside your web AI chats — so your terminal sessions and browser chats are covered by one box, not a separate tool for each.'
+    q: 'Does it work with Claude Code, Codex and Mistral Vibe too?',
+    a: 'Yes. Local Claude Code, Codex and Mistral Vibe sessions are indexed into the same search, alongside your web AI chats — so your terminal sessions and browser chats are covered by one box, not a separate tool for each.'
   }
 ];
 
@@ -84,8 +85,8 @@ export default function ZCodePage() {
             <p className="subheadline cc-hero-sub">
               ZCode keeps your sessions on your machine — which is great for privacy,
               and terrible for finding anything. LLMnesia indexes your ZCode prompts
-              and replies locally into one search, alongside your Claude Code and
-              Codex sessions and your web AI chats. Want ZCode itself to search this
+              and replies locally into one search, alongside your Claude Code, Codex
+              and Mistral Vibe sessions and your web AI chats. Want ZCode itself to search this
               history for you? <a href="/mcp">See the free MCP connection.</a>
             </p>
             <div className="cc-hero-actions">
@@ -213,7 +214,7 @@ export default function ZCodePage() {
             <h2>Stop losing track of what you built in ZCode.</h2>
             <p className="section-intro">
               Install LLMnesia, index your sessions, and search every ZCode
-              conversation — alongside your Claude Code, Codex, and web chats — from
+              conversation — alongside your Claude Code, Codex, Mistral Vibe, and web chats — from
               one box. Free, local, no account.
             </p>
             <div className="cc-hero-actions">

@@ -3,7 +3,7 @@ import InstallLink from './install-link';
 import JsonLd from './json-ld';
 import { personSchema, organizationSchema } from '../../lib/schema';
 import { absoluteUrl, CHROME_WEB_STORE_URL, EDGE_ADDONS_URL } from '../../lib/site';
-import { platformListSentence } from '../../lib/platforms';
+import { PLATFORM_COUNT, platformListSentence } from '../../lib/platforms';
 import { formatSiteText, siteHtml } from '../../lib/site-copy';
 import { languageCampaign, localizedHref } from '../../lib/site-language';
 
@@ -30,7 +30,7 @@ export default function AboutPage({ language = 'en' }) {
           <header className="content-header">
             <div className="content-type-badges" dangerouslySetInnerHTML={{ __html: html('about.copy004') }} ></div>
             <h1 dangerouslySetInnerHTML={{ __html: html('about.copy005') }} ></h1>
-            <p className="answer-first" dangerouslySetInnerHTML={{ __html: html('about.copy006') }} ></p>
+            <p className="answer-first" dangerouslySetInnerHTML={{ __html: html('about.copy006', { PLATFORM_COUNT }) }} ></p>
           </header>
 
           <div className="content-body">
