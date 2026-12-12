@@ -1,0 +1,121 @@
+---
+title: "Claude Code Deletes Old Sessions After 30 Days: How to Keep Them"
+slug: "claude-code-deletes-sessions-after-30-days"
+description: "Claude Code keeps local session transcripts for 30 days by default, then removes them. Here is the setting that controls it (cleanupPeriodDays), how to change it, and how to keep a searchable copy."
+publishDate: "2026-12-12"
+updatedDate: "2026-12-12"
+author: "Keiran Flynn"
+primaryKeyword: "claude code session retention"
+secondaryKeywords:
+  - "cleanupPeriodDays"
+  - "claude code 30 day limit"
+  - "claude code delete old sessions"
+  - "claude code keep session history"
+  - "claude code transcript cleanup"
+  - "claude code session retention"
+intent: "informational"
+faq:
+  - question: "Does Claude Code delete my sessions?"
+    answer: "Yes, by default. Claude Code stores session transcripts locally under ~/.claude/projects to enable session resumption, and it removes transcripts older than 30 days by default. The window is controlled by the cleanupPeriodDays setting, so you can extend it or watch old sessions quietly disappear from the resume picker."
+  - question: "How do I stop Claude Code from deleting old sessions?"
+    answer: "Add cleanupPeriodDays to your user settings file, ~/.claude/settings.json, with a number of days, for example { \"cleanupPeriodDays\": 365 }. The value must be a number. If the setting is not present at all, the 30-day default applies."
+  - question: "Can I get deleted sessions back?"
+    answer: "Generally not. The cleanup removes the transcript files, and Claude Code has no undelete. Your realistic options are a backup you made of ~/.claude/projects before the cleanup, or an index that copied the conversations before the files were removed. This is why deciding your retention window before you need an old session matters."
+  - question: "Does this affect my claude.ai web chats?"
+    answer: "No. This cleanup applies to local Claude Code transcripts on your machine. Conversations in the Claude web app are a separate product stored on Anthropic's servers and are managed there, not by cleanupPeriodDays."
+  - question: "What about sessions started in Claude Desktop or Cowork?"
+    answer: "The official docs say transcripts of sessions started or most recently continued in Claude Desktop or Cowork are exempt from the 30-day limit by default, and that a separate setting, desktopSessionCleanupPeriodDays, controls their age limit. Sessions from the terminal and the VS Code extension follow the standard cleanupPeriodDays window."
+sources:
+  - label: "Claude Code docs: data usage, checked 12 December 2026"
+    url: "https://docs.claude.com/en/docs/claude-code/data-usage"
+  - label: "Claude Code docs: manage sessions, checked 12 December 2026"
+    url: "https://docs.claude.com/en/docs/claude-code/sessions"
+  - label: "Claude Code docs: settings, checked 12 December 2026"
+    url: "https://docs.claude.com/en/docs/claude-code/settings"
+  - label: "LLMnesia for Claude Code"
+    url: "https://www.llmnesia.com/claude-code"
+canonicalPath: "/blog/claude-code-deletes-sessions-after-30-days"
+category: "how-to"
+relatedSlugs:
+  - "where-does-claude-code-store-history"
+  - "search-claude-code-conversation-history"
+  - "how-to-resume-an-old-claude-code-session"
+  - "how-to-find-an-old-claude-code-conversation"
+  - "compare/llmnesia-vs-mempalace"
+  - "give-claude-code-memory-of-your-chatgpt-chats"
+---
+
+**Claude Code deletes local session transcripts older than 30 days by default.** The sessions you thought were piling up under `~/.claude/projects`, ready to [resume](/blog/how-to-resume-an-old-claude-code-session) whenever you need them, are on a timer. If you have ever gone back to pick up a thread from last month and found it gone from the resume picker, this is why. The setting that controls it is one line in a settings file, and you can change it in about a minute.
+
+## The short answer
+
+Claude Code stores each session as a JSONL transcript under `~/.claude/projects`, exactly as [described in our guide to where Claude Code stores history](/blog/where-does-claude-code-store-history). What that guide's layout does not show is the retention policy: transcripts are kept **for 30 days by default**, and older ones age out under Claude Code's retention sweep. The official docs are direct about it: Claude Code stores session transcripts locally "for 30 days by default to enable session resumption", and you "adjust the period with `cleanupPeriodDays`".
+
+So if you rely on a session being there in six weeks, or on `--resume` finding a conversation from last quarter, the default is quietly working against you.
+
+## Who this affects
+
+The cleanup only touches local transcript files, but that reaches further than you might expect:
+
+- **`claude --resume` and `claude --continue`** read from these files. When a transcript is removed, the session disappears from the resume picker, and `--continue` can no longer reach it.
+- **Anyone searching `~/.claude/projects` directly.** A `rg` sweep of the folder only sees what still exists, so a decision from two months ago may simply not be on disk anymore.
+- **Anything that reads the folder for you**, from backup scripts to indexing tools. Their view of your history is bounded by the same 30-day window unless you change the setting.
+
+If you mostly resume sessions the same day, none of this matters. If you go back to old work, pick up a paused project after a few weeks, or treat your session history as a record of what you figured out, the default deletes exactly the thing you are keeping it for.
+
+## How to check and change it yourself
+
+You do not need any tool for this, just a text editor.
+
+**Check what you have now.** Open `~/.claude/settings.json` (create it if it does not exist) and look for `cleanupPeriodDays`:
+
+```json
+{
+  "cleanupPeriodDays": 30
+}
+```
+
+If the key is not there, you are on the 30-day default. If it is there, that is your retention window in days.
+
+**Change it.** Set the number of days you want transcripts kept. To keep a year of sessions:
+
+```json
+{
+  "cleanupPeriodDays": 365
+}
+```
+
+Two details from the official settings docs worth knowing:
+
+- The value must be a number. A string value is rejected at startup, and Claude Code skips the broken setting, so `"365"` in quotes does nothing.
+- The setting follows normal settings precedence, so a value in a project or managed settings file can override what you put in your user settings. If your change seems not to take effect, check whether something further down your setup sets it too.
+
+To go the other way and delete a project's transcripts and related state sooner than the window, the docs also give you `claude purge`.
+
+## The trade-offs of keeping everything
+
+Before you set the number to something enormous, it is worth being honest about what a long window means:
+
+- **Disk space.** Session transcripts are not tidy chat logs. They record tool calls and their results, every file Claude Code read, and command output. A long window keeps all of that, and the folder grows without bound until you clear it.
+- **Sensitive content.** Those transcripts can hold source code, secrets you pasted in, file paths, and infrastructure details. Keeping every session forever means keeping that material on disk, and in any backup of the folder. Treat the retention window as part of your security posture, not just a storage setting.
+- **Recoverability cuts both ways.** The 30-day default is what makes an old session unrecoverable, but a huge window also means an old mistake stays with you. Most people are best served picking a deliberate number, like 90, 180 or 365 days, rather than leaving the default or maxing it out.
+
+Whatever window you pick, the files themselves are still raw JSONL, dense with tool output, which is fine for `--resume` but poor for actually finding something. Which brings up the second half of the problem.
+
+## Keeping a searchable copy
+
+Changing `cleanupPeriodDays` keeps the files, but it does not make them any easier to search. The other approach is to index the sessions as they happen, into a format built for search.
+
+[LLMnesia](/claude-code) indexes your Claude Code sessions locally: point it at your `~/.claude/projects` folder, or install its optional background helper and each new session turns up in search on its own. It indexes only your prompts and Claude's replies, leaving file reads, commands, and tool output out, so results read like a transcript rather than a log. The index lives in your browser's local storage and is never uploaded anywhere.
+
+Because LLMnesia's index is separate from `~/.claude/projects`, it keeps working when Claude Code's cleanup removes the source files: sessions you already indexed stay searchable, even after they are gone from the disk and from `--resume`. The practical split is clean: while a session still exists on disk, a search result hands you the ready-to-run `claude --resume` command for the right folder; once Claude Code has cleaned it up, the indexed transcript is still there to read and search, it just cannot be reopened in the terminal anymore.
+
+The same index also covers your ChatGPT, Claude, Gemini and 10+ other chats, plus Codex and ZCode sessions, so a decision you worked out in a web chat and a session where you implemented it turn up in one search. A free MCP connection lets desktop AI coding apps search that history too. If you want the archive backed up and available across devices, Vault, the optional paid service, adds end-to-end encrypted sync and backup on top.
+
+## What to do right now
+
+1. Open `~/.claude/settings.json` and set `cleanupPeriodDays` to a window you actually want.
+2. Back up `~/.claude/projects` if you have sessions on disk you cannot afford to lose; they are the only copies.
+3. If you go back to old work regularly, index the sessions with [LLMnesia](/claude-code) so what you figured out stays searchable after the files age out.
+
+If you are not sure where the files live or how they are organised, start with [where Claude Code stores conversation history](/blog/where-does-claude-code-store-history); if you are trying to get one specific old session back, the [guide to finding an old Claude Code conversation](/blog/how-to-find-an-old-claude-code-conversation) walks through each method in order.

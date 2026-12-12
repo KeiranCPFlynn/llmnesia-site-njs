@@ -48,6 +48,11 @@ const FAQS = [
     aLink: { text: 'privacy policy', href: '/privacy-policy' }
   },
   {
+    q: 'Does Claude Code delete old sessions?',
+    a: 'By default, yes: Claude Code keeps local transcripts for 30 days (controlled by cleanupPeriodDays), and older sessions disappear from --resume. LLMnesia keeps its indexed copy, so sessions you indexed stay searchable after the files are cleaned up. Details in the',
+    aLink: { text: 'guide to the 30-day cleanup', href: '/blog/claude-code-deletes-sessions-after-30-days' }
+  },
+  {
     q: 'Does it work with my web AI chats too?',
     a: 'Yes. The same index also covers ChatGPT, Claude, Gemini and 10+ more, so one search spans your terminal sessions and your browser chats together — not a separate tool for each.'
   }
