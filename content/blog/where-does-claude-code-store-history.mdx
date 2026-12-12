@@ -66,7 +66,7 @@ From the project directory, run `claude --resume` to open the session picker. Us
 ## Why a session file might be missing
 
 - **Wrong folder or machine.** Check the original project, worktree, and configuration directory. A cloud session started in Claude Code on the web has its own history in that service.
-- **Local cleanup.** Anthropic documents a 30-day default for local CLI transcript retention. The `cleanupPeriodDays` setting controls that period. Sessions started or most recently continued in Claude Desktop or Cowork are exempt by default.
+- **Local cleanup.** Anthropic documents a 30-day default for local CLI transcript retention. The `cleanupPeriodDays` setting controls that period. Sessions started or most recently continued in Claude Desktop or Cowork are exempt by default. [How the 30-day cleanup works and how to change it](/blog/claude-code-deletes-sessions-after-30-days).
 - **Persistence disabled.** A print-mode run started with `--no-session-persistence` does not save a transcript. `CLAUDE_CODE_SKIP_PROMPT_HISTORY` can disable persistence in other modes.
 - **Remote Control.** It runs Claude Code on your computer. While connected, Anthropic also stores a transcript on its servers so the remote view can stay in sync. Check the original computer for the local copy.
 
