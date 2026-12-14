@@ -222,6 +222,52 @@ video {
   transition: opacity 0.2s;
 }
 
+.site-header .nav-computer-link {
+  display: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .site-header .nav-desktop-install {
+    display: none;
+  }
+
+  .site-header .nav-computer-link {
+    display: block;
+  }
+}
+
+.computer-link-dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--t-rule);
+  border-radius: var(--radius-lg);
+  background: var(--t-card);
+  color: var(--text);
+}
+
+.computer-link-dialog::backdrop {
+  background: rgb(20 36 48 / 50%);
+}
+
+.computer-link-dialog__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.computer-link-dialog__header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
 .nav .nav-cta:hover {
   color: var(--on-cta);
   opacity: 0.9;

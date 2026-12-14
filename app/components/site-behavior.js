@@ -17,6 +17,7 @@ export default function SiteBehavior() {
     const text = (id) => siteText(id, language);
     const navToggle = document.getElementById('nav-toggle');
     const nav = document.getElementById('primary-nav');
+    const computerLinkDialog = document.getElementById('computer-link-dialog');
     const yearNode = document.getElementById('year');
     const contactForm = document.getElementById('contact-form');
     const contactMessage = document.getElementById('contact-form-message');
@@ -510,6 +511,32 @@ export default function SiteBehavior() {
         return;
       }
 
+      const mobileComputerLink = target.closest('[data-mobile-computer-link]');
+      if (mobileComputerLink) {
+        const capture = document.querySelector('#main-content .cta-email-capture');
+        trackEvent('mobile_send_to_computer_click', {
+          destination: capture ? 'inline' : 'dialog'
+        });
+        const inMenu = nav?.contains(mobileComputerLink);
+        if (inMenu) {
+          nav.classList.remove('open');
+          navToggle?.setAttribute('aria-expanded', 'false');
+        }
+        if (capture) {
+          capture.scrollIntoView({ block: 'center', behavior: prefersReducedMotion ? 'instant' : 'smooth' });
+          const input = capture.querySelector('.cta-email-capture__input');
+          if (input?.getClientRects().length) input.focus({ preventScroll: true });
+          else {
+            capture.tabIndex = -1;
+            capture.focus({ preventScroll: true });
+          }
+        } else {
+          if (inMenu) navToggle?.focus();
+          computerLinkDialog?.showModal();
+        }
+        return;
+      }
+
       // Prefix match so UTM-tagged CTA links (…?utm_content=copilot) are caught
       // alongside plain install buttons. platform/placement come from the link's
       // UTM params, defaulting to generic/other for untagged buttons.
@@ -913,7 +940,7 @@ export default function SiteBehavior() {
         submit.textContent = text('runtime.contact.sending');
       }
       if (message) {
-        message.textContent = 'No spam. Just the install link.';
+        message.textContent = text('computerLink.note');
         message.removeAttribute('data-state');
       }
 
@@ -958,7 +985,7 @@ export default function SiteBehavior() {
         }
         if (submit) {
           submit.disabled = false;
-          submit.textContent = 'Email me the computer link';
+          submit.textContent = text('computerLink.submit');
         }
       }
     };

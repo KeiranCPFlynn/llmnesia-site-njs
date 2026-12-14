@@ -1,9 +1,11 @@
+import { siteText } from '../../lib/site-copy';
 import InstallLink from './install-link';
 
 // Phones can't run the extension, so this lets a visitor email themselves the
 // install link. Submission is handled by the delegated handler in
 // site-behavior.js, and the wrapper only shows below the mobile breakpoint.
-export default function ComputerLinkCapture({ lead, utm }) {
+export default function ComputerLinkCapture({ lead, utm, language = 'en' }) {
+  const t = (id) => siteText(`computerLink.${id}`, language);
   return (
     <div className="inline-install-cta__mobile cta-email-capture">
       <p className="cta-email-capture__lead">{lead}</p>
@@ -16,7 +18,7 @@ export default function ComputerLinkCapture({ lead, utm }) {
             placeholder="you@example.com"
             required
             autoComplete="email"
-            aria-label="Email address"
+            aria-label={t('email')}
           />
           <input
             type="checkbox"
@@ -27,11 +29,11 @@ export default function ComputerLinkCapture({ lead, utm }) {
             aria-hidden="true"
           />
           <button type="submit" className="button button-small cta-email-capture__submit">
-            Email me the computer link
+            {t('submit')}
           </button>
         </div>
         <p className="cta-email-capture__msg" role="status" aria-live="polite">
-          No spam. Just the install link.
+          {t('note')}
         </p>
       </form>
       {/* Two outcomes, two messages. The API reports whether the install
@@ -39,14 +41,12 @@ export default function ComputerLinkCapture({ lead, utm }) {
           so the success state never claims a delivery that did not happen. */}
       <div className="cta-email-capture__success" hidden>
         <p className="cta-email-capture__result" data-capture-result="sent" hidden>
-          Check your inbox for the computer install link. Open it in Chrome or Edge on your computer.
-          The extension doesn’t run on phones or tablets.
+          {t('sent')}
         </p>
         <p className="cta-email-capture__result" data-capture-result="fallback" hidden>
-          Saved. The email did not go through. The extension doesn’t run on phones or tablets,
-          so open this link in Chrome or Edge on a computer:{' '}
+          {t('fallback')}{' '}
           <InstallLink className="cta-email-capture__result-link" utm={utm}>
-            Add LLMnesia to Chrome
+            {t('install')}
           </InstallLink>
         </p>
       </div>

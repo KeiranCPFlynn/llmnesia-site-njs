@@ -1,3 +1,4 @@
+import ComputerLinkDialog from './computer-link-dialog';
 import JsonLd from './json-ld';
 import { homepageMarkup, resolveHomepageText } from '../../lib/homepage';
 import { siteText } from '../../lib/site-copy';
@@ -12,6 +13,7 @@ export default function Homepage({ language = 'en' }) {
   return (
     <>
       <div lang={language} dangerouslySetInnerHTML={{ __html: homepageMarkup(language) }} />
+      <ComputerLinkDialog language={language} />
       {VIDEOS.main.id && <JsonLd data={videoObjectSchema(VIDEOS.main)} />}
       <JsonLd data={softwareApplicationSchema()} />
       <JsonLd data={organizationSchema()} />

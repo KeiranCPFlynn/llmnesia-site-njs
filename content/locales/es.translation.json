@@ -8408,6 +8408,42 @@
       "translatedAt": "2026-12-07T09:22:09.934607Z",
       "reviewedHash": "1c219250bafd8d56594a4a7574df253d49e497cd30b305493a46381154b3c62d",
       "reviewedAt": "2026-12-07T09:22:09.934607Z"
+    },
+    "chrome.sendToComputer": {
+      "sourceHash": "cdad6f288e23beb03026ec1bbafb8e83b82d1419b49c377d0e64741f86dabedc",
+      "reviewedHash": "a34416f3c177b0fc7e71697f9630830e63b18a4fe9c711c35dad7087c19f54c0"
+    },
+    "chrome.closeComputerLink": {
+      "sourceHash": "7d9eb7acb13e24625c404401d8e88b2350e32162455885f18276cf802f7701ed",
+      "reviewedHash": "aeccae342e4bd0a70ded84675569da91c5efb3894e35929cafd851cda763a6aa"
+    },
+    "chrome.computerLinkLead": {
+      "sourceHash": "1993845e75ec9b50b5d0c030d209806d56cab37763d3adf380162be5ec4fd10c",
+      "reviewedHash": "5c6c600b6afeeea187d835424549ec59db60735c5cda7f8a3fc07f6c8a711b89"
+    },
+    "computerLink.email": {
+      "sourceHash": "f2488fd4ef4adbc6ac61300083f2c33980e48bb4bbf3c540ad760d61fc36f420",
+      "reviewedHash": "ec64dc30a483cdcfaf24992c5aaec20a4ae391af91ada725f886fc3270b669ac"
+    },
+    "computerLink.submit": {
+      "sourceHash": "32a7b41e7f1b565717065c59b907476e55d58def021bee8714e088eedbf6c828",
+      "reviewedHash": "72e6a07a8ec655395b8d96214784930ce6103656c6b6bd8409f4aecc3f84992b"
+    },
+    "computerLink.note": {
+      "sourceHash": "eafb340ab85a803c3ff3b6b8e041d2b4a698532be98fd4ebd48c2afe9b26c951",
+      "reviewedHash": "a4865959de37d8dc599b03de8c86cc96a5104e3808de80227e03c721ad8854b7"
+    },
+    "computerLink.sent": {
+      "sourceHash": "80187dc711de277f61eb40a1df5b2779e105ae7982b8ca7314737b35a0e30cec",
+      "reviewedHash": "9f6d04af5f3fa4fe8c65786b05c8dc08f6309431c8338cd961a35cecd957b6c1"
+    },
+    "computerLink.fallback": {
+      "sourceHash": "fafa6e11eaedd08c4e930083bc0e44072d77796ee131b29a5a4ce81ed349779e",
+      "reviewedHash": "d87214d59e37d6b4bb832fd7067f447a83cf1b597268a02d4467becfcb922c43"
+    },
+    "computerLink.install": {
+      "sourceHash": "ac821660b7576d9cdcc19b4997b4a423f81ea0334eeddb6902407ceaf7dcd870",
+      "reviewedHash": "d51bbf4e36fab15f1b5c71e8b549ecbff3644f08e2af8e7af12d14bac2229027"
     }
   }
 }

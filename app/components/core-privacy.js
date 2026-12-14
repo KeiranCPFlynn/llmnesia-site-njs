@@ -1,3 +1,4 @@
+import ComputerLinkDialog from './computer-link-dialog';
 import { getTemplateBody } from '../../lib/template-page';
 import { siteHtml, siteText, escapeHtml } from '../../lib/site-copy';
 import { languagePickerHtml, localizeHtmlLinks, languageCampaign } from '../../lib/site-language';
@@ -14,5 +15,10 @@ export default function PrivacyPage({ language = 'en' }) {
       return `href="${escapeHtml(target.toString())}"`;
     });
   }
-  return <div lang={language} dangerouslySetInnerHTML={{ __html: localizeHtmlLinks(body, language) }} />;
+  return (
+    <>
+      <div lang={language} dangerouslySetInnerHTML={{ __html: localizeHtmlLinks(body, language) }} />
+      <ComputerLinkDialog language={language} />
+    </>
+  );
 }

@@ -1,3 +1,4 @@
+import ComputerLinkDialog from './computer-link-dialog';
 import InstallLink from './install-link';
 import { FOOTER_BADGES } from '../../lib/footer-badges';
 import { languagePickerHtml, localizedHref, languageCampaign, LOCALIZED_CORE_PAGES } from '../../lib/site-language';
@@ -14,6 +15,11 @@ import { siteText } from '../../lib/site-copy';
 export default function SiteChrome({ children, minimalHeader = false, headerCtaUtm, language = 'en', pagePath = '/', hideProBar = false }) {
   const t = (id) => siteText(`chrome.${id}`, language);
   const href = (path) => localizedHref(path, language);
+  const sendToComputer = (
+    <button className="nav-cta nav-computer-link" type="button" data-mobile-computer-link>
+      {t('sendToComputer')}
+    </button>
+  );
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -43,9 +49,12 @@ export default function SiteChrome({ children, minimalHeader = false, headerCtaU
           </a>
 
           {minimalHeader ? (
-            <InstallLink className="nav-cta" utm={language === 'en' ? headerCtaUtm : { ...headerCtaUtm, ...languageCampaign(language) }}>
-              {t('install')}
-            </InstallLink>
+            <>
+              <InstallLink className="nav-cta nav-desktop-install" utm={language === 'en' ? headerCtaUtm : { ...headerCtaUtm, ...languageCampaign(language) }}>
+                {t('install')}
+              </InstallLink>
+              {sendToComputer}
+            </>
           ) : (
             <>
               <button
@@ -66,7 +75,8 @@ export default function SiteChrome({ children, minimalHeader = false, headerCtaU
                 <a href={href('/use-cases')}>{t('useCases')}</a>
                 <a href={href('/blog')}>{t('blog')}</a>
                 <a href={href('/compare')}>{t('compare')}</a>
-                <InstallLink className="nav-cta" utm={languageCampaign(language)}>{t('install')}</InstallLink>
+                <InstallLink className="nav-cta nav-desktop-install" utm={languageCampaign(language)}>{t('install')}</InstallLink>
+                {sendToComputer}
               </nav>
               {/* Only translated pages get a language picker; on an English-only
                   page every option would lead back to the same page. */}
@@ -75,6 +85,8 @@ export default function SiteChrome({ children, minimalHeader = false, headerCtaU
           )}
         </div>
       </header>
+
+      <ComputerLinkDialog language={language} />
 
       {children}
 
