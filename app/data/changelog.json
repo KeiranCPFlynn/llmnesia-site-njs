@@ -1,5 +1,25 @@
 [
   {
+    "version": "0.4.34",
+    "date": "2026-12-14",
+    "published": true,
+    "curated": true,
+    "title": "Agent capacity at a glance, GBrain export and a calmer Settings",
+    "summary": "The popup can show how much room your coding agents have left, conversations can be exported for GBrain, and Settings is easier to follow. Search also finds the newest messages in very long threads.",
+    "highlights": [
+      "The popup header can show how much capacity your coding agents have left (Codex, Claude Code, ZCode, Cursor, Antigravity and Mistral Vibe), with the agent that has the most room highlighted and reset times one click away. It appears only when the LLMnesia helper is installed, and you can hide it in quick settings.",
+      "Export for GBrain: Settings can download every saved conversation as Markdown pages in GBrain's conversation format, and each conversation in the viewer has a GBrain download button. Files are created on your device and nothing is uploaded.",
+      "Search finds words from the newest messages in long-running conversations, including long Codex threads.",
+      "Settings is tidier and puts setup first. The Local coding sessions section explains Claude Code's default session cleanup, shows the copies LLMnesia keeps after the original files disappear, and offers a retry if a scan fails. Opening it from a prompt now lands at the top of the section.",
+      "After a week away, LLMnesia can offer a small card on an empty chat to search what you have already asked, or pick up recent chats from other assistants. It shows at most three times and stops after two dismissals.",
+      "Vault offers now speak to what matters at the moment you see them, such as keeping chats safe if this browser is reset or searching them from your phone. They show the price, open the plans page directly, and pause for 14 days when dismissed. People who already have Vault never see them.",
+      "The toolbar popup always opens at full width and no longer shows a scroll bar.",
+      "The local search model can unload while Vault stays open, using less memory when idle.",
+      "Similar ChatGPT replies no longer attach a page's images to the wrong saved message, and Claude Duet main-feed history is saved as a conversation, including its final page.",
+      "Removing LLMnesia can open a short optional feedback page. Its link carries only the extension version and a rough install age."
+    ]
+  },
+  {
     "version": "2026-12-11",
     "date": "2026-12-11",
     "product": "pwa",
