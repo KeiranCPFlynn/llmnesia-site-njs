@@ -20,6 +20,19 @@
     ]
   },
   {
+    "version": "0.2.20",
+    "date": "2026-12-14",
+    "product": "mcp",
+    "published": true,
+    "curated": true,
+    "title": "Coding-agent capacity in the LLMnesia popup",
+    "summary": "MCP setup now installs helper 0.3.8 so the browser extension can show usage limits for ZCode, Cursor and Antigravity.",
+    "highlights": [
+      "Run `npx -y @llmnesia/mcp@latest install` to update the helper. Setup also enables LLMnesia Usage when it finds Claude Code on macOS or Linux.",
+      "Use `--no-claude-usage` to skip Claude Code usage sharing during setup, or disable LLMnesia Usage later in Claude Code’s Plugins menu."
+    ]
+  },
+  {
     "version": "2026-12-11",
     "date": "2026-12-11",
     "product": "pwa",
