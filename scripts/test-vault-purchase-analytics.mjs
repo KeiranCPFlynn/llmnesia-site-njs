@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test, afterEach } from 'node:test';
-import { trackVaultCheckout, trackVaultPurchaseReturn } from '../lib/vault-purchase-analytics.js';
+import { cleanVaultAttributionUrl, trackVaultCheckout, trackVaultPurchaseReturn, vaultUrlAttribution } from '../lib/vault-purchase-analytics.js';
 
 const KEY = 'llmnesia:pending-vault-checkout:v1';
 function browser({ hostname = 'www.llmnesia.com', storage = new Map() } = {}) {
@@ -22,7 +22,7 @@ function browser({ hostname = 'www.llmnesia.com', storage = new Map() } = {}) {
   };
   return { ga, posthog, storage, timers, window: globalThis.window };
 }
-const checkout = { plan: 'monthly', source: 'payoff', userId: 'synthetic-account' };
+const checkout = { plan: 'monthly', source: 'payoff', angle: 'devices', userId: 'synthetic-account' };
 const success = { checkoutReturn: 'success', entitled: true, userId: checkout.userId };
 afterEach(() => { delete globalThis.window; });
 
@@ -38,7 +38,7 @@ test('checkout records only safe dimensions and sends before navigation without 
   assert.doesNotMatch(JSON.stringify([b.ga, b.posthog]), /synthetic-account|userId|email|requestId/);
 });
 
-test('verified return keeps the selected plan/source across /account and counts once across reloads', () => {
+test('verified return keeps the selected plan, source and angle across /account and counts once across reloads', () => {
   const first = browser();
   trackVaultCheckout(checkout);
   const returning = browser({ storage: first.storage });
@@ -49,6 +49,7 @@ test('verified return keeps the selected plan/source across /account and counts 
   assert.equal(returning.ga[0][1], 'vault_purchase_completed');
   assert.equal(returning.posthog.length, 1);
   assert.equal(returning.posthog[0][1].checkout_source, 'payoff');
+  assert.equal(returning.posthog[0][1].checkout_angle, 'devices');
   assert.equal(returning.posthog[0][1].plan, 'monthly');
   assert.equal(returning.posthog[0][1].page_path, '/account');
   assert.equal(returning.posthog[0][1].verification, 'entitled_return');
@@ -88,15 +89,57 @@ test('cancellation and expired/corrupt records cannot become completed purchases
   assert.equal(b.storage.has(KEY), false);
 });
 
-test('raw source values are never forwarded, including values read back from storage', () => {
+test('every allowed source and angle is parsed and survives checkout and return', () => {
+  for (const source of ['payoff', 'popup_card', 'winback']) {
+    for (const angle of ['backup', 'devices', 'phone', 'import', 'milestone', 'winback']) {
+      const attribution = vaultUrlAttribution(new URLSearchParams({ src: source, angle }));
+      assert.deepEqual(attribution, { checkout_source: source, checkout_angle: angle });
+
+      const b = browser();
+      trackVaultCheckout({ ...checkout, source, angle });
+      trackVaultPurchaseReturn(success);
+      assert.equal(b.posthog.length, 2);
+      for (const [, properties] of b.posthog) {
+        assert.equal(properties.checkout_source, source);
+        assert.equal(properties.checkout_angle, angle);
+      }
+    }
+  }
+});
+
+test('missing or invalid URL values are dropped independently', () => {
+  for (const query of ['', 'src=PAYOFF&angle=Phone', 'src=example%40example.com&angle=private']) {
+    assert.deepEqual(vaultUrlAttribution(new URLSearchParams(query)), { checkout_source: 'unknown' });
+  }
+  assert.deepEqual(vaultUrlAttribution(new URLSearchParams('src=winback&angle=other')), { checkout_source: 'winback' });
+  assert.deepEqual(vaultUrlAttribution(new URLSearchParams('src=other&angle=winback')), {
+    checkout_source: 'unknown', checkout_angle: 'winback'
+  });
+});
+
+test('invalid and repeated Vault attribution values are removed from the URL before SDK startup', () => {
+  const base = 'https://www.llmnesia.com';
+  const valid = base + '/vault?src=payoff&angle=backup&utm_source=extension#plans';
+  assert.equal(cleanVaultAttributionUrl(valid), valid);
+  assert.equal(cleanVaultAttributionUrl(base + '/de/vault?src=private&angle=phone&angle=private#plans'),
+    base + '/de/vault?angle=phone#plans');
+  assert.equal(cleanVaultAttributionUrl(base + '/account?checkout=success&angle=private'),
+    base + '/account?checkout=success');
+  const unrelated = base + '/blog?src=other&angle=other';
+  assert.equal(cleanVaultAttributionUrl(unrelated), unrelated);
+});
+
+test('raw source or angle values are never forwarded, including values read back from storage', () => {
   const b = browser();
-  trackVaultCheckout({ ...checkout, source: 'person@example.com' });
+  trackVaultCheckout({ ...checkout, source: 'person@example.com', angle: 'private-angle' });
   const stored = JSON.parse(b.storage.get(KEY));
   stored.properties.checkout_source = 'arbitrary-private-text';
+  stored.properties.checkout_angle = 'another-private-angle';
   b.storage.set(KEY, JSON.stringify(stored));
   trackVaultPurchaseReturn(success);
   assert.deepEqual(b.posthog.map(e => e[1].checkout_source), ['unknown', 'unknown']);
-  assert.doesNotMatch(JSON.stringify([b.ga, b.posthog]), /person@example|arbitrary-private/);
+  assert.ok(b.posthog.every(([, properties]) => !Object.hasOwn(properties, 'checkout_angle')));
+  assert.doesNotMatch(JSON.stringify([b.ga, b.posthog]), /person@example|arbitrary-private|private-angle/);
 });
 
 test('blocked storage and throwing analytics never interrupt the billing path', () => {

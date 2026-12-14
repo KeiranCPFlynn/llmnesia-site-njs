@@ -38,10 +38,9 @@ for (const [name, text] of Object.entries({ purchase, pricing, vault, readme }))
 }
 
 assert.match(purchase, /annualLabel = '£88'/);
-assert.match(purchase, /params\.get\('src'\)/);
-assert.match(purchase, /\/\^\[a-z0-9_\]\{1,32\}\$\/\.test\(src\) \? src : ''/);
-assert.match(purchase, /body: \{ plan, requestId, \.\.\.\(checkoutSource \? \{ source: checkoutSource \} : \{\}\) \}/);
-assert.match(purchase, /trackVaultCheckout\(\{ plan, source: checkoutSource, userId: session\.user\.id \}\);\s+window\.location\.assign\(data\.url\)/);
+assert.match(purchase, /const \{ checkout_source: source, checkout_angle: angle \} = vaultUrlAttribution\(\s*new URLSearchParams\(window\.location\.search\)\s*\)/);
+assert.match(purchase, /body: \{ plan, requestId, source, \.\.\.\(angle \? \{ angle \} : \{\}\) \}/);
+assert.match(purchase, /trackVaultCheckout\(\{ plan, source, angle, userId: session\.user\.id \}\);\s+window\.location\.assign\(data\.url\)/);
 assert.match(purchase, /if \(!mounted\) return;[\s\S]*const active = data\.entitled;[\s\S]*trackVaultPurchaseReturn\(\{ checkoutReturn, entitled: active, userId: session\.user\.id \}\)/);
 assert.match(purchase, /annualMonthlyLabel = '£7\.33'/);
 assert.match(pricing, /NEXT_PUBLIC_VAULT_ANNUAL_PRICE_LABEL \|\| '£88'/);
@@ -89,7 +88,7 @@ assert.match(vault, /How is Vault different from free LLMnesia\?/);
 assert.match(vault, /import \{ platformListSentence \} from '\.\.\/\.\.\/lib\/platforms';/);
 assert.match(vault, /Vault syncs the history LLMnesia indexes from \{\{VALUE_A\}\}/);
 assert.match(vault, /VALUE_A: platformListSentence\(\)/);
-assert.match(vault, /Local Claude Code, Codex, and ZCode sessions are a separate source type/);
+assert.match(vault, /Local Claude Code, Codex, ZCode and Mistral Vibe sessions are a separate source type/);
 assert.doesNotMatch(vault, /including ChatGPT, Claude, Gemini, Perplexity, Microsoft Copilot, DeepSeek, Grok, Mistral, Kimi and Qwen/);
 assert.match(platforms, /'Google AI Mode'/);
 assert.match(platforms, /'Meta AI'/);

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { normalizeVaultCode, normalizeVaultEmail, vaultAuthMessage } from '../../lib/vault-sign-in';
-import { clearVaultCheckout, trackVaultCheckout, trackVaultPurchaseReturn } from '../../lib/vault-purchase-analytics';
+import { clearVaultCheckout, trackVaultCheckout, trackVaultPurchaseReturn, vaultUrlAttribution } from '../../lib/vault-purchase-analytics';
 import {
   billingMessage,
   getVaultBillingClient,
@@ -33,7 +33,6 @@ export default function VaultPurchase({
   const [billingDetected, setBillingDetected] = useState(false);
   const [plan, setPlan] = useState('annual');
   const [checkoutReturn, setCheckoutReturn] = useState('');
-  const [checkoutSource, setCheckoutSource] = useState('');
   const [resendSeconds, setResendSeconds] = useState(0);
   const [statusError, setStatusError] = useState('');
   const [statusRevision, setStatusRevision] = useState(0);
@@ -71,10 +70,6 @@ export default function VaultPurchase({
     const checkout = params.get('checkout') || '';
     setCheckoutReturn(checkout);
     if (checkout === 'cancelled') clearVaultCheckout();
-    // Where the visitor came from (for example the extension's Vault card),
-    // passed to checkout so Stripe can attribute the purchase.
-    const src = params.get('src') || '';
-    setCheckoutSource(/^[a-z0-9_]{1,32}$/.test(src) ? src : '');
   }, []);
 
   useEffect(() => {
@@ -220,8 +215,11 @@ export default function VaultPurchase({
     if (!startWork('checkout')) return;
     try {
       const requestId = crypto.randomUUID();
+      const { checkout_source: source, checkout_angle: angle } = vaultUrlAttribution(
+        new URLSearchParams(window.location.search)
+      );
       const { data, error: functionError } = await supabase.functions.invoke('vault-create-checkout', {
-        body: { plan, requestId, ...(checkoutSource ? { source: checkoutSource } : {}) }
+        body: { plan, requestId, source, ...(angle ? { angle } : {}) }
       });
       if (functionError || typeof data?.url !== 'string') {
         const code = await vaultFunctionError(functionError, 'checkout_unavailable');
@@ -229,7 +227,7 @@ export default function VaultPurchase({
         setError(t(billingMessage(code)));
         return;
       }
-      trackVaultCheckout({ plan, source: checkoutSource, userId: session.user.id });
+      trackVaultCheckout({ plan, source, angle, userId: session.user.id });
       window.location.assign(data.url);
     } catch {
       setError(t(billingMessage('checkout_unavailable')));
