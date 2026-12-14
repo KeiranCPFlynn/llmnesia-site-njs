@@ -4,12 +4,13 @@ import InstallLink from './install-link';
 // Phones can't run the extension, so this lets a visitor email themselves the
 // install link. Submission is handled by the delegated handler in
 // site-behavior.js, and the wrapper only shows below the mobile breakpoint.
-export default function ComputerLinkCapture({ lead, utm, language = 'en' }) {
+export default function ComputerLinkCapture({ lead, utm, language = 'en', buttonLabel, note }) {
   const t = (id) => siteText(`computerLink.${id}`, language);
+  const idleNote = note || t('note');
   return (
     <div className="inline-install-cta__mobile cta-email-capture">
       <p className="cta-email-capture__lead">{lead}</p>
-      <form className="cta-email-capture__form" noValidate>
+      <form className="cta-email-capture__form" data-idle-note={idleNote} noValidate>
         <div className="cta-email-capture__row">
           <input
             type="email"
@@ -29,11 +30,11 @@ export default function ComputerLinkCapture({ lead, utm, language = 'en' }) {
             aria-hidden="true"
           />
           <button type="submit" className="button button-small cta-email-capture__submit">
-            {t('submit')}
+            {buttonLabel || t('submit')}
           </button>
         </div>
         <p className="cta-email-capture__msg" role="status" aria-live="polite">
-          {t('note')}
+          {idleNote}
         </p>
       </form>
       {/* Two outcomes, two messages. The API reports whether the install

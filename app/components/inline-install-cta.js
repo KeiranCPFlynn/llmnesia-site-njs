@@ -152,6 +152,22 @@ function buildCopy(platform, family) {
     : `Search every ChatGPT, Claude and Gemini chat you have ever had, instantly and locally.`;
 }
 
+const MOBILE_GUIDE_COPY = {
+  loss: 'Keep a copy of chats you can still open.',
+  export: 'Keep a searchable copy of the conversations you want to keep.',
+  reliability: 'Keep a local copy of chats you can open now.',
+  privacy: 'Keep and search your saved AI chats on your own device.',
+  capability: 'Find and search your saved AI chats in one place.'
+};
+
+const MOBILE_CHARACTER_AI_COPY = {
+  loss: 'Start with the conversations you can still open.',
+  export: 'Keep a searchable copy of the stories you want to revisit.',
+  reliability: 'Start with the stories you can open now.',
+  privacy: 'Keep your saved stories and searches on your own device.',
+  capability: 'Find and search your saved stories in one place.'
+};
+
 export default function InlineInstallCta({
   platform = null,
   family = 'capability',
@@ -162,6 +178,9 @@ export default function InlineInstallCta({
   guideLoop = null
 }) {
   const framing = headline || buildCopy(platform, family);
+  const mobileLead = platform === 'character-ai'
+    ? `Save your Character.AI chats on your computer. ${MOBILE_CHARACTER_AI_COPY[family] || MOBILE_CHARACTER_AI_COPY.capability}`
+    : MOBILE_GUIDE_COPY[family] || MOBILE_GUIDE_COPY.capability;
   const recoveryGuide = RECOVERY_SEARCH_GUIDES[platform] || GENERIC_RECOVERY_SEARCH_GUIDE;
   const showRecoveryGuide =
     family === 'loss' && placement === 'inline' && recoveryGuide.href !== `/blog/${slug}`;
@@ -190,7 +209,9 @@ export default function InlineInstallCta({
 
       {/* Mobile: install is a dead end, so capture an email to send the link. */}
       <ComputerLinkCapture
-        lead="LLMnesia requires Chrome or Edge on a computer. The extension doesn’t run on phones or tablets. Email yourself the install link to open on your computer."
+        lead={mobileLead}
+        buttonLabel="Send me the install link"
+        note="Open the link in Chrome or Edge on your computer."
         utm={{
           utm_source: 'blog',
           utm_medium: 'mobile_capture_fallback',

@@ -899,6 +899,8 @@ export default function SiteBehavior() {
       const cta = form.closest('[data-cta-placement]');
       const message = form.querySelector('.cta-email-capture__msg');
       const submit = form.querySelector('.cta-email-capture__submit');
+      if (submit?.disabled) return;
+      const submitLabel = submit?.textContent;
       const emailInput = form.querySelector('.cta-email-capture__input');
       const lead = wrap ? wrap.querySelector('.cta-email-capture__lead') : null;
       const success = wrap ? wrap.querySelector('.cta-email-capture__success') : null;
@@ -940,7 +942,7 @@ export default function SiteBehavior() {
         submit.textContent = text('runtime.contact.sending');
       }
       if (message) {
-        message.textContent = text('computerLink.note');
+        message.textContent = form.dataset.idleNote;
         message.removeAttribute('data-state');
       }
 
@@ -985,7 +987,7 @@ export default function SiteBehavior() {
         }
         if (submit) {
           submit.disabled = false;
-          submit.textContent = text('computerLink.submit');
+          submit.textContent = submitLabel;
         }
       }
     };
