@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.4.35",
+    "date": "2026-12-19",
+    "published": true,
+    "curated": true,
+    "title": "Qwen import recovery and a smoother first search",
+    "summary": "Qwen history imports can recover from a rejected session. Welcome makes it easier to pin LLMnesia and finish your first import, and opening Search does less work.",
+    "highlights": [
+      "If Qwen rejects the saved session, LLMnesia refreshes it and retries the import once. If you hit this error before, run Import chats again after updating.",
+      "Welcome rechecks whether LLMnesia is pinned, shows where to pin it, and explains what to do in the tab opened for your first import.",
+      "Opening Search reads fewer records for counts, suggestions and previews. LLMnesia loads the local search model when a query needs it.",
+      "Opening a saved Codex conversation that continued in another session now takes you to the correct thread.",
+      "The toolbar popup clears outdated announcements, hides the year recap until you’ve saved chats, and keeps Vault offers out of the way for subscribers."
+    ]
+  },
+  {
     "version": "0.4.34",
     "date": "2026-12-14",
     "published": true,
