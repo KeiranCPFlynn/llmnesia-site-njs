@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Тестовая сборка для Perplexity | LLMnesia</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { max-width: 800px; margin: 40px auto; padding: 0 24px 48px; font: 17px/1.65 system-ui, sans-serif; color: #17212b; background: #fff; }
+  h1, h2 { line-height: 1.25; }
+  h1 { font-size: 2rem; margin-bottom: 16px; }
+  h2 { font-size: 1.35rem; margin-top: 32px; }
+  a { color: #1759b9; }
+  :focus-visible { outline: 2px solid #124891; outline-offset: 4px; }
+  ol { padding-left: 26px; }
+  li { margin: 12px 0; padding-left: 4px; }
+  code { font-size: .9em; overflow-wrap: anywhere; background: #f1f4f7; border-radius: 4px; padding: 2px 5px; }
+  .download { display: inline-block; background: #1759b9; color: #fff; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  .download:hover { background: #124891; }
+  .notice { padding: 16px 20px; background: #f0f6fc; border-left: 4px solid #1759b9; border-radius: 4px; }
+  .notice p { margin: 0; }
+  details { margin-top: 28px; border-top: 1px solid #dce3ea; padding-top: 16px; }
+  summary { cursor: pointer; font-weight: 600; }
+  @media (max-width: 480px) {
+    body { margin-top: 24px; padding-right: 18px; padding-left: 18px; }
+    h1 { font-size: 1.7rem; }
+    .download { display: block; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Тестовая сборка LLMnesia для Perplexity</h1>
+<p>Эта сборка для Chrome на Windows загружает список чатов через новый интерфейс библиотеки Perplexity. Импорт и поиск проверены на тестовых чатах. Если у вас импорт сработает, сборкой можно продолжать пользоваться в отдельном профиле Chrome.</p>
+<p><a class="download" href="llmnesia-0.4.35-perplexity-windows-test-68644df7.zip" download>Скачать тестовую сборку (ZIP, 20 МБ)</a></p>
+<div class="notice"><p><strong>Используйте отдельный профиль Chrome.</strong> Обычную версию LLMnesia в основном профиле можно оставить как есть. У тестового профиля будет свой локальный индекс. Для этой проверки подключать Vault не нужно.</p></div>
+<h2>Как установить</h2>
+<ol>
+  <li>Скачайте ZIP и распакуйте его в отдельную папку. Оставьте эту папку на месте, пока пользуетесь тестовой сборкой.</li>
+  <li>Создайте отдельный профиль Chrome. В нём откройте <code>chrome://extensions</code>, включите «Режим разработчика» (Developer mode) и нажмите «Загрузить распакованное расширение» (Load unpacked).</li>
+  <li>Выберите распакованную папку, в которой находится <code>manifest.json</code>. В списке расширений появится LLMnesia версии <strong>0.4.35</strong>.</li>
+</ol>
+<h2>Как проверить импорт</h2>
+<ol>
+  <li>В тестовом профиле войдите в свой обычный аккаунт Perplexity и откройте <a href="https://www.perplexity.ai/library" rel="noreferrer">библиотеку Perplexity</a>.</li>
+  <li>Откройте LLMnesia на этой вкладке, раскройте <strong>Import chats</strong> и нажмите <strong>Start import</strong>. Оставьте вкладку открытой, пока импорт не завершится.</li>
+  <li>Попробуйте найти один из импортированных чатов в поиске LLMnesia и сообщите в ответном письме, получилось ли это.</li>
+</ol>
+<p>Если импорт снова не запустится, нажмите <strong>Report a problem</strong> внизу окна LLMnesia на вкладке библиотеки и отправьте отчёт. Содержимое чатов и данные для входа присылать не нужно.</p>
+<details>
+  <summary>Версия и контрольная сумма</summary>
+  <p>Версия <strong>0.4.35</strong>, сборка <code>68644df7</code>.</p>
+  <p>SHA-256 файла ZIP<br><code>8ee52101a7b0691d5a164bf0a17839bfe4dad057a4833fd45edf73af8dc40fa0</code></p>
+</details>
+</main>
+</body>
+</html>

@@ -140,6 +140,32 @@
       ]
     },
     {
+      "source": "/download/test/perplexity-windows-68644df7/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/download/test/perplexity-windows-68644df7/llmnesia-0.4.35-perplexity-windows-test-68644df7.zip",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/zip"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"llmnesia-0.4.35-perplexity-windows-test-68644df7.zip\""
+        }
+      ]
+    },
+    {
       "source": "/download/test/character-ai-0420-a6123d4c/:path*",
       "headers": [
         {
