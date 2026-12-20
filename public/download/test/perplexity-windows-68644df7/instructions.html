@@ -9,6 +9,11 @@
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
   body { max-width: 800px; margin: 40px auto; padding: 0 24px 48px; font: 17px/1.65 system-ui, sans-serif; color: #17212b; background: #fff; }
+  .language-switch { display: flex; flex-wrap: wrap; gap: 8px; }
+  .language-switch a { padding: 6px 12px; border: 1px solid #dce3ea; border-radius: 6px; text-decoration: none; }
+  html:not(:has(#en:target)) #ru, html:has(#en:target) #en { background: #f0f6fc; border-color: #1759b9; font-weight: 600; }
+  .instructions[lang="en"], html:has(#en:target) .instructions[lang="ru"] { display: none; }
+  html:has(#en:target) .instructions[lang="en"] { display: block; }
   h1, h2 { line-height: 1.25; }
   h1 { font-size: 2rem; margin-bottom: 16px; }
   h2 { font-size: 1.35rem; margin-top: 32px; }
@@ -31,7 +36,12 @@
 </style>
 </head>
 <body>
+<nav class="language-switch" aria-label="Язык / Language">
+  <a id="ru" href="#ru" lang="ru" aria-current="true">Русский</a>
+  <a id="en" href="#en" lang="en">English</a>
+</nav>
 <main>
+<section class="instructions" lang="ru">
 <h1>Тестовая сборка LLMnesia для Perplexity</h1>
 <p>Эта сборка для Chrome на Windows загружает список чатов через новый интерфейс библиотеки Perplexity. Импорт и поиск проверены на тестовых чатах. Если у вас импорт сработает, сборкой можно продолжать пользоваться в отдельном профиле Chrome.</p>
 <p><a class="download" href="llmnesia-0.4.35-perplexity-windows-test-68644df7.zip" download>Скачать тестовую сборку (ZIP, 20 МБ)</a></p>
@@ -54,6 +64,48 @@
   <p>Версия <strong>0.4.35</strong>, сборка <code>68644df7</code>.</p>
   <p>SHA-256 файла ZIP<br><code>8ee52101a7b0691d5a164bf0a17839bfe4dad057a4833fd45edf73af8dc40fa0</code></p>
 </details>
+</section>
+<section class="instructions" lang="en">
+<h1>LLMnesia test build for Perplexity</h1>
+<p>This Windows Chrome build uses the new Perplexity Library to list your chats. We checked import and search with test chats. If import works for you, you can keep using this build in a separate Chrome profile.</p>
+<p><a class="download" href="llmnesia-0.4.35-perplexity-windows-test-68644df7.zip" download>Download the test build (ZIP, 20 MB)</a></p>
+<div class="notice"><p><strong>Use a separate Chrome profile.</strong> You can leave your regular LLMnesia installation in your main profile as it is. The test profile has its own local search index. You can leave Vault disconnected for this test.</p></div>
+<h2>How to install</h2>
+<ol>
+  <li>Download the ZIP and extract it to a separate folder. Keep that folder in place while you use the test build.</li>
+  <li>Create a separate Chrome profile. In that profile, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong>, and click <strong>Load unpacked</strong>.</li>
+  <li>Select the extracted folder that contains <code>manifest.json</code>. LLMnesia version <strong>0.4.35</strong> will appear in the extensions list.</li>
+</ol>
+<h2>How to test the import</h2>
+<ol>
+  <li>In the test profile, sign in to your usual Perplexity account and open the <a href="https://www.perplexity.ai/library" rel="noreferrer">Perplexity Library</a>.</li>
+  <li>Open LLMnesia on that tab, expand <strong>Import chats</strong>, and click <strong>Start import</strong>. Leave the tab open until the import finishes.</li>
+  <li>Try finding one of the imported chats in LLMnesia search and reply to let us know whether it worked.</li>
+</ol>
+<p>If the import still won’t start, click <strong>Report a problem</strong> at the bottom of the LLMnesia popup on the Library tab and send the report. There’s no need to send chat contents or sign-in details.</p>
+<details>
+  <summary>Version and checksum</summary>
+  <p>Version <strong>0.4.35</strong>, build <code>68644df7</code>.</p>
+  <p>ZIP SHA-256<br><code>8ee52101a7b0691d5a164bf0a17839bfe4dad057a4833fd45edf73af8dc40fa0</code></p>
+</details>
+</section>
 </main>
+<script>
+  const russian = document.getElementById("ru");
+  const english = document.getElementById("en");
+
+  function updateLanguage() {
+    const isEnglish = location.hash === "#en";
+    document.documentElement.lang = isEnglish ? "en" : "ru";
+    document.title = isEnglish
+      ? "Perplexity test build | LLMnesia"
+      : "Тестовая сборка для Perplexity | LLMnesia";
+    (isEnglish ? russian : english).removeAttribute("aria-current");
+    (isEnglish ? english : russian).setAttribute("aria-current", "true");
+  }
+
+  window.addEventListener("hashchange", updateLanguage);
+  updateLanguage();
+</script>
 </body>
 </html>
