@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Convert a Perplexity export | LLMnesia</title>
+<style>
+body { max-width: 42rem; margin: 3rem auto; padding: 0 1rem; color: #17212b; font: 1rem/1.55 system-ui, sans-serif; }
+h1 { line-height: 1.2; }
+input, button { font: inherit; max-width: 100%; }
+label { display: block; font-weight: 600; }
+a { color: #1759b9; }
+:focus-visible { outline: 2px solid #124891; outline-offset: 4px; }
+button { display: block; margin-top: 1rem; padding: .5rem .9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Convert a Perplexity export</h1>
+<ol>
+  <li>Open <a href="https://www.perplexity.ai/account/details" target="_blank" rel="noopener noreferrer">Perplexity account settings</a> and select <strong>Export my data</strong>. Perplexity will email you a download link.</li>
+  <li>Download the ZIP from the email and select it below.</li>
+  <li>In LLMnesia, open <strong>Settings → Backup &amp; Restore → Import backup</strong> and select the converted file.</li>
+</ol>
+<label for="source">Perplexity export file (ZIP or JSON)</label>
+<input id="source" type="file" accept=".zip,.json,application/zip,application/json">
+<button id="convert" type="button" disabled>Download LLMnesia backup</button>
+<p id="status" role="status"></p>
+<p>The conversion runs in your browser. Keep the backup private because it contains chat text. Attachments stay in the original export. Chats already saved by live capture may appear twice.</p>
+</main>
+<script>
+/*! fflate ZIP reader
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+var PerplexityZip=(()=>{var Y=Object.defineProperty;var Ar=Object.getOwnPropertyDescriptor;var Mr=Object.getOwnPropertyNames;var Sr=Object.prototype.hasOwnProperty;var Ur=(r,n)=>{for(var t in n)Y(r,t,{get:n[t],enumerable:!0})},Fr=(r,n,t,e)=>{if(n&&typeof n=="object"||typeof n=="function")for(let i of Mr(n))!Sr.call(r,i)&&i!==t&&Y(r,i,{get:()=>n[i],enumerable:!(e=Ar(n,i))||e.enumerable});return r};var Dr=r=>Fr(Y({},"__esModule",{value:!0}),r);var Yr={};Ur(Yr,{unzipSync:()=>gr});var g=Uint8Array,B=Uint16Array,Tr=Int32Array,fr=new g([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),hr=new g([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),Cr=new g([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),ur=function(r,n){for(var t=new B(31),e=0;e<31;++e)t[e]=n+=1<<r[e-1];for(var i=new Tr(t[30]),e=1;e<30;++e)for(var f=t[e];f<t[e+1];++f)i[f]=f-t[e]<<5|e;return{b:t,r:i}},lr=ur(fr,2),vr=lr.b,Ir=lr.r;vr[28]=258,Ir[258]=28;var cr=ur(hr,0),Br=cr.b,Jr=cr.r,Q=new B(32768);for(o=0;o<32768;++o)M=(o&43690)>>1|(o&21845)<<1,M=(M&52428)>>2|(M&13107)<<2,M=(M&61680)>>4|(M&3855)<<4,Q[o]=((M&65280)>>8|(M&255)<<8)>>1;var M,o,G=(function(r,n,t){for(var e=r.length,i=0,f=new B(n);i<e;++i)r[i]&&++f[r[i]-1];var u=new B(n);for(i=1;i<n;++i)u[i]=u[i-1]+f[i-1]<<1;var h;if(t){h=new B(1<<n);var v=15-n;for(i=0;i<e;++i)if(r[i])for(var c=i<<4|r[i],l=n-r[i],a=u[r[i]-1]++<<l,s=a|(1<<l)-1;a<=s;++a)h[Q[a]>>v]=c}else for(h=new B(e),i=0;i<e;++i)r[i]&&(h[i]=Q[u[r[i]-1]++]>>15-r[i]);return h}),O=new g(288);for(o=0;o<144;++o)O[o]=8;var o;for(o=144;o<256;++o)O[o]=9;var o;for(o=256;o<280;++o)O[o]=7;var o;for(o=280;o<288;++o)O[o]=8;var o,pr=new g(32);for(o=0;o<32;++o)pr[o]=5;var o;var Zr=G(O,9,1);var Er=G(pr,5,1),j=function(r){for(var n=r[0],t=1;t<r.length;++t)r[t]>n&&(n=r[t]);return n},m=function(r,n,t){var e=n/8|0;return(r[e]|r[e+1]<<8)>>(n&7)&t},J=function(r,n){var t=n/8|0;return(r[t]|r[t+1]<<8|r[t+2]<<16)>>(n&7)},Gr=function(r){return(r+7)/8|0},k=function(r,n,t){return(n==null||n<0)&&(n=0),(t==null||t>r.length)&&(t=r.length),new g(r.subarray(n,t))};var Or=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],p=function(r,n,t){var e=new Error(n||Or[r]);if(e.code=r,Error.captureStackTrace&&Error.captureStackTrace(e,p),!t)throw e;return e},qr=function(r,n,t,e){var i=r.length,f=e?e.length:0;if(!i||n.f&&!n.l)return t||new g(0);var u=!t,h=u||n.i!=2,v=n.i;u&&(t=new g(i*3));var c=function(ar){var or=t.length;if(ar>or){var sr=new g(Math.max(or*2,ar));sr.set(t),t=sr}},l=n.f||0,a=n.p||0,s=n.b||0,x=n.l,S=n.d,D=n.m,T=n.n,U=i*8;do{if(!x){l=m(r,a,1);var L=m(r,a+1,3);if(a+=3,L)if(L==1)x=Zr,S=Er,D=9,T=5;else if(L==2){var H=m(r,a,31)+257,d=m(r,a+10,15)+4,b=H+m(r,a+5,31)+1;a+=14;for(var Z=new g(b),N=new g(19),y=0;y<d;++y)N[Cr[y]]=m(r,a+y*3,7);a+=d*3;for(var _=j(N),yr=(1<<_)-1,wr=G(N,_,1),y=0;y<b;){var rr=wr[m(r,a,yr)];a+=rr&15;var z=rr>>4;if(z<16)Z[y++]=z;else{var C=0,q=0;for(z==16?(q=3+m(r,a,3),a+=2,C=Z[y-1]):z==17?(q=3+m(r,a,7),a+=3):z==18&&(q=11+m(r,a,127),a+=7);q--;)Z[y++]=C}}var nr=Z.subarray(0,H),F=Z.subarray(H);D=j(nr),T=j(F),x=G(nr,D,1),S=G(F,T,1)}else p(1);else{var z=Gr(a)+4,P=r[z-4]|r[z-3]<<8,$=z+P;if($>i){v&&p(0);break}h&&c(s+P),t.set(r.subarray(z,$),s),n.b=s+=P,n.p=a=$*8,n.f=l;continue}if(a>U){v&&p(0);break}}h&&c(s+131072);for(var mr=(1<<D)-1,xr=(1<<T)-1,R=a;;R=a){var C=x[J(r,a)&mr],I=C>>4;if(a+=C&15,a>U){v&&p(0);break}if(C||p(2),I<256)t[s++]=I;else if(I==256){R=a,x=null;break}else{var tr=I-254;if(I>264){var y=I-257,E=fr[y];tr=m(r,a,(1<<E)-1)+vr[y],a+=E}var V=S[J(r,a)&xr],W=V>>4;V||p(3),a+=V&15;var F=Br[W];if(W>3){var E=hr[W];F+=J(r,a)&(1<<E)-1,a+=E}if(a>U){v&&p(0);break}h&&c(s+131072);var er=s+tr;if(s<F){var ir=f-F,zr=Math.min(F,er);for(ir+s<0&&p(3);s<zr;++s)t[s]=e[ir+s]}for(;s<er;++s)t[s]=t[s-F]}}n.l=x,n.p=R,n.b=s,n.f=l,x&&(l=1,n.m=D,n.d=S,n.n=T)}while(!l);return s!=t.length&&u?k(t,0,s):t.subarray(0,s)};var Lr=new g(0);var A=function(r,n){return r[n]|r[n+1]<<8},w=function(r,n){return(r[n]|r[n+1]<<8|r[n+2]<<16|r[n+3]<<24)>>>0},K=function(r,n){return w(r,n)+w(r,n+4)*4294967296};function Pr(r,n){return qr(r,{i:2},n&&n.out,n&&n.dictionary)}var X=typeof TextDecoder<"u"&&new TextDecoder,$r=0;try{X.decode(Lr,{stream:!0}),$r=1}catch{}var Hr=function(r){for(var n="",t=0;;){var e=r[t++],i=(e>127)+(e>223)+(e>239);if(t+i>r.length)return{s:n,r:k(r,t-1)};i?i==3?(e=((e&15)<<18|(r[t++]&63)<<12|(r[t++]&63)<<6|r[t++]&63)-65536,n+=String.fromCharCode(55296|e>>10,56320|e&1023)):i&1?n+=String.fromCharCode((e&31)<<6|r[t++]&63):n+=String.fromCharCode((e&15)<<12|(r[t++]&63)<<6|r[t++]&63):n+=String.fromCharCode(e)}};function Nr(r,n){if(n){for(var t="",e=0;e<r.length;e+=16384)t+=String.fromCharCode.apply(null,r.subarray(e,e+16384));return t}else{if(X)return X.decode(r);var i=Hr(r),f=i.s,t=i.r;return t.length&&p(8),f}}var Rr=function(r,n){return n+30+A(r,n+26)+A(r,n+28)},Vr=function(r,n,t){var e=A(r,n+28),i=A(r,n+30),f=Nr(r.subarray(n+46,n+46+e),!(A(r,n+8)&2048)),u=n+46+e,h=Wr(r,u,i,t,w(r,n+20),w(r,n+24),w(r,n+42)),v=h[0],c=h[1],l=h[2];return[A(r,n+10),v,c,f,u+i+A(r,n+32),l]},Wr=function(r,n,t,e,i,f,u){var h=i==4294967295,v=f==4294967295,c=u==4294967295,l=n+t,a=h+v+c;if(e&&a){for(;n+4<l;n+=4+A(r,n+2))if(A(r,n)==1)return[h?K(r,n+4+8*v):i,v?K(r,n+4):f,c?K(r,n+4+8*(v+h)):u,1];e<2&&p(13)}return[i,f,u,0]};function gr(r,n){for(var t={},e=r.length-22;w(r,e)!=101010256;--e)(!e||r.length-e>65558)&&p(13);var i=A(r,e+8);if(!i)return{};var f=w(r,e+16),u=w(r,e-20)==117853008;if(u){var h=w(r,e-12);u=w(r,h)==101075792,u&&(i=w(r,h+32),f=w(r,h+48))}for(var v=n&&n.filter,c=0;c<i;++c){var l=Vr(r,f,u),a=l[0],s=l[1],x=l[2],S=l[3],D=l[4],T=l[5],U=Rr(r,T);f=D,(!v||v({name:S,size:s,originalSize:x,compression:a}))&&(a?a==8?t[S]=Pr(r.subarray(U,U+s),{out:new g(x)}):p(14,"unknown compression type "+a):t[S]=k(r,U,U+s))}return t}return Dr(Yr);})();
+</script>
+<script>
+"use strict";
+
+const MAX_ARCHIVE_BYTES = 128 * 1024 * 1024;
+const MAX_JSON_BYTES = 64 * 1024 * 1024;
+
+async function readArchive(file) {
+  if (file.size > MAX_ARCHIVE_BYTES) throw new Error("This file is over 128 MB. Extract the ZIP and select its conversation JSON file.");
+  if (!/\.zip$/i.test(file.name)) {
+    if (file.size > MAX_JSON_BYTES) throw new Error("This JSON file is over 64 MB.");
+    try { return JSON.parse(await file.text()); }
+    catch { throw new Error("Choose a Perplexity export ZIP or a valid conversation JSON file."); }
+  }
+
+  let jsonEntryCount = 0;
+  let totalJsonBytes = 0;
+  let archive;
+  try {
+    archive = PerplexityZip.unzipSync(new Uint8Array(await file.arrayBuffer()), {
+      filter(entry) {
+        if (!/\.json$/i.test(entry.name) || /(?:^|\/)__MACOSX\//.test(entry.name)) return false;
+        jsonEntryCount += 1;
+        totalJsonBytes += entry.originalSize;
+        if (jsonEntryCount > 20 || totalJsonBytes > MAX_JSON_BYTES) {
+          throw new Error("archive size");
+        }
+        return true;
+      }
+    });
+  } catch {
+    throw new Error("This ZIP could not be read or exceeds the browser limit. Extract it and select its conversation JSON file.");
+  }
+
+  const decoder = new TextDecoder();
+  let match = null;
+  for (const bytes of Object.values(archive)) {
+    let data;
+    try { data = JSON.parse(decoder.decode(bytes)); }
+    catch { continue; }
+    if (!Array.isArray(data?.conversations)) continue;
+    if (match) throw new Error("This ZIP contains more than one conversation JSON file. Select the file you want to convert.");
+    match = data;
+  }
+  if (!match) throw new Error("This ZIP has no Perplexity conversation JSON file.");
+  return match;
+}
+
+function textField(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function dateField(value) {
+  const date = typeof value === "string" && value.trim() ? Date.parse(value) : NaN;
+  return Number.isFinite(date) ? date : undefined;
+}
+
+async function localId(thread, messages) {
+  // Exported context IDs are not assumed to be the live importer's thread IDs.
+  // A separate namespace protects existing captures and makes reimport stable.
+  const contextId = textField(thread.context_uuid);
+  const identity = contextId || JSON.stringify([thread.context_title ?? null, thread.created_at ?? null, messages.map(message => [message.role, message.formattedText])]);
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity));
+  return "export-" + Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function convertArchive(archive) {
+  if (!Array.isArray(archive?.conversations)) {
+    throw new Error("Choose the Perplexity JSON file with a conversations list.");
+  }
+  const items = [];
+  const seen = new Set();
+  let skipped = 0;
+  let unreadableTurns = 0;
+  for (const thread of archive.conversations) {
+    const messages = [];
+    if (!Array.isArray(thread?.entries)) {
+      skipped += 1;
+      continue;
+    }
+    for (const entry of thread.entries) {
+      const question = textField(entry?.query);
+      const answer = textField(entry?.answer);
+      if (!question && !answer) unreadableTurns += 1;
+      for (const [role, formattedText] of [["user", question], ["assistant", answer]]) {
+        if (formattedText) messages.push({ role, text: formattedText.replace(/\s+/g, " "), formattedText, order: messages.length });
+      }
+    }
+    if (!messages.length) {
+      skipped += 1;
+      continue;
+    }
+    const sourceId = await localId(thread, messages);
+    if (seen.has(sourceId)) {
+      skipped += 1;
+      continue;
+    }
+    seen.add(sourceId);
+    const createdAt = dateField(thread.created_at);
+    const updatedAt = dateField(thread.updated_at) ?? thread.entries.reduce((latest, entry) =>
+      Math.max(latest, dateField(entry?.created_at) ?? 0), createdAt ?? 0);
+    items.push({
+      conversation: {
+        docId: "perplexity:" + sourceId, sourceId, platform: "perplexity",
+        title: textField(thread.context_title) || "Perplexity conversation",
+        url: "", baseUrl: "", isDeeplinkable: false, origin: "import",
+        ...(createdAt ? { createdAt } : {}), ...(updatedAt ? { updatedAt, contentUpdatedAt: updatedAt } : {})
+      },
+      messages
+    });
+  }
+  if (!items.length) throw new Error("No conversations with readable chat text were found.");
+  return { backup: { schemaVersion: 1, exportedAt: Date.now(), items }, skipped, unreadableTurns };
+}
+
+const source = document.querySelector("#source");
+const convert = document.querySelector("#convert");
+const status = document.querySelector("#status");
+source.addEventListener("change", () => {
+  convert.disabled = !source.files.length;
+  status.textContent = "";
+});
+convert.addEventListener("click", async () => {
+  const file = source.files[0];
+  if (!file) return;
+  convert.disabled = true;
+  source.disabled = true;
+  status.textContent = "Converting conversations…";
+  try {
+    const { backup, skipped, unreadableTurns } = await convertArchive(await readArchive(file));
+    const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: "application/json" }));
+    const download = document.createElement("a");
+    download.href = url;
+    download.download = "llmnesia-perplexity-backup.json";
+    download.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = `Prepared ${backup.items.length} conversations. Skipped ${skipped} conversations and ${unreadableTurns} entries without readable text.`;
+  } catch (error) {
+    status.textContent = error instanceof Error ? error.message : "Conversion failed.";
+  } finally {
+    source.disabled = false;
+    convert.disabled = !source.files.length;
+  }
+});
+</script>
+</body>
+</html>
