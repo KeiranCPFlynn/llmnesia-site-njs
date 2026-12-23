@@ -48,6 +48,22 @@
     ]
   },
   {
+    "version": "2026-12-23",
+    "date": "2026-12-23",
+    "product": "pwa",
+    "title": "Ask reads like a chat, with the right sources",
+    "summary": "Follow-up questions in Ask Vault are easier to follow, and each new answer lists only the chats it used.",
+    "highlights": [
+      "Your questions and answers now read as one conversation. Sources stay tucked under each answer until you open them, and the follow-up box sits below the latest answer.",
+      "New answers list only the chats they drew on, instead of every chat Ask looked through. Answers you saved earlier say \"Chats searched\" instead.",
+      "Ask is better at finding the latest quantities, prices and other amounts in long chats, even when the conversation moved on afterwards.",
+      "Opening a source and coming back keeps your whole conversation in place.",
+      "Recent asks shows one entry per conversation, named after your first question. Removing one now asks you to confirm.",
+      "In Search, past searches no longer cover your results.",
+      "If an earlier version missed some chats while syncing, the app checks once and downloads only those."
+    ]
+  },
+  {
     "version": "2026-12-11",
     "date": "2026-12-11",
     "product": "pwa",
