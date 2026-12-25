@@ -5658,6 +5658,37 @@ p.vault-benefit-kicker {
   min-width: 0;
 }
 
+.vault-trial-steps {
+  margin-top: var(--s-3);
+  padding: 1.1rem 1.25rem;
+  border-left: 3px solid var(--brand);
+  background: var(--t-teal-soft);
+  color: var(--t-ink-2);
+  line-height: 1.6;
+  scroll-margin-top: 6rem;
+}
+
+.vault-trial-steps h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.vault-trial-steps ol {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  padding-left: 1.35rem;
+}
+
+.vault-trial-steps p {
+  margin: 0;
+}
+
+.vault-trial-steps a {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
 .vault-pricing-points {
   margin: var(--s-3) 0 0;
   padding: 0;
@@ -5986,6 +6017,10 @@ p.vault-price-badge {
 .vault-purchase-note {
   margin: 0.55rem 0 0;
   text-align: center;
+}
+
+.vault-purchase-note + .vault-purchase-primary {
+  margin-top: 0.8rem;
 }
 
 .vault-purchase-utilities {
