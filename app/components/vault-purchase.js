@@ -6,7 +6,8 @@ import { clearVaultCheckout, trackVaultCheckout, trackVaultPurchaseReturn, vault
 import {
   billingMessage,
   getVaultBillingClient,
-  vaultFunctionError
+  vaultFunctionError,
+  vaultTrialEnd
 } from '../../lib/vault-billing-client';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -30,6 +31,7 @@ export default function VaultPurchase({
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [entitled, setEntitled] = useState(null);
+  const [trialEnd, setTrialEnd] = useState(null);
   const [billingDetected, setBillingDetected] = useState(false);
   const [plan, setPlan] = useState('annual');
   const [checkoutReturn, setCheckoutReturn] = useState('');
@@ -102,6 +104,7 @@ export default function VaultPurchase({
   useEffect(() => {
     if (!supabase || !session) {
       setEntitled(null);
+      setTrialEnd(null);
       return undefined;
     }
     let mounted = true;
@@ -115,8 +118,11 @@ export default function VaultPurchase({
       try {
         const { data, error: lookupError } = await supabase.rpc('vault_entitlement');
         if (lookupError || typeof data?.entitled !== 'boolean') throw lookupError || new Error('status_unavailable');
+        // A trial grants access too, so on its own it is not a subscription.
+        const trial = data.entitled ? await vaultTrialEnd(supabase) : null;
         if (!mounted) return;
-        const active = data.entitled;
+        const active = data.entitled && !trial;
+        setTrialEnd(trial);
         setEntitled(active);
         trackVaultPurchaseReturn({ checkoutReturn, entitled: active, userId: session.user.id });
         attempts += 1;
@@ -270,6 +276,9 @@ export default function VaultPurchase({
     }
   }
 
+  const pageLanguage = typeof document === 'undefined' ? 'en' : document.documentElement.lang || 'en';
+  const trialDate = trialEnd?.toLocaleDateString(pageLanguage === 'en' ? 'en-GB' : pageLanguage, { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
   if (!ready) return <p id="vault-purchase" className="vault-purchase-loading">{t("Checking your Vault account…")}</p>;
 
   if (!session) {
@@ -392,6 +401,11 @@ export default function VaultPurchase({
           <strong>{t("Your subscription is not confirmed yet.")}</strong>
           <span>{t("We have not confirmed an active subscription for this email yet. Make sure this is the email you used at checkout.")}</span>
         </div>
+      ) : accountOnly && trialEnd ? (
+        <div className="vault-purchase-active" role="status">
+          <strong>{t("Your free Vault trial runs until {{DATE}}.", { DATE: trialDate })}</strong>
+          <span>{t("To keep Vault after that, choose a plan on the")} <a href="/pricing">{t("Vault pricing page")}</a>.</span>
+        </div>
       ) : accountOnly ? (
         <div className="vault-purchase-active" role="status">
           <strong>{t("Vault is not active on this account yet.")}</strong>
@@ -400,6 +414,12 @@ export default function VaultPurchase({
         </div>
       ) : (
         <>
+          {trialEnd ? (
+            <div className="vault-purchase-active" role="status">
+              <strong>{t("Your free Vault trial runs until {{DATE}}.", { DATE: trialDate })}</strong>
+              <span>{t("Choose a plan to keep Vault after that. Your paid plan starts as soon as you pay.")}</span>
+            </div>
+          ) : null}
           <fieldset className="vault-plan-picker">
             <legend>{t("Choose billing frequency")}</legend>
             <label className={plan === 'annual' ? 'selected' : ''}>
@@ -442,7 +462,7 @@ export default function VaultPurchase({
         {entitled === false && (accountOnly || checkoutReturn === 'success') ? (
           <button className="vault-purchase-link" type="button" onClick={() => setStatusRevision((value) => value + 1)} disabled={busy !== ''}>{t("Check subscription again")}</button>
         ) : null}
-        {entitled === true || billingDetected || accountOnly || checkoutReturn === 'success' ? (
+        {!(accountOnly && trialEnd) && (entitled === true || billingDetected || accountOnly || checkoutReturn === 'success') ? (
           <button
             className={checkoutReturn === 'success' ? 'button vault-purchase-billing' : 'vault-purchase-link'}
             type="button"

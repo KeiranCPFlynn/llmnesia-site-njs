@@ -44,7 +44,7 @@ for (const page of LOCALIZED_CORE_PAGES) {
     }
     if (page === 'vault' || page === 'pricing') {
       for (const price of ['£8', '£88', '£7.33']) assert.ok(root.querySelector('main').textContent.includes(price), `${route}: changed price ${price}`);
-      assert.equal(root.querySelectorAll('.faq-list details').length, page === 'vault' ? 7 : 10);
+      assert.equal(root.querySelectorAll('.faq-list details').length, page === 'vault' ? 8 : 10);
     }
     if (page === 'privacy-policy') {
       const codes = node => node.querySelectorAll('main code').map(code => code.textContent);

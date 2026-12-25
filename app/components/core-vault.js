@@ -5,7 +5,8 @@ import JsonLd from './json-ld';
 import { homepageFaqSchema } from '../../lib/schema';
 import { platformListSentence } from '../../lib/platforms';
 import { formatSiteText, siteHtml, clientCopy } from '../../lib/site-copy';
-import { localizedHref } from '../../lib/site-language';
+import { languageCampaign, localizedHref } from '../../lib/site-language';
+import { CHROME_WEB_STORE_URL } from '../../lib/site';
 import ProductVideo from './product-video';
 import { VIDEOS, videoObjectSchema } from '../../lib/videos';
 
@@ -72,6 +73,10 @@ export default function VaultPage({ language = 'en' }) {
     {
       q: t('vault.copy026'),
       a: t('vault.copy027')
+    },
+    {
+      q: t('vault.copy078'),
+      a: t('vault.copy079')
     },
     {
       q: t('vault.copy028'),
@@ -169,6 +174,15 @@ export default function VaultPage({ language = 'en' }) {
               <p className="section-eyebrow" dangerouslySetInnerHTML={{ __html: html('vault.copy056') }} ></p>
               <h2 dangerouslySetInnerHTML={{ __html: html('vault.copy057') }} ></h2>
               <p className="section-intro" dangerouslySetInnerHTML={{ __html: html('vault.copy058', { VALUE_A: ANNUAL_PRICE_LABEL, VALUE_B: ANNUAL_MONTHLY_LABEL, VALUE_C: MONTHLY_PRICE_LABEL }) }} ></p>
+              <div className="vault-trial-steps" id="vault-trial">
+                <h3 dangerouslySetInnerHTML={{ __html: html('vault.copy073') }} ></h3>
+                <ol>
+                  <li dangerouslySetInnerHTML={{ __html: html('vault.copy074', { STORE_URL: `${CHROME_WEB_STORE_URL}?${new URLSearchParams({ utm_source: 'website', utm_medium: 'cta', utm_campaign: 'vault_trial', ...languageCampaign(language) })}` }) }} ></li>
+                  <li dangerouslySetInnerHTML={{ __html: html('vault.copy075') }} ></li>
+                  <li dangerouslySetInnerHTML={{ __html: html('vault.copy076') }} ></li>
+                </ol>
+                <p dangerouslySetInnerHTML={{ __html: html('vault.copy077') }} ></p>
+              </div>
               <ul className="vault-pricing-points">
                 <li dangerouslySetInnerHTML={{ __html: html('vault.copy059') }} ></li>
                 <li dangerouslySetInnerHTML={{ __html: html('vault.copy060') }} ></li>
