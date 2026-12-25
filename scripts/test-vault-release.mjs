@@ -41,7 +41,7 @@ assert.match(purchase, /annualLabel = '£88'/);
 assert.match(purchase, /const \{ checkout_source: source, checkout_angle: angle \} = vaultUrlAttribution\(\s*new URLSearchParams\(window\.location\.search\)\s*\)/);
 assert.match(purchase, /body: \{ plan, requestId, source, \.\.\.\(angle \? \{ angle \} : \{\}\) \}/);
 assert.match(purchase, /trackVaultCheckout\(\{ plan, source, angle, userId: session\.user\.id \}\);\s+window\.location\.assign\(data\.url\)/);
-assert.match(purchase, /if \(!mounted\) return;[\s\S]*const active = data\.entitled;[\s\S]*trackVaultPurchaseReturn\(\{ checkoutReturn, entitled: active, userId: session\.user\.id \}\)/);
+assert.match(purchase, /if \(!mounted\) return;[\s\S]*const active = data\.entitled && !trial;[\s\S]*trackVaultPurchaseReturn\(\{ checkoutReturn, entitled: active, userId: session\.user\.id \}\)/);
 assert.match(purchase, /annualMonthlyLabel = '£7\.33'/);
 assert.match(pricing, /NEXT_PUBLIC_VAULT_ANNUAL_PRICE_LABEL \|\| '£88'/);
 assert.match(pricing, /NEXT_PUBLIC_VAULT_ANNUAL_MONTHLY_LABEL \|\| '£7\.33'/);

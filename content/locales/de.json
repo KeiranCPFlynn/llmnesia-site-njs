@@ -850,6 +850,9 @@
   "purchase.copy071": "Vault verwalten",
   "purchase.copy072": "Vault holen",
   "purchase.copy073": "Für die Einrichtung brauchst du einen Computer. Du erstellst deinen Vault einmalig in der LLMnesia-Erweiterung für Chrome oder Edge und kannst ihn danach auf deinem Handy öffnen.",
+  "purchase.copy074": "Dein kostenloser Vault-Testzeitraum läuft bis zum {{DATE}}.",
+  "purchase.copy075": "Wähle einen Tarif, um Vault danach zu behalten. Dein bezahlter Tarif beginnt, sobald du bezahlst.",
+  "purchase.copy076": "Wenn du Vault danach behalten möchtest, wähle einen Tarif auf der",
   "purchase.codePlaceholder": "8-stelliger Code",
   "homepage.top.compatibility": "Funktioniert in Chrome oder Edge auf Laptop oder Desktop-PC, nicht auf Smartphones oder Tablets.",
   "mcp.copy082": "Neueste MCP-Version v{{VERSION}} — Neuigkeiten ansehen →"

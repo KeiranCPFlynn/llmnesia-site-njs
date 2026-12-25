@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { getVaultBillingClient } from '../../lib/vault-billing-client';
+import { getVaultBillingClient, vaultTrialEnd } from '../../lib/vault-billing-client';
 
 export default function VaultPlanCta({ copy = {} }) {
   const [active, setActive] = useState(false);
@@ -21,7 +21,8 @@ export default function VaultPlanCta({ copy = {} }) {
     supabase.auth.getSession().then(async ({ data }) => {
       if (!mounted || !data.session) return;
       const { data: entitlement } = await supabase.rpc('vault_entitlement');
-      if (mounted) setActive(entitlement?.entitled === true);
+      const paid = entitlement?.entitled === true && !(await vaultTrialEnd(supabase));
+      if (mounted) setActive(paid);
     });
 
     return () => { mounted = false; };

@@ -8444,6 +8444,36 @@
     "computerLink.install": {
       "sourceHash": "ac821660b7576d9cdcc19b4997b4a423f81ea0334eeddb6902407ceaf7dcd870",
       "reviewedHash": "d51bbf4e36fab15f1b5c71e8b549ecbff3644f08e2af8e7af12d14bac2229027"
+    },
+    "purchase.copy074": {
+      "sourceHash": "bea99d4091a35767f0f5174eaef8d6dec6fc8199103cbf297bee3626d05b4774",
+      "machineHash": "3d17109d3779ba49062aa35e0ce20d87787586e5df397f4b53e779ba1678cb82",
+      "model": "claude-opus-5-6",
+      "billedCharacters": 0,
+      "needsMarkupReview": false,
+      "translatedAt": "2026-12-25T09:00:00.000Z",
+      "reviewedHash": "3d17109d3779ba49062aa35e0ce20d87787586e5df397f4b53e779ba1678cb82",
+      "reviewedAt": "2026-12-25T09:00:00.000Z"
+    },
+    "purchase.copy075": {
+      "sourceHash": "cc3da82297e193382508a66fb94273a066d7d2b853cf7cec52305338d848e905",
+      "machineHash": "ec14e427e350ea8ddd3c1856d0f983d6cf18d9c0c9444f8f57e99a030acc12f0",
+      "model": "claude-opus-5-6",
+      "billedCharacters": 0,
+      "needsMarkupReview": false,
+      "translatedAt": "2026-12-25T09:00:00.000Z",
+      "reviewedHash": "ec14e427e350ea8ddd3c1856d0f983d6cf18d9c0c9444f8f57e99a030acc12f0",
+      "reviewedAt": "2026-12-25T09:00:00.000Z"
+    },
+    "purchase.copy076": {
+      "sourceHash": "c4ffb232d21d7255838a66845e0af6fcfb3c4c83145c79a481b27811cea0badd",
+      "machineHash": "3932544d0cc359fb71fb0b73f0f2fa1daa71093389ef111e6e82c3b0658c09d3",
+      "model": "claude-opus-5-6",
+      "billedCharacters": 0,
+      "needsMarkupReview": false,
+      "translatedAt": "2026-12-25T09:00:00.000Z",
+      "reviewedHash": "3932544d0cc359fb71fb0b73f0f2fa1daa71093389ef111e6e82c3b0658c09d3",
+      "reviewedAt": "2026-12-25T09:00:00.000Z"
     }
   }
 }
