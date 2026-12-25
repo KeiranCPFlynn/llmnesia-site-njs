@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.4.38",
+    "date": "2026-12-25",
+    "published": true,
+    "curated": true,
+    "title": "Qwen imports work again, and clearer import messages",
+    "summary": "You can import older chats from Qwen again. When a site refuses an import, LLMnesia now tells you so, and asks you to sign in when that's what is needed.",
+    "highlights": [
+      "Qwen history imports work again after a change to Qwen's site stopped them. If yours failed before, open Qwen and start the import again.",
+      "If Claude, DeepSeek, Grok, Kimi, Mistral, Z.ai or Character.AI refuses an import, LLMnesia says it couldn't reach your chats instead of finishing as if you had none.",
+      "Starting a Perplexity or Character.AI import while signed out now asks you to sign in. If Perplexity refuses while you're signed in, LLMnesia tells you what to check.",
+      "Character.AI's own \"(edited)\" and \"pinned\" labels are no longer saved as part of a message. If a saved chat has them, open it again on Character.AI to correct your copy.",
+      "The toolbar popup no longer looks cut off at the bottom during an import, and shows a \"More below\" button if there is more to see."
+    ]
+  },
+  {
     "version": "0.4.35",
     "date": "2026-12-19",
     "published": true,
