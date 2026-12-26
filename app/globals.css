@@ -9193,7 +9193,7 @@ main.pro-page > section.pro-promises:nth-of-type(n) {
 
 /* Site buttons go full width on small screens, which squashes the email box. */
 .pro-join-form .vault-form-row {
-  flex-wrap: wrap;
+  flex-flow: row wrap;
 }
 
 .pro-join-form .vault-form-input {
