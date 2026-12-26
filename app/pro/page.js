@@ -14,7 +14,7 @@ import { homepageFaqSchema } from '../../lib/schema';
 export const metadata = buildPageMetadata({
   title: 'LLMnesia Pro: know where every project stands, across every AI (coming soon)',
   description:
-    'LLMnesia saves your ChatGPT, Claude and coding-agent chats, then keeps a simple board for each project: what is decided, what is in progress and what is next, each linked to the chat it came from. Use it alone or with your team. Coming soon: join the waitlist.',
+    'LLMnesia saves your ChatGPT, Claude and coding-agent chats, then keeps a board for each project, answers questions from your past chats, and backs it all up. Use it alone or with your team. Coming soon: join the waitlist.',
   canonicalPath: '/pro'
 });
 
@@ -52,9 +52,45 @@ const STEPS = [
   }
 ];
 
+// Everything one Pro seat includes. Keep in step with BENEFITS in the LLMnesia
+// repo's extension/src/pages/projects_offer.ts.
+const BENEFITS = [
+  {
+    part: 'Projects',
+    title: 'Stay on top of your work',
+    points: [
+      'Start the day with a short list of what matters most',
+      'See what’s next in each project and what’s waiting on you',
+      'Jump back into the right chat and carry on where you left off',
+      'Look up what you decided, and the chat where you decided it',
+      'Have chats from different AIs sorted into projects for you'
+    ]
+  },
+  {
+    part: 'Ask',
+    title: 'Get answers from your own chats',
+    points: [
+      'Ask in plain words, like “Which supplier did I choose?”',
+      'Get one answer drawn from all your AI chats, not a list to read',
+      'Check the original chats behind every answer',
+      'Ask follow-up questions, on your computer or your phone'
+    ]
+  },
+  {
+    part: 'Vault',
+    title: 'Keep every chat safe and to hand',
+    points: [
+      'Back up your saved chats, encrypted so only you can read them',
+      'Open the same chats on your other computers and your phone',
+      'Keep your copy even if a chat disappears from ChatGPT or Claude',
+      'Get everything back when you change or lose a computer'
+    ]
+  }
+];
+
 const PROMISES = [
   { icon: 'lock', title: 'Encrypted end to end', body: 'Team projects are encrypted before they leave your computer, so we can’t read them. Apart from the AI you choose, no outside service sees your text.' },
-  { icon: 'key', title: 'Your own AI account', body: 'Pro uses your AI account to write boards, so you pay the AI company directly. We add no markup.' },
+  { icon: 'key', title: 'Your own AI account', body: 'Pro uses it to write your boards and answer your questions. You pay the AI company directly, about 30p a month for a busy project, and we add nothing on top.' },
   { icon: 'check', title: 'Nothing shared by accident', body: 'You see the exact text before your team does.' },
   { icon: 'undo', title: 'Take it back', body: 'Withdraw anything you shared, any time.' }
 ];
@@ -69,8 +105,8 @@ const FAQS = [
     a: 'Yes. A solo user is simply a one-seat Pro. Your boards work the same whether or not you ever invite anyone.'
   },
   {
-    q: 'Do I need my own AI account?',
-    a: 'Yes. Pro uses an AI you connect to write your boards: an OpenAI, Anthropic or OpenRouter API key, or a coding agent you already use, such as Claude Code, Codex or ZCode. On a team project, the admin can add one key for everyone, so teammates don’t need their own.'
+    q: 'Why do I need to connect my own AI?',
+    a: 'Something has to read your chats to work out what’s next and answer your questions. That’s the job of an AI model you choose. Add an OpenAI, Anthropic or OpenRouter API key, or let Projects use a coding agent you already have, such as Claude Code, Codex or ZCode. On a team project, the admin can add one key for everyone, so teammates don’t need their own.'
   },
   {
     q: 'What does the AI provider see?',
@@ -78,7 +114,7 @@ const FAQS = [
   },
   {
     q: 'What will the AI cost me?',
-    a: 'Very little. In our testing with a fast, low-cost model (GPT-6 Luna), each update cost well under a tenth of a penny, and a busy month came to around £1. Bigger models cost more. You pay the AI company directly and set a daily limit, so it can never run away.'
+    a: 'Very little: about 30p a month for a busy project updated every day, in our tests with the models we recommend. Quieter projects cost pennies, and each question you ask adds a little. Reading a long chat history for the first time costs extra, and pricier models cost more. You pay the AI company directly, and automatic updates stop at a monthly limit you can change.'
   },
   {
     q: 'What does it run on?',
@@ -130,7 +166,7 @@ export default function ProPage() {
             </h1>
             <p className="pro-lede">
               LLMnesia turns your ChatGPT, Claude and coding-agent chats into a board for every
-              project. Each card links back to the chats behind it.
+              project. Ask questions across all of them, and keep everything safely backed up.
             </p>
             <div className="pro-hero-actions">
               <a className="pro-cta" href="#waitlist">Join the waitlist</a>
@@ -190,6 +226,26 @@ export default function ProPage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className="pro-benefits" id="whats-included">
+          <div className="container">
+            <h2>Everything you get with Pro.</h2>
+            <p className="pro-benefits-sub">Projects, Ask and Vault, all for one price.</p>
+            <div className="pro-benefits-grid">
+              {BENEFITS.map((group) => (
+                <div key={group.part}>
+                  <p className="pro-kicker">{group.part}</p>
+                  <h3>{group.title}</h3>
+                  <ul>
+                    {group.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -259,8 +315,8 @@ export default function ProPage() {
               <p className="pro-price-for">For anyone working across more than one AI.</p>
               <ul className="pro-price-includes">
                 <li>
-                  <strong>LLMnesia Vault included</strong>
-                  <span>End-to-end encrypted backup and sync of all your chats. £8 a month on its own.</span>
+                  <strong>Projects, Ask and Vault together</strong>
+                  <span>One price covers all three. Vault on its own is £8 a month.</span>
                 </li>
                 <li>
                   <strong>Alone or with a team</strong>
@@ -268,7 +324,7 @@ export default function ProPage() {
                 </li>
                 <li>
                   <strong>Uses your own AI account</strong>
-                  <span>Your board updates with your own key or coding agent.</span>
+                  <span>About 30p a month for a busy project, paid straight to the AI company.</span>
                 </li>
               </ul>
               <p className="pro-price-foot">Nothing to pay now.</p>
