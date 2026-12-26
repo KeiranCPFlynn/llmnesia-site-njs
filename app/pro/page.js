@@ -304,36 +304,48 @@ export default function ProPage() {
         </section>
 
         <section className="pro-join" id="waitlist">
-          <div className="container pro-join-inner">
-            <div className="pro-price" id="pricing">
-              <p className="pro-kicker">Planned price at launch</p>
-              <p className="pro-price-figure">
-                {PRICE_MONTHLY}
-                <span>per person / month</span>
-              </p>
-              <p className="pro-price-sub">or {PRICE_ANNUAL} a year, one month free</p>
-              <p className="pro-price-for">For anyone working across more than one AI.</p>
-              <ul className="pro-price-includes">
-                <li>
-                  <strong>Projects, Ask and Vault together</strong>
-                  <span>One price covers all three. Vault on its own is £8 a month.</span>
-                </li>
-                <li>
-                  <strong>Alone or with a team</strong>
-                  <span>Keep projects private, or share what you choose with your team.</span>
-                </li>
-                <li>
-                  <strong>Uses your own AI account</strong>
-                  <span>About 30p a month for a busy project, paid straight to the AI company.</span>
-                </li>
-              </ul>
-              <p className="pro-price-foot">Nothing to pay now.</p>
-            </div>
+          <div className="container">
+            <div className="pro-join-panel pro-join-inner">
+              <div className="pro-price" id="pricing">
+                <p className="pro-kicker">Planned price at launch</p>
+                <h2>Projects, Ask and Vault. One price.</h2>
+                <p className="pro-price-figure">
+                  {PRICE_MONTHLY}
+                  <span>per person / month</span>
+                </p>
+                <p className="pro-price-sub">or {PRICE_ANNUAL} a year, one month free</p>
+                <div className="pro-join-form">
+                  <h3>Be first to try it</h3>
+                  <ProEarlyAccessForm context="pro_page" />
+                  <p className="pro-price-foot">Free to join. No card, and nothing to pay now.</p>
+                </div>
+              </div>
 
-            <div className="pro-join-form">
-              <h2>Join the waitlist.</h2>
-              <p className="pro-join-sub">Free to join, no card needed. We’ll email you when Pro opens.</p>
-              <ProEarlyAccessForm context="pro_page" />
+              <div className="pro-price-card">
+                <h3>What you get for {PRICE_MONTHLY}</h3>
+                <ul className="pro-price-includes">
+                  <li>
+                    <strong>Every project under control</strong>
+                    <span>What’s next, what’s waiting on you and what you decided, kept up to date for you.</span>
+                  </li>
+                  <li>
+                    <strong>Answers from all your AI chats</strong>
+                    <span>Ask a question and see the chats behind the answer.</span>
+                  </li>
+                  <li>
+                    <strong>Every chat backed up</strong>
+                    <span>Encrypted, and on your other computers and phone. Vault is £8 a month on its own.</span>
+                  </li>
+                  <li>
+                    <strong>Alone or with a team</strong>
+                    <span>Keep projects private, or share what you choose.</span>
+                  </li>
+                  <li>
+                    <strong>Tiny AI costs, no markup</strong>
+                    <span>Pro uses your own AI account: about 30p a month for a busy project, paid straight to the AI company.</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </section>
