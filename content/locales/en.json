@@ -862,5 +862,8 @@
   "purchase.copy076": "To keep Vault after that, choose a plan on the",
   "purchase.codePlaceholder": "8-digit code",
   "homepage.top.compatibility": "Works in Chrome or Edge on a laptop or desktop, not on phones or tablets.",
-  "mcp.copy082": "Newest MCP release v{{VERSION}} — see what's new →"
+  "mcp.copy082": "Newest MCP release v{{VERSION}} — see what's new →",
+  "mcp.copy083": "Using Claude Code? Add the free plugin.",
+  "mcp.copy084": "It walks you through setup and helps Claude know when to look through your past chats. Type these lines in Claude Code, one at a time. You still need the extension and the three steps above.",
+  "mcp.copy085": "View the plugin on GitHub →"
 }

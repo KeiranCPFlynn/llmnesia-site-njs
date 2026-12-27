@@ -7530,10 +7530,6 @@ figure.vault-mock {
   );
 }
 
-.mcp-client-card:nth-last-child(-n + 2) {
-  grid-column: span 3;
-}
-
 .mcp-client-card h3 {
   margin: 0 0 0.4rem;
   font-size: 1rem;
@@ -7543,6 +7539,63 @@ figure.vault-mock {
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.6;
+}
+
+/* --- Claude Code plugin card, under the clients grid --- */
+.mcp-plugin-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.75rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 1.75rem;
+  border-top: 3px solid var(--t-teal);
+  background: linear-gradient(
+    145deg,
+    var(--t-card),
+    color-mix(in srgb, var(--t-teal-soft) 24%, white)
+  );
+}
+
+.mcp-plugin-copy h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.mcp-plugin-copy p {
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.mcp-plugin-commands {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.mcp-plugin-commands .mcp-cmd {
+  display: flex;
+  margin: 0;
+}
+
+.mcp-plugin-commands code {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 860px) {
+  .mcp-plugin-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .mcp-plugin-commands code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* --- Result mockup --- */
@@ -7793,8 +7846,7 @@ figure.vault-mock {
     grid-template-columns: 1fr 1fr;
   }
 
-  .mcp-client-card,
-  .mcp-client-card:nth-last-child(-n + 2) {
+  .mcp-client-card {
     grid-column: auto;
   }
 

@@ -9,6 +9,12 @@ import { formatSiteText, siteHtml } from '../../lib/site-copy';
 import { languageCampaign } from '../../lib/site-language';
 import releases from '../data/changelog.json';
 
+// Typed inside Claude Code, one line at a time. Never translated.
+const PLUGIN_COMMANDS = [
+  '/plugin marketplace add KeiranCPFlynn/llmnesia-plugin',
+  '/plugin install llmnesia@llmnesia'
+];
+
 const latestMcp = releases.find((r) => r.product === 'mcp' && r.published !== false);
 
 export default function McpPage({ language = 'en' }) {
@@ -196,6 +202,18 @@ export default function McpPage({ language = 'en' }) {
                   <p>{client.how}</p>
                 </article>
               ))}
+            </div>
+            <div className="card mcp-plugin-card" id="claude-code-plugin">
+              <div className="mcp-plugin-copy">
+                <h3>{t('mcp.copy083')}</h3>
+                <p>{t('mcp.copy084')}</p>
+                <a className="mcp-hero-secondary" href="https://github.com/KeiranCPFlynn/llmnesia-plugin">{t('mcp.copy085')}</a>
+              </div>
+              <div className="mcp-plugin-commands">
+                {PLUGIN_COMMANDS.map((command) => (
+                  <div className="mcp-cmd" key={command} tabIndex={0}><code>{command}</code></div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
