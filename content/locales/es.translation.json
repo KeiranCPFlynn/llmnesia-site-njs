@@ -6046,14 +6046,14 @@
       "reviewedAt": "2026-10-09T08:36:17.039Z"
     },
     "privacy.copy013": {
-      "sourceHash": "36e4781606061bb061eea274a13bad4e1c7f76e1eacf9ecb6837e877b042bb41",
-      "machineHash": "3f9c7fd8492b4ad704607583cd71de16f52a49b3b97e340123609125115d1290",
+      "sourceHash": "7b2a9fc73d8746c6e2a2464bd7fb5a5e27e02fc390e1f368a6ca3a93a6a7ec32",
+      "machineHash": "ffac8d5a8d88611d67eff10fbe4fdc28f8af83aefcefc1e2be6ed594574745dd",
       "model": "quality_optimized",
       "billedCharacters": 31,
       "needsMarkupReview": false,
       "translatedAt": "2026-10-09T08:32:39.075Z",
-      "reviewedHash": "3f9c7fd8492b4ad704607583cd71de16f52a49b3b97e340123609125115d1290",
-      "reviewedAt": "2026-10-09T08:36:17.039Z"
+      "reviewedHash": "ffac8d5a8d88611d67eff10fbe4fdc28f8af83aefcefc1e2be6ed594574745dd",
+      "reviewedAt": "2026-12-27T12:53:22.000Z"
     },
     "privacy.copy014": {
       "sourceHash": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100",
@@ -6186,14 +6186,14 @@
       "reviewedAt": "2026-10-09T08:36:17.039Z"
     },
     "privacy.copy027": {
-      "sourceHash": "4aaa7ccf50320ec94b8d3e7d1678d61215e201b339c3ab3f594062d0bffc5241",
-      "machineHash": "7394860330781db0d8c70804375a489dfb46a41220c992f29be15c3699f061dc",
-      "model": "quality_optimized",
-      "billedCharacters": 289,
+      "sourceHash": "71219d0e6cedf025bd9ca5fe717fd3757a201a8d4b5a027a32282ab15aac6333",
+      "machineHash": "ce0970409f90b468efc443a0e692c7cee955a9055d7cafdffab9f3628d23576d",
+      "model": "claude-opus-5-6",
+      "billedCharacters": 0,
       "needsMarkupReview": false,
-      "translatedAt": "2026-10-09T08:32:39.075Z",
-      "reviewedHash": "7394860330781db0d8c70804375a489dfb46a41220c992f29be15c3699f061dc",
-      "reviewedAt": "2026-10-09T08:36:17.039Z"
+      "translatedAt": "2026-12-27T09:35:36.501Z",
+      "reviewedHash": "ce0970409f90b468efc443a0e692c7cee955a9055d7cafdffab9f3628d23576d",
+      "reviewedAt": "2026-12-27T09:35:36.501Z"
     },
     "privacy.copy028": {
       "sourceHash": "9c6f3931b6e628b0d97fe56b7b9917843890886bac8d2cfc8cdfe92892467536",
@@ -6926,14 +6926,14 @@
       "reviewedAt": "2026-10-09T08:36:17.039Z"
     },
     "privacy.copy101": {
-      "sourceHash": "0ec8c7694adbafc48fea8a7b228b02894d5d40226ab5ee0d8a14e8bc7da08545",
-      "machineHash": "196a6c932b08f4311e32c0004950dbd48517fdf9283413bcb7c0e86513a5bfa8",
+      "sourceHash": "6e44aa552f62bfcf1701fda57ddfdd088a16be5002e8bb4e7800caf2a7032b8d",
+      "machineHash": "c7352856a2ef505b910c18699bb28a1583d4ebd6d0d8c517f7bd3679254a770e",
       "model": "quality_optimized",
       "billedCharacters": 306,
       "needsMarkupReview": false,
       "translatedAt": "2026-10-09T08:32:42.231Z",
-      "reviewedHash": "196a6c932b08f4311e32c0004950dbd48517fdf9283413bcb7c0e86513a5bfa8",
-      "reviewedAt": "2026-10-09T08:36:17.039Z"
+      "reviewedHash": "c7352856a2ef505b910c18699bb28a1583d4ebd6d0d8c517f7bd3679254a770e",
+      "reviewedAt": "2026-12-27T12:53:22.000Z"
     },
     "privacy.copy102": {
       "sourceHash": "1329b5a31e85f395fa4fb949241c869ef6d689f16e543c1b6fb7058ae8b1f508",
@@ -7464,6 +7464,16 @@
       "translatedAt": "2026-10-09T08:32:44.045Z",
       "reviewedHash": "6218e8d379f4fcc8fd1625f4add41d42d5090f48a4eeead6a679db67f451cc6e",
       "reviewedAt": "2026-10-09T08:36:17.039Z"
+    },
+    "privacy.copy156": {
+      "sourceHash": "d8ae837d7e150046db10301eafd24a02c14f47a5082b5b7bc27eb2f7733668e7",
+      "machineHash": "78dfb614d91b63deacb1afadc62bde5a042887eb2e290322793b60b830861b29",
+      "model": "claude-opus-5-6",
+      "billedCharacters": 0,
+      "needsMarkupReview": false,
+      "translatedAt": "2026-12-27T14:10:53.000Z",
+      "reviewedHash": "78dfb614d91b63deacb1afadc62bde5a042887eb2e290322793b60b830861b29",
+      "reviewedAt": "2026-12-27T14:10:53.000Z"
     },
     "privacy.metaTitle": {
       "sourceHash": "506ff394621596dd88138642eddfc1e41833b3ae92d95e5c77c94327098abd9a",

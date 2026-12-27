@@ -50,7 +50,7 @@ for (const page of LOCALIZED_CORE_PAGES) {
       const codes = node => node.querySelectorAll('main code').map(code => code.textContent);
       assert.deepEqual(codes(root), codes(original), `${route}: changed technical identifiers`);
       const content = root.querySelector('main').textContent;
-      for (const term of ['30', '2026', 'AES-256-GCM', '180', '12', '13', 'OpenAI', 'Anthropic', 'OpenRouter']) assert.ok(content.includes(term), `${route}: missing policy detail ${term}`);
+      for (const term of ['27', '2026', 'AES-256-GCM', '180', '12', '13', 'OpenAI', 'Anthropic', 'OpenRouter']) assert.ok(content.includes(term), `${route}: missing policy detail ${term}`);
       for (const permission of ['Storage', 'Unlimited storage', 'Tabs', 'Active Tab', 'Scripting', 'Offscreen', 'Alarms', 'Native messaging']) assert.ok(root.querySelectorAll('main strong').some(node => node.textContent === permission), `${route}: changed permission ${permission}`);
     }
   }
