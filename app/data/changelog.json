@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.4.39",
+    "date": "2027-01-01",
+    "published": true,
+    "curated": true,
+    "title": "More complete Gemini imports",
+    "summary": "Gemini imports now keep chats with similar titles, pick up more of your history, and cope better with large accounts. If chats went missing before, run the import again to bring them back.",
+    "highlights": [
+      "Gemini imports no longer drop a chat because another one has the same or a similar title. Run the import again to bring back any that went missing this way.",
+      "Imports also save chats shown in Gemini's own chat list that they would otherwise miss.",
+      "If Gemini asks LLMnesia to slow down during a large import, it waits and carries on. If the import has to restart, it only fetches chats that are missing or have changed.",
+      "Imports recover when the Gemini page has been open for a long time, and tell you when the chat list may be incomplete."
+    ]
+  },
+  {
     "version": "0.4.38",
     "date": "2026-12-25",
     "published": true,
